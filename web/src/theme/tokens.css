@@ -170,3 +170,13 @@
   --tag-dog: #42de5a;
   --tag-other: #8a94a6;
 }
+
+/* One block for both themes, because it only mixes their own colours. */
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme] {
+    --color-text-muted: color-mix(in srgb, var(--color-text) 88%, var(--color-bg));
+    --color-border: color-mix(in srgb, var(--color-text) 60%, var(--color-bg));
+    --color-border-control: color-mix(in srgb, var(--color-text) 75%, var(--color-bg));
+  }
+}

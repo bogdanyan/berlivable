@@ -81,6 +81,11 @@
     "light": "Light",
     "dark": "Dark"
   },
+  "textSize": {
+    "label": "Text size",
+    "normal": "Normal",
+    "large": "Large"
+  },
   "language": {
     "label": "Language"
   }

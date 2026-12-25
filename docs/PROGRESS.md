@@ -52,8 +52,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
 | 1 | T2, T3, T4, T12 in parallel | T1 |
 | 2 | T5, T6, T7 in parallel | T4 |
 | 3 | T8, T13 in parallel | T2, T3, T5, T6, T7, T12 |
-| 4 | T9, T10 in parallel | T8, T13 |
-| 5 | T11 | T9, T10 |
+| 4 | T9, T10, T14 in parallel | T8, T13 |
+| 5 | T11 | T9, T10, T14 |
 
 ## T1 Repository and contracts
 
@@ -187,6 +187,24 @@ One task is one branch and one pull request. Technical decisions and their reaso
 - **Done when:** no English word added by the import is left, and an update of already imported places
   changes their texts without creating duplicates.
 
+## T14 Accessibility
+
+**Status:** done
+
+- **Owns:** the parts of `web/src/`, `web/e2e/`, `web/index.html` and `web/eslint.config.js` named below,
+  and the accessibility texts in both README files.
+- **Why:** design and accessibility give up to 20 points. The default look stays as it is.
+- **Delivers:**
+  - Text size *Normal* or *Large* in the settings. On iOS the app follows the system's text size.
+  - A check mark on selected tags, and a clear selected state in high-contrast mode.
+  - Stronger borders and muted text when the system asks for more contrast.
+  - An accessibility statement at `/accessibility`, and a short one in the README files.
+  - For screen readers: German names are marked as German, and Safari announces lists.
+  - On a phone held sideways, more height for the map. Messages stay for 8 seconds.
+- **Done when:** the default text sizes and layout are unchanged, the browser tests cover large text,
+  high contrast and the statement, and the project owner has approved the look. The check on an iPhone
+  is part of T11.
+
 ## T9 Production deployment
 
 **Status:** not started
@@ -246,7 +264,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 - **Owns:** no feature code.
 - **Done when:** Playwright, axe and Lighthouse pass against production in both languages, both
-  themes, at 390 px and 1440 px; about 20 places match the source data; the project owner has approved
+  themes, at 390 px and 1440 px; on an iPhone, the app follows the system's text size and VoiceOver
+  announces the lists; about 20 places match the source data; the project owner has approved
   texts and design and holds the rights to the logo; the release is tagged `v1.0-competition`; the
   entry is sent and confirmed.
 

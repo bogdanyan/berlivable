@@ -132,7 +132,7 @@ export function PlaceList() {
       )}
 
       {places.length > 0 && (
-        <ul ref={items} className={styles.places} aria-busy={outdated}>
+        <ul ref={items} role="list" className={styles.places} aria-busy={outdated}>
           {places.map(({ id, properties }) => (
             <li key={id}>
               <PlaceListTile

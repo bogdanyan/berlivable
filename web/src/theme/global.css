@@ -19,10 +19,17 @@
 }
 
 html {
+  /* A percentage keeps the browser's own text size. Of the two scales the larger one counts. */
+  font-size: calc(100% * max(var(--text-scale, 1), var(--system-text-scale, 1)));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /* Keeps a focused control clear of the sticky header and navigation. */
   scroll-padding-block: 72px 80px;
+}
+
+/* Chosen in the settings. `--system-text-scale` comes from `textSize.ts`. */
+html[data-text-size='large'] {
+  --text-scale: 1.25;
 }
 
 body {
@@ -51,6 +58,7 @@ h1 {
   font: var(--type-display-md);
 }
 
+/* Safari then no longer announces a list. Give a list whose length matters `role="list"`. */
 ul {
   margin: 0;
   padding: 0;

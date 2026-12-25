@@ -36,13 +36,12 @@ let last: { key: string; camera: Camera } | null = null;
 
 interface MapButtonProps {
   label: string;
-  icon?: IconName;
-  text?: string;
+  icon: IconName;
   busy?: boolean;
   onClick: () => void;
 }
 
-const MapButton = ({ label, icon, text, busy, onClick }: MapButtonProps) => (
+const MapButton = ({ label, icon, busy, onClick }: MapButtonProps) => (
   <button
     type="button"
     className={styles.button}
@@ -51,7 +50,7 @@ const MapButton = ({ label, icon, text, busy, onClick }: MapButtonProps) => (
     aria-busy={busy || undefined}
     onClick={onClick}
   >
-    {busy ? <Spinner /> : icon ? <Icon name={icon} size={22} /> : <span aria-hidden>{text}</span>}
+    {busy ? <Spinner /> : <Icon name={icon} size={22} />}
   </button>
 );
 
@@ -274,8 +273,16 @@ export default function MapSurface() {
 
       <div className={styles.bottom}>
         <div className={styles.buttons}>
-          <MapButton label={t('zoomIn')} text="+" onClick={() => controller.current?.zoomBy(1)} />
-          <MapButton label={t('zoomOut')} text="−" onClick={() => controller.current?.zoomBy(-1)} />
+          <MapButton
+            label={t('zoomIn')}
+            icon="plus"
+            onClick={() => controller.current?.zoomBy(1)}
+          />
+          <MapButton
+            label={t('zoomOut')}
+            icon="minus"
+            onClick={() => controller.current?.zoomBy(-1)}
+          />
           <MapButton
             label={t('recenter')}
             icon="locate"

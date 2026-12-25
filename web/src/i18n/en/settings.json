@@ -43,6 +43,37 @@
     "basemap": "Base map",
     "openfreemap": "Fallback if the base map does not load"
   },
+  "accessibility": {
+    "title": "Accessibility",
+    "link": "What works, what is tested and known limits",
+    "intro": "Berlivable should work for everyone. Our target is level AA of the WCAG 2.2 guidelines. This page states where we are and the limits we know of.",
+    "features": {
+      "title": "What the app offers",
+      "list": "The list on Home shows the same places as the map as text. Nobody needs the map to find a place.",
+      "wheelchair": "The “Wheelchair accessible” filter shows only places with step-free access. It is on the Filters page and above the map.",
+      "keyboard": "Everything can be used with a keyboard.",
+      "text": "The settings offer larger text. On iPhone and iPad the app also follows the text size of the system.",
+      "contrast": "There is a light and a dark appearance. The system settings for more contrast and less motion are respected."
+    },
+    "tested": {
+      "title": "What is tested",
+      "axe": "Automated tests with axe look for barriers on the main pages, in Chromium and in WebKit, the engine of Safari.",
+      "keyboard": "More automated tests check the use with a keyboard, for example on the map.",
+      "people": "The app is not yet tested with people who use a screen reader or other assistive technology every day."
+    },
+    "limits": {
+      "title": "Known limits",
+      "map": "A screen reader does not read out the single places on the map. The list is the alternative.",
+      "data": "The city's data only confirms what is wheelchair accessible. If a place does not say so, the access is unknown, not necessarily blocked.",
+      "german": "Names and descriptions of places are in German only, as published.",
+      "baseMap": "The labels of the base map come from another service and do not grow with the text size."
+    },
+    "contact": {
+      "title": "Report a barrier",
+      "text": "Something does not work or is hard to understand? Please describe it on GitHub. This needs a GitHub account.",
+      "link": "Report a problem on GitHub"
+    }
+  },
   "legal": {
     "title": "Imprint and privacy",
     "link": "About the provider and personal data",

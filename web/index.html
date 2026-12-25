@@ -8,10 +8,12 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Berlivable</title>
     <script>
-      // Applies the stored theme before the first paint. See src/theme/theme.ts.
+      // Applies the stored theme and text size before the first paint. See src/theme/.
       try {
         const theme = localStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        if (localStorage.getItem('textSize') === 'large')
+          document.documentElement.dataset.textSize = 'large';
       } catch {
         // Storage is blocked: the system theme applies.
       }

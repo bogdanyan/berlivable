@@ -56,7 +56,8 @@ offers a reset. If a season hides places, the list says so and offers the picker
 | Map | `/map` | The same results on a map, with quick filters and a preview of the selected place |
 | Place | `/places/:id` | See below |
 | Suggest | `/suggest` | Shown, not supported yet |
-| Settings | `/settings` | Language, theme, location, account (not supported yet), data sources, imprint and privacy |
+| Settings | `/settings` | Language, theme, text size, location, account (not supported yet), data sources, accessibility, imprint and privacy |
+| Accessibility | `/accessibility` | What the app offers, what is tested, known limits, how to report a barrier |
 
 - **Navigation:** Home, Map, Suggest and Settings, at the bottom on phones and at the side from
   1024 px, where the list also sits beside the map.
@@ -68,6 +69,8 @@ offers a reset. If a season hides places, the list says so and offers the picker
   hours and fees; suggest an edit or removal; rating; photos; source.
 - **Onboarding:** shown once per browser and can be skipped: an introduction, then why location
   helps. A link to a specific screen goes straight there.
+- **Text size:** normal or large, stored in the browser. On iOS the app also follows the text size of the
+  system. The larger of the two counts.
 - **Location is optional.** Without it there are no distances, and nothing else is lost.
 
 ## Shown but not supported yet

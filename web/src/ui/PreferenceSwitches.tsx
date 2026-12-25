@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, setLanguage, type Language } from '../i18n';
 import { setTheme, THEMES, useThemeChoice } from '../theme/theme';
+import { setTextSize, TEXT_SIZES, useTextSize } from '../theme/textSize';
 import { SegmentedControl } from './SegmentedControl';
 
 const THEME_ICONS = { system: 'system', light: 'sun', dark: 'moon' } as const;
@@ -20,6 +21,19 @@ export function ThemeSwitch() {
       }))}
       value={useThemeChoice()}
       onChange={setTheme}
+    />
+  );
+}
+
+/** Applies and stores the choice. */
+export function TextSizeSwitch() {
+  const { t } = useTranslation('common');
+  return (
+    <SegmentedControl
+      label={t('textSize.label')}
+      options={TEXT_SIZES.map((value) => ({ value, label: t(`textSize.${value}`) }))}
+      value={useTextSize()}
+      onChange={setTextSize}
     />
   );
 }

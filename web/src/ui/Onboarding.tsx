@@ -32,7 +32,7 @@ export const OnboardingPage = ({
     <Heading className={styles.title}>{title}</Heading>
     <p className={styles.subtitle}>{subtitle}</p>
     {features.length > 0 && (
-      <ul className={styles.features}>
+      <ul role="list" className={styles.features}>
         {features.map((feature) => (
           <li key={feature.title} className={styles.feature}>
             <IconTile icon={feature.icon} size="lg" />

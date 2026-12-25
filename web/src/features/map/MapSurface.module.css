@@ -93,6 +93,13 @@
   margin-inline-end: var(--space-md);
 }
 
+/* A low map has no height for a column. */
+@media (max-width: 1023.98px) and (max-height: 480px) and (orientation: landscape) {
+  .buttons {
+    grid-auto-flow: column;
+  }
+}
+
 .button {
   --spinner-size: 20px;
 
@@ -106,7 +113,6 @@
   border-radius: var(--radius-pill);
   background-color: var(--color-surface);
   color: var(--color-text);
-  font: var(--type-headline-md);
   box-shadow: var(--shadow-card);
   cursor: pointer;
 }

@@ -26,6 +26,7 @@ test('language and theme keep the filters', async ({ page }) => {
   expect(params(page)).toEqual(FILTERS);
   for (const [name, path] of [
     ['Data sources', '/data-sources'],
+    ['Accessibility', '/accessibility'],
     ['Imprint and privacy', '/legal'],
   ] as const) {
     await page.getByRole('link', { name }).click();

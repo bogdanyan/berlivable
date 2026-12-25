@@ -79,8 +79,8 @@ Each task edits only its own section. Facts and rules, no history.
   only shows a tag.
 - Flags: `ToggleSettingRow` on Filters, `FilterPill` above the map. Sort and the link to Filters:
   `RowSelect` and `RowButton` in `RowControls`.
-- Settings: `ThemeSwitch`, `LanguageSwitch`, `ActionSettingRow`. Date and time: `TextField` with a
-  native type.
+- Settings: `ThemeSwitch`, `TextSizeSwitch`, `LanguageSwitch`, `ActionSettingRow`. Date and
+  time: `TextField` with a native type.
 - Feedback: `LoadingState`, `ErrorState`, `EmptyState`. `Notice` for a chosen date, or for an error
   above older results. `useToast()` for a short confirmation, never as the only place for an action.
 - `StatusBadge` is for the review of a suggestion, not for facts about a place.
@@ -90,7 +90,8 @@ Each task edits only its own section. Facts and rules, no history.
   `--color-on-accent` on it. `--color-border-control` where the border alone shows the control.
 - `tokens.css` holds each theme twice. `tokens.test.ts` compares the copies and checks the contrast.
 - `useTheme()` returns the theme on screen, for code that cannot use tokens, such as the map.
-- The script in `index.html` applies the stored theme. A content security policy must allow it.
+- The script in `index.html` applies the stored theme and text size. A content security
+  policy must allow it.
 - `Icon` holds the interface icons, drawn for this project. Add new ones on the same 24 px grid.
 
 ### T5 Home, filters, date picker
@@ -192,3 +193,17 @@ Each task edits only its own section. Facts and rules, no history.
   not cover it. The map does this for the credit.
 - Names from one dataset start alike, so `PlaceListTile` shows two lines of a name.
 - The browser tests use their own Vite cache folder. Without it they cannot start beside `npm run dev`.
+
+### T14 Accessibility
+
+- **Text size:** the root font size is the browser's own, times the larger of two scales: *Large* in the
+  settings (1.25) and the text size of iOS. `theme/textSize.ts` measures the second one, only on iOS
+  and only above its default of 17 px. Write sizes in `rem` through the type tokens.
+- **Selected state:** a selected tag also has a check mark. It lies outside the layout, so selecting
+  moves nothing. In `forced-colors` a selected control uses `Highlight` with `HighlightText`, because
+  the browser drops tints and shadows there.
+- **More contrast:** one block at the end of `tokens.css` mixes the colours of either theme.
+- **Lists:** Safari does not announce a list without markers. Give a list of content `role="list"`.
+- **Phone held sideways:** the brand header is hidden, and the map buttons stand in a row.
+- The statement at `/accessibility` and the *Accessibility* section of the README say the same. Change
+  both together, and claim only what is tested.

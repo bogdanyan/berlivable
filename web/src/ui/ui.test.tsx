@@ -30,6 +30,7 @@ test('a place names its tags and says when the hours are unknown', () => {
   );
   const link = screen.getByRole('link', { name: /Library.*Wi‑Fi.*1 more.*Hours unknown/ });
   expect(link).toHaveAttribute('href', '/places/1');
+  expect(screen.getByText('Library')).toHaveAttribute('lang', 'de');
   expect(link).not.toHaveTextContent(/\d m\b/);
 });
 
@@ -84,6 +85,8 @@ test('a toast goes away by itself, but not while the pointer is on it', () => {
   act(() => vi.advanceTimersByTime(10_000));
   expect(status).toHaveTextContent('Copied');
   fireEvent.pointerLeave(status.parentElement as HTMLElement);
-  act(() => vi.advanceTimersByTime(4_000));
+  act(() => vi.advanceTimersByTime(7_900));
+  expect(status).toHaveTextContent('Copied');
+  act(() => vi.advanceTimersByTime(100));
   expect(status).toBeEmptyDOMElement();
 });

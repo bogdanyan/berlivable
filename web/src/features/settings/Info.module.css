@@ -60,11 +60,16 @@
   overflow-wrap: anywhere;
 }
 
-.steps {
+.steps,
+.points {
   display: grid;
   gap: var(--space-sm);
   margin: 0;
   padding-inline-start: 1.25rem;
+}
+
+.points {
+  list-style: disc;
 }
 
 .note {
