@@ -86,7 +86,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T3 Date and time in search
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `backend/app/routers/utilities.py`, `backend/app/schemas/search.py`, and their tests.
 - **Delivers:** both search endpoints judge season and hours at `at` instead of now.

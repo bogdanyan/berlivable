@@ -79,7 +79,8 @@ Each task edits only its own section.
 
 ### T3 Date and time in search
 
-Not started. `PointQuery` accepts and validates `at` but does not apply it yet.
+- `_local_time_parts` is the only source of the moment for both search endpoints.
+- `at` is already local to each point's cluster. Never convert it through UTC.
 
 ### T12 Import: new opening-hours formats
 

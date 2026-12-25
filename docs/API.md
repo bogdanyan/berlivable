@@ -87,8 +87,8 @@ All blocks are optional.
 - **`attribute_filters`:** `cluster_id`, `tags`, `is_open_now`, `is_accessible`, `is_pet_allowed`,
   `is_owner_verified`, `is_trusted`. Several tags mean all of them. Leave a flag out to ignore it.
 - **`is_trusted`:** likes minus dislikes is at least `TRUSTED_MIN_NET_LIKES` (3).
-- **`at`:** the moment at which open or closed is judged, as local time in the cluster's timezone. A
-  value with a UTC offset is a 400. Default: now. *Accepted but not applied until T3 is done.*
+- **`at`:** the moment at which open or closed is judged, as local time in the cluster's timezone.
+  Default: now. A UTC offset, a date without a time, or a Unix timestamp is a 400.
 - **`sort`:** `DISTANCE`, `LIKES` or `CREATED_AT`. Without `user_location`, a distance sort silently
   becomes id order and `radius_meters` is ignored.
 - **`limit`:** 1 to 2000, default 50.
@@ -97,9 +97,9 @@ The response is a GeoJSON `FeatureCollection` with `total`, `limit` and `offset`
 `id` and these properties: `name`, `tags` (names only), `is_open_now`, `distance_meters`, `likes`,
 `dislikes`, `user_vote`, `updated_at`.
 
-**`is_open_now`** is `true`, `false`, or `null` for unknown hours. The season is checked first:
-outside it the answer is `false`, even without hours on file. Filtering by `is_open_now: true` also
-drops unknown hours.
+**`is_open_now`** is `true`, `false`, or `null` for unknown hours, judged at `at`. The season is
+checked first: outside it the answer is `false`, even without hours on file. Filtering by
+`is_open_now: true` also drops unknown hours.
 
 ### `POST /utilities/search/clusters`: public
 

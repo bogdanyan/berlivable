@@ -15,6 +15,7 @@ precisely because it breaks the array convention, so the lon/lat order can't be 
 """
 
 import datetime
+import re
 from enum import StrEnum
 from typing import Literal, Self
 
@@ -27,6 +28,8 @@ from app.schemas.common import UtcDatetime
 # a correlated `EXISTS` subquery to the plan.
 MAX_RADIUS_METERS = 200_000  # ~200 km — far beyond one cluster's extent
 MAX_FILTER_TAGS = 20
+
+_BARE_DATE = re.compile(r"\s*\d{4}-\d{2}-\d{2}\s*")
 
 # --------------------------------------------------------------------------------------
 # Request
@@ -117,11 +120,19 @@ class PointQuery(BaseModel):
     spatial_filter: SpatialFilter | None = None
     attribute_filters: AttributeFilters | None = None
     # The moment open/closed is judged at, as wall-clock time in the point's cluster timezone.
-    # Absent = now. ⚠️ Part of the contract but not applied yet: task T3 in `docs/PROGRESS.md`.
+    # Absent = now.
     at: datetime.datetime | None = Field(
         default=None,
         description="Local wall-clock time without offset, e.g. `2027-07-15T14:00`. Default: now.",
     )
+
+    @field_validator("at", mode="before")
+    @classmethod
+    def _at_has_a_time(cls, v: object) -> object:
+        # Pydantic would read a bare date as midnight, when most places are closed.
+        if isinstance(v, str) and _BARE_DATE.fullmatch(v):
+            raise ValueError("at must include a time, like 2027-07-15T14:00")
+        return v
 
     @field_validator("at")
     @classmethod

@@ -275,6 +275,43 @@ def test_open_now_is_applied_by_both(client, seeded_db: Session) -> None:
     assert sum(cell["count"] for cell in clusters["cells"]) == search["total"]
 
 
+@pytest.mark.parametrize("is_open_now", [None, True, False])
+def test_the_cells_sum_to_what_search_counts_at_a_chosen_moment(
+    client, seeded_db: Session, is_open_now: bool | None
+) -> None:
+    """Both endpoints judge the same moment. Half the places are in season only in July."""
+    points = seeded_db.scalars(select(UtilityPoint).order_by(UtilityPoint.id)).all()
+    for index, point in enumerate(points):
+        summer_only = index % 2 == 0
+        point.season_start_month = point.season_end_month = 7 if summer_only else None
+        point.operating_hours = [
+            OperatingHours(
+                day_of_week=day,
+                open_time=datetime.time(0, 0),
+                close_time=datetime.time(0, 0),
+                is_24h=True,
+            )
+            for day in range(7)
+        ]
+    seeded_db.flush()
+
+    everything, summer = len(points), len(points[::2])
+    open_at = {"2027-07-15T14:00": everything, "2027-02-15T14:00": everything - summer}
+    for at, open_count in open_at.items():
+        body = {
+            "at": at,
+            "spatial_filter": {"bbox": CLUSTER_BOUNDS},
+            "attribute_filters": {"is_open_now": is_open_now},
+        }
+        clusters = _cells(client, body)
+        search = client.post(SEARCH_URL, json={**body, "pagination": {"limit": 1}}).json()
+
+        assert sum(cell["count"] for cell in clusters["cells"]) == search["total"]
+        assert clusters["total"] == search["total"]
+        expected = {None: everything, True: open_count, False: everything - open_count}
+        assert search["total"] == expected[is_open_now]
+
+
 def test_a_removed_point_leaves_both_answers_together(client, seeded_db: Session) -> None:
     """`is_active` is the one condition *not* inside `PointQuery`, so it is stated twice."""
     before = _cells(client, {"spatial_filter": {"bbox": CLUSTER_BOUNDS}})["total"]
