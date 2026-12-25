@@ -19,6 +19,8 @@ into "open every day, April to September".
 import re
 from dataclasses import dataclass
 
+from app.ingest.hours import parse_opening_hours
+
 #: German month names, full and in the abbreviations a maintainer might switch to. Written out
 #: rather than taken from a locale: `locale.nl_langinfo` depends on what the container has
 #: installed, and a feed's German must parse the same on every machine.
@@ -73,10 +75,12 @@ _LEADING_PERIOD = re.compile(
 #: Signs that the text after the period speaks about another part of the year, so that the period
 #: alone is not the season.
 _OTHER_PERIOD = re.compile(
-    rf"\d{{1,2}}\.\d{{1,2}}\.(?!\d)|\b(?:{_MONTH_NAME})\b|\bsonst\b|übrige|ganzjährig|außerhalb"
+    rf"\d{{1,2}}\.\d{{1,2}}\.|\b(?:{_MONTH_NAME})\b|\bsonst\b|übrige|ganzjährig|außerhalb"
     r"|sommer|winter|frühling|frühjahr|herbst",
     re.IGNORECASE,
 )
+#: Signs that the period may be when the place is closed. It is a season only beside readable hours.
+_CLOSING = re.compile(r"geschlossen|schließ|pause|ferien", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -116,7 +120,8 @@ def split_season(raw: str | None) -> tuple[list[int] | None, str]:
     can read what is left. The season stands even where those hours cannot be read.
 
     Returns `(None, text)` unchanged when there is no such period, when it names a month nobody has,
-    or when the rest speaks about another part of the year. `"ab 01.05: Di: 14:00 - 16:00 Uhr"` and
+    when the rest speaks about another part of the year, or when the period may be a closing time:
+    `"November-März\\ngeschlossen"`. `"ab 01.05: Di: 14:00 - 16:00 Uhr"` and
     `"Mo - Fr: 13:00 - 18:00 Uhr (bis 28.08. geöffnet)"` are hours text with a date in them.
     """
     text = raw or ""
@@ -130,5 +135,7 @@ def split_season(raw: str | None) -> tuple[list[int] | None, str]:
     else:
         start, end = int(match.group("from_month")), int(match.group("to_month"))
     if not (1 <= start <= 12 and 1 <= end <= 12) or _OTHER_PERIOD.search(rest):
+        return None, text
+    if _CLOSING.search(rest) and not parse_opening_hours(rest).rules:
         return None, text
     return [start, end], rest

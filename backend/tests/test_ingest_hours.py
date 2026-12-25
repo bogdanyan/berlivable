@@ -107,6 +107,13 @@ class TestGroups:
             "Mo-Fr 8-18, Do 8-14",
             "Täglich 8-20, So 10-18",
             "Mo-Fr 8-16, Do 10-18",
+            # The same with the specific day first.
+            "Do 8-14, Mo-Fr 8-18",
+            "So 10-18\nTäglich 8-20",
+            # Extra hours, or instead of the others?
+            "Mo-Fr 14-18, Mi 9-12",
+            "Mi 9-12; Mo-Fr 14-18",
+            "Mo-Mi 9-12, Mi-Fr 14-18",
             # Days without a window, a day both open and closed, "closed" without a day.
             "Mo-Fr 8-16, Sa",
             "Mo-So 10-18, Mo geschlossen",
@@ -121,6 +128,14 @@ class TestGroups:
     def test_a_group_may_extend_a_day(self):
         assert week("Mo-Fr 10:00-15:00\nDo 10:00-18:00")["Do"] == ["10:00-15:00", "10:00-18:00"]
 
+    def test_the_same_days_may_have_a_second_window(self):
+        expected = on("Mo Di", "09:00-12:00", "14:00-18:00")
+        assert week("Mo-Di 9-12, 14-18") == expected
+        assert week("Mo-Di 9-12\nMo, Di 14-18") == expected
+
+    def test_a_window_may_be_repeated(self):
+        assert week("Mo 8-18, Mo-Fr 8-18") == on("Mo Di Mi Do Fr", "08:00-18:00")
+
 
 class TestSeason:
     @pytest.mark.parametrize(
@@ -130,6 +145,12 @@ class TestSeason:
             ("Geöffnet: 01.06.-31.08. Mo-Fr 9-17 Sa 9-15", [6, 8], "Mo-Fr 9-17 Sa 9-15"),
             ("01.06. - 31.08.: \nMo - Fr: 09:00 - 17:00 Uhr", [6, 8], "Mo - Fr: 09:00 - 17:00 Uhr"),
             ("April-Oktober", [4, 10], ""),
+            # Closed on one day, not in this period.
+            (
+                "01.06.-31.08.\nMo geschlossen, Di-So 10-18",
+                [6, 8],
+                "Mo geschlossen, Di-So 10-18",
+            ),
             (
                 "April-Oktober \n (während der Öffnungszeiten des Kiosks)",
                 [4, 10],
@@ -150,6 +171,13 @@ class TestSeason:
             "01.06.-31.08.\nMo-Fr 9-17\n01.09.-31.10.\nMo 9-12",
             "April-Oktober\nMo-Fr 9-17\nNovember-März\nMo 9-12",
             "April-Oktober\nMo-Fr 9-17, sonst nach Vereinbarung",
+            "01.06.-31.08.\nMo-Fr 9-17\nab 01.09.2026: Mo 9-12",
+            "01.06.-31.08.\nMo-Fr 9-17\nab 01.09.26: Mo 9-12",
+            # The place is closed in this period.
+            "November-März\ngeschlossen",
+            "01.07.-31.08. Mo-Fr geschlossen",
+            "01.07.-31.08.\nSommerpause",
+            "01.07.-31.08.\nGeschlossen, Auskunft 9-12 Uhr",
         ],
     )
     def test_left_alone(self, text):

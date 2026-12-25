@@ -28,8 +28,9 @@ Therefore unparsed:
 - holidays: `"Sa, So, Feiertage: 10-20 Uhr"` is refused **whole**; the schema has no holidays
 - hours that differ by season: a place has one season and one week
 - typing errors that leave a doubt: `"Mo Mi,Do 10-15"` may lack a comma or a dash
-- groups that overlap on one day, unless the later one contains the earlier: `"Mo-Fr 8-18, Do 8-14"`
-  is an exception, and adding the two up would publish a Thursday afternoon that does not exist
+- a day named by two groups, where one may be an exception: `"Mo-Fr 8-18, Do 8-14"`,
+  `"Do 8-14, Mo-Fr 8-18"` or `"Mo-Fr 14-18, Mi 9-12"`. Adding the two up would publish hours that do
+  not exist. `_refuse_exceptions` holds the clear cases that are read
 
 ⚠️ An **operating period** is not hours and is not read here: `app.ingest.season` takes it off a
 value before it reaches this parser.
@@ -108,7 +109,7 @@ def parse_opening_hours(raw: str | None) -> HoursParse:
         return HoursParse(rules=tuple(_rule(day, always_open=True) for day in _ALL_DAYS))
 
     lines = [line.strip() for line in _LINE_BREAK.split(text) if line.strip()]
-    rules: list[SuggestedHours] = []
+    groups: list[list[SuggestedHours]] = []
     closed: set[int] = set()
     # The days a headless window takes. Every day to begin with — a value that never names one
     # applies to all seven — and then whatever the last group that *did* name its days used.
@@ -124,8 +125,9 @@ def parse_opening_hours(raw: str | None) -> HoursParse:
                     closed.update(days)
                     continue
                 group = _window_rules(match, days)
-                _refuse_exceptions(rules, group)
-                rules.extend(group)
+                _refuse_exceptions(groups, group)
+                groups.append(group)
+        rules = [rule for group in groups for rule in group]
         if any(rule.day_of_week in closed for rule in rules):
             raise ValueError("a day is both open and closed")
     except ValueError:
@@ -172,20 +174,28 @@ def _window_rules(match: re.Match[str], days: tuple[int, ...]) -> list[Suggested
     return [_rule(day, opens=opens, closes=closes, always_open=always_open) for day in days]
 
 
-def _refuse_exceptions(earlier: list[SuggestedHours], group: list[SuggestedHours]) -> None:
-    """`ValueError` where `group` overlaps an earlier window of its day without containing it.
+def _refuse_exceptions(earlier: list[list[SuggestedHours]], group: list[SuggestedHours]) -> None:
+    """`ValueError` where `group` may replace an earlier group's window instead of adding to it.
 
-    Rules add up, so an exception that shortens a day cannot be expressed by adding its window.
+    Rules add up, so an exception cannot be expressed. On a day both groups name, `group` may:
+
+    - repeat the same window
+    - add a separate window, if both groups name the same days (a lunch break)
+    - contain the earlier window, if it names fewer days: the specific day extends the general rule
     """
-    for rule in group:
-        opens, closes = _minutes(rule)
-        for other in earlier:
-            if other.day_of_week != rule.day_of_week:
-                continue
-            other_opens, other_closes = _minutes(other)
-            overlaps = opens < other_closes and other_opens < closes
-            if overlaps and not (opens <= other_opens and other_closes <= closes):
-                raise ValueError("overlapping windows on one day")
+    days = {rule.day_of_week for rule in group}
+    for other_group in earlier:
+        other_days = {rule.day_of_week for rule in other_group}
+        if not days & other_days:
+            continue
+        # Every rule of a group has the same window.
+        opens, closes = _minutes(group[0])
+        other_opens, other_closes = _minutes(other_group[0])
+        same = (opens, closes) == (other_opens, other_closes)
+        separate = closes <= other_opens or other_closes <= opens
+        contains = opens <= other_opens and other_closes <= closes
+        if not (same or (separate and days == other_days) or (contains and days < other_days)):
+            raise ValueError("a group may be an exception to an earlier one")
 
 
 def _minutes(rule: SuggestedHours) -> tuple[int, int]:
