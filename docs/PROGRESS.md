@@ -51,8 +51,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
 | 0 | T1 | |
 | 1 | T2, T3, T4, T12 in parallel | T1 |
 | 2 | T5, T6, T7 in parallel | T4 |
-| 3 | T8 | T2, T3, T5, T6, T7, T12 |
-| 4 | T9, T10 in parallel | T8 |
+| 3 | T8, T13 in parallel | T2, T3, T5, T6, T7, T12 |
+| 4 | T9, T10 in parallel | T8, T13 |
 | 5 | T11 | T9, T10 |
 
 ## T1 Repository and contracts
@@ -146,12 +146,12 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T7 Place, suggest, settings, onboarding
 
-**Status:** done, except the legal text, which the project owner supplies
+**Status:** done
 
 - **Owns:** `web/src/features/place/`, `web/src/features/suggest/`, `web/src/features/settings/`,
   `web/src/features/onboarding/`.
-- **Delivers:** also the data sources page and the imprint and privacy page (the project owner
-  supplies the legal text).
+- **Delivers:** also the data sources page, and the imprint and privacy page with placeholders (T9
+  fills them).
 - **Done when:** every unsupported control shows the badge and sends no request, and each place names
   its source.
 
@@ -167,8 +167,22 @@ One task is one branch and one pull request. Technical decisions and their reaso
   - Every screen checked against the real API, in both languages and themes, and with the API stopped.
   - The console's import and place editing checked by hand.
   - A pass over all docs.
+  - On a phone, the "location blocked" message no longer covers the map credit.
 - **Done when:** a fresh clone reaches a working app using only the guide, all checks pass in both
   modes, and the project owner has approved the local app.
+
+## T13 Import: texts in German
+
+**Status:** not started
+
+- **Owns:** `backend/app/ingest/` and the import tests in `backend/tests/`.
+- **Why:** the import adds English words to German data, such as `Public toilet: …`,
+  `Public drinking fountain: …`, `Operated by …`, `Model:`, `Installed` and `Opening hours:`. They
+  show in the German interface.
+- **Delivers:** the import writes these words in German. The web app's special case for `Free` in
+  `web/src/features/place/` is changed to match.
+- **Done when:** no English word added by the import is left, and an update of already imported places
+  changes their texts without creating duplicates.
 
 ## T9 Production deployment
 
@@ -188,6 +202,9 @@ One task is one branch and one pull request. Technical decisions and their reaso
 - **API:** region Frankfurt if the free plan allows it, with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true`,
   `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
   and hop count carry the visitor's IP, and that `SHOW search_path` on port 6543 includes `extensions`.
+- **Imprint and privacy, before publishing:** replace the placeholders on `/legal` with a short text
+  in both languages, cut to what a competition demo needs. The project owner supplies it. Leave no
+  placeholder on the public site.
 - **Licences:** the site serves `licenses.md` (made by the web build) and both font licences.
 - **Keep-alive:** a daily workflow sends a few real search requests. GitHub stops scheduled workflows
   after 60 days without activity in the repository.
