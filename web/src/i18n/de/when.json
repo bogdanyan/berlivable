@@ -1,3 +1,15 @@
 {
-  "title": "Datum und Uhrzeit"
+  "title": "Datum und Uhrzeit",
+  "moment": "Zeitpunkt",
+  "now": "Zeitpunkt: jetzt",
+  "explanation": "Zeigt, was zu einem anderen Zeitpunkt geöffnet ist, zum Beispiel im Sommer. Es gilt die Berliner Zeit.",
+  "summerDay": "Sommertag: {{date}}",
+  "reset": "Zurück zu jetzt",
+  "date": "Datum",
+  "time": "Uhrzeit",
+  "dateError": "Bitte ein vollständiges Datum zwischen 2020 und 2099 eingeben.",
+  "timeError": "Bitte eine vollständige Uhrzeit eingeben.",
+  "apply": "Anzeigen",
+  "cancel": "Abbrechen",
+  "notice": "Gewählter Zeitpunkt: {{date}}"
 }

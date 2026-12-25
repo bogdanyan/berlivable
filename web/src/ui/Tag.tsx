@@ -76,8 +76,8 @@ export function TagToggle({ tag, selected, onToggle }: ToggleProps) {
   );
 }
 
-/** A tag filter with its action label, for the grid on Home. */
-export function CategoryTile({ tag, selected, onToggle }: ToggleProps) {
+/** A tag filter with its action label, for the grid on Home. `note`: "No open data yet". */
+export function CategoryTile({ tag, selected, onToggle, note }: ToggleProps & { note?: string }) {
   const { t } = useTranslation('common');
   const { actionKey } = tagStyle(tag);
   return (
@@ -90,6 +90,7 @@ export function CategoryTile({ tag, selected, onToggle }: ToggleProps) {
     >
       <TagIcon tag={tag} size={26} decorative />
       <span className={styles.categoryLabel}>{actionKey ? t(actionKey) : tagLabel(tag, t)}</span>
+      {note && <span className={styles.categoryNote}>{note}</span>}
     </button>
   );
 }

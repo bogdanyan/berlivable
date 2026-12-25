@@ -173,6 +173,7 @@ export default function GalleryPage() {
                 tag={tag}
                 selected={tags.includes(tag)}
                 onToggle={() => setTags(toggled(tags, tag))}
+                note={tag === 'dog_bowl' ? t('common:noData') : undefined}
               />
             ))}
           </CategoryGrid>

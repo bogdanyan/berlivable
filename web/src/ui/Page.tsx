@@ -42,7 +42,8 @@ interface DetailProps {
 }
 
 /** React Router numbers the entries of this visit; the first one is 0. */
-const cameFromInside = () => ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0;
+export const cameFromInside = () =>
+  ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0;
 
 /**
  * A page opened from a main destination. Its route needs `handle: { detail: true }`, which hides

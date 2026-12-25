@@ -53,6 +53,7 @@
   "city": "Berlin",
   "open": {
     "yes": "Jetzt geöffnet",
+    "then": "Geöffnet",
     "no": "Geschlossen",
     "unknown": "Öffnungszeiten unbekannt"
   },

@@ -30,5 +30,11 @@
   "sort": {
     "distance": "Distance",
     "rating": "Rating"
-  }
+  },
+  "openThen": {
+    "label": "Open at the selected time",
+    "description": "Show places that are open at the selected date and time"
+  },
+  "apply": "Apply",
+  "reset": "Reset"
 }

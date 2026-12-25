@@ -1,3 +1,15 @@
 {
-  "title": "Date and time"
+  "title": "Date and time",
+  "moment": "Time",
+  "now": "Time: now",
+  "explanation": "See what is open at another moment, for example in summer. Times are Berlin time.",
+  "summerDay": "Summer day: {{date}}",
+  "reset": "Back to now",
+  "date": "Date",
+  "time": "Time",
+  "dateError": "Enter a full date between 2020 and 2099.",
+  "timeError": "Enter a full time.",
+  "apply": "Show",
+  "cancel": "Cancel",
+  "notice": "Selected moment: {{date}}"
 }

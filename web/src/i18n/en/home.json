@@ -1,3 +1,47 @@
 {
-  "title": "Places nearby"
+  "title": "Places nearby",
+  "categories": "What do you need?",
+  "categoriesError": "The categories could not be loaded. Some may be missing.",
+  "sort": {
+    "label": "Sort order",
+    "distance": "By distance",
+    "distanceOff": "By distance (needs location)",
+    "rating": "By rating"
+  },
+  "filters_zero": "Filters",
+  "filters_one": "Filters: {{count}} active",
+  "filters_other": "Filters: {{count}} active",
+  "location": {
+    "use": "Use my location",
+    "locating": "Finding location …",
+    "on": "Location: on",
+    "denied": "The browser does not share your location. Allow it for this site in the browser's settings to see distances. Everything else works without it.",
+    "unavailable": "Your location was not found. Try again later. Everything else works without it."
+  },
+  "results": "Places",
+  "total_one": "{{number}} place",
+  "total_other": "{{number}} places",
+  "updating": "Updating …",
+  "shown": "{{shown}} of {{total}} places",
+  "more": "Show more",
+  "error": "The places could not be loaded.",
+  "tooMany": "Too many requests. Please wait a few minutes.",
+  "older": "The list shows the last known state.",
+  "moreError": "More places could not be loaded.",
+  "season": {
+    "choose": "Choose a date",
+    "more_one": "{{number}} more place is closed for the season.",
+    "more_other": "{{number}} more places are closed for the season.",
+    "all_one": "{{number}} matching place is closed for the season at this time.",
+    "all_other": "{{number}} matching places are closed for the season at this time."
+  },
+  "empty": {
+    "nothing": "There are no places yet.",
+    "filtered": "No place matches: {{filters}}",
+    "allTags": "A place must offer everything you selected.",
+    "unknownHours": "Places with unknown hours are hidden.",
+    "loosen": "Active filters",
+    "remove": "Remove filter",
+    "removeAll": "Remove all filters"
+  }
 }

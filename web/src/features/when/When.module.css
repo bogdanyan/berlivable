@@ -1,0 +1,39 @@
+.dialog {
+  width: min(26rem, 100% - 2 * var(--space-lg));
+  max-height: calc(100dvh - 2 * var(--space-lg));
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+}
+
+.dialog[open] {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.dialog::backdrop {
+  background: #0a0e1a99;
+}
+
+.title {
+  font: var(--type-title-lg);
+}
+
+.text {
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  align-items: start;
+  gap: var(--space-md);
+}

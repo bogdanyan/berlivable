@@ -124,7 +124,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T5 Home, filters, date picker
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `web/src/features/home/`, `web/src/features/filters/`, `web/src/features/when/`.
 - **Done when:** the list sorts, filters and pages; refusing location leaves the page usable;

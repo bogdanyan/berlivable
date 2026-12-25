@@ -94,7 +94,30 @@ Each task edits only its own section. Facts and rules, no history.
 
 ### T5 Home, filters, date picker
 
-Not started. Changing `at` refetches the list and the map.
+**Shared parts** (no required props; they read the URL)
+- `PlaceList`, `WhenControl` and `WhenNotice` also stand on the map page. `PlaceList` brings its own
+  heading, states and date picker. `WhenControl` fills its container.
+- To offer the picker elsewhere, render `WhenDialog` and stop rendering it in `onClose`.
+
+**Date and time**
+- `at` is a Berlin clock reading. Convert "now" with `berlinTime()` and format `at` with `formatAt()`;
+  never pass it to `new Date()` without a timezone.
+- With `at` set, texts must not say "now": use `flagKey()` for the flag, `open.then` for a place.
+- Changing `at` refetches the list and the map.
+- Season check: the search does not return seasons. `PlaceList` counts the same filters at the same
+  weekday and time in July. More places there means that many are closed only for their season.
+
+**List**
+- Infinite queries use the key `['search', request, 'pages']`, because their data has another shape
+  than a single answer.
+- Queries set `networkMode: 'always'`; otherwise an offline request looks like endless loading.
+- A tag has no open data if a search for it alone, without flags, finds nothing.
+- A control that disappears when used hands the focus on: to the list, the first new place, or
+  `WhenControl`.
+
+**Filters**
+- *Apply* goes back first and then replaces that entry, so the previous page gets the new filters and
+  the history no extra entry.
 
 ### T6 Map
 
