@@ -1,40 +1,39 @@
 """Parsing German opening-hours text into `SuggestedHours`, or refusing to.
 
-Berlin's feeds write `oeffnungszeiten` as free text. Over the 510 toilets and the 126 cool rooms it
-falls into these shapes:
+Berlin's feeds write `oeffnungszeiten` as free text. What is read:
 
-| Shape | Toilets | Cool rooms | Result |
-|---|---|---|---|
-| `"24h"` | 330 | — | seven `is_24h` rules |
-| empty / null | 41 | — | no hours |
-| `"Mo-Sa 07:00-22:00\\nSo 10:00-22:00"`, `"Mo-Sa: 10-19 Uhr"` | 46 | 62 | parsed |
-| `"Mo - Do: 9-16 Uhr; \\nFr: 9-12 Uhr"` | — | 29 | parsed — `;` is a line break |
-| `"Mo, Di, Do: 10-13 Uhr;  14-17 Uhr"` | — | 1 | parsed — the tail line inherits `Mo, Di, Do` |
-| `"Mo, Di, Do: 12-19 Uhr"`, `"Mo-Di, Do-Fr: 9-19 Uhr"` | 7 | 6 | parsed — a comma day-list |
-| `"Öffnungszeiten Friedhof"`, `"an Hitzetagen ab 30°C"` | 86 | 29 | **unparsed** |
+| Shape | Example |
+|---|---|
+| always open | `"24h"` |
+| days and a window | `"Mo-Sa 07:00-22:00"`, `"Mo, Di: 10-13 Uhr"`, `"Montag bis Freitag 7-15"` |
+| every day | `"6-20 Uhr"`, `"Täglich 07:00-19:00"`, `"tgl. 6-22 Uhr"` |
+| the weekend | `"WE 10:00 - 17:00 Uhr"` |
+| several groups on one line | `"Di-Fr 10:00-19:00, Sa 11:00-15:00"`, `"Mo-Do 9-17 Fr 9-15"` |
+| several windows a day | `"Mo,Di,Do 10:00-13:00, 14:00-17:00"` |
+| a closed day | `"Mo: 10-18 Uhr, Di: Geschlossen, Mi-So: 10-18 Uhr"` |
 
-A day range may be written strictly or loosely (`"Mo: 8-16 Uhr"`, `"08:00 Uhr - 20:00 Uhr"`), may
-omit its days, and a comma day-list's members may themselves be ranges.
+Groups are separated by a line break, `;`, `,`, or by the next day name alone.
 
-⚠️ **A line with no days of its own continues the line before it**, and only the *first* line of a
+⚠️ **A window with no days of its own continues the group before it**, and only the *first* one of a
 value means every day. `"Mo, Di, Do: 10-13 Uhr; 14-17 Uhr"` is a lunch break on three days, not
-three days plus a headless afternoon everybody gets: read the other way it publishes Saturday and
-Sunday hours the feed never stated, over an office that is shut.
+three days plus an afternoon everybody gets.
 
-⚠️ **A value parses all-or-nothing.** One line we cannot read and the entire string is carried
-verbatim into `description` instead, with no rules at all. Half-parsing `"April-Sept. 07:00-22:00
-\\nOkt. - März 08:00-20:00"` would publish summer hours as the year-round truth, and an "open now"
-badge that is confidently wrong is worse than one that is absent — the whole point of the feature
-is that a person walked somewhere on the strength of it.
+⚠️ **A value parses all-or-nothing.** One part we cannot read and the entire string is carried
+verbatim into `description` instead, with no rules at all: an "open now" badge that is confidently
+wrong is worse than one that is absent.
 
-Deliberately out of scope, and therefore unparsed: anything qualified in prose (`"(je nach
-Raumbelegung)"`, `"bei Veranstaltungen"`), and any day this vocabulary has no name for —
-`"Sa, So, Feiertage: 10:00 - 20:00 Uhr"` is refused **whole** rather than read as a weekend,
-because a holiday is not a weekday and the schema cannot hold one.
+Therefore unparsed:
 
-⚠️ An **operating period** is not hours and is not read here: `app.ingest.season` takes a
-`"01.06. - 31.08.:"` line off a value before it reaches this parser, and the two month columns
-are where it lands.
+- anything qualified in prose: `"(je nach Raumbelegung)"`, `"(und nach Vereinbarung)"`
+- holidays: `"Sa, So, Feiertage: 10-20 Uhr"` is refused **whole**; the schema has no holidays
+- hours that differ by season: a place has one season and one week
+- typing errors that leave a doubt: `"Mo Mi,Do 10-15"` may lack a comma or a dash
+- a day named by two groups, where one may be an exception: `"Mo-Fr 8-18, Do 8-14"`,
+  `"Do 8-14, Mo-Fr 8-18"` or `"Mo-Fr 14-18, Mi 9-12"`. Adding the two up would publish hours that do
+  not exist. `_refuse_exceptions` holds the clear cases that are read
+
+⚠️ An **operating period** is not hours and is not read here: `app.ingest.season` takes it off a
+value before it reaches this parser.
 """
 
 import datetime
@@ -52,20 +51,33 @@ _ALL_DAYS = tuple(_DAY_OF_WEEK[day] for day in _WEEK_ORDER)
 
 _ALWAYS_OPEN = "24h"
 
-_DAY = "|".join(_WEEK_ORDER)
+#: Each day by its abbreviation or its full name; the first two letters identify it either way.
+#: `Sonnabend` is left out: it is a Saturday that starts like a Sunday.
+_DAY = (
+    r"(?:Mo(?:ntag)?|Di(?:enstag)?|Mi(?:ttwoch)?|Do(?:nnerstag)?|Fr(?:eitag)?|Sa(?:mstag)?"
+    r"|So(?:nntag)?)(?![^\W\d_])"
+)
+_TO = r"\s*(?:[-–]|bis\b)\s*"
 #: `7`, `07`, `7:30`, `7.30` — the feed uses all four, sometimes within one value.
 _TIME = r"\d{1,2}(?:[:.]\d{2})?"
 #: An `Uhr` may follow either end, or neither. En dash appears alongside the hyphen.
-_RANGE = rf"(?P<open>{_TIME})\s*(?:Uhr)?\s*[-–]\s*(?P<close>{_TIME})\s*(?:Uhr)?"
+_RANGE = rf"(?P<open>{_TIME})\s*(?:Uhr)?{_TO}(?P<close>{_TIME})\s*(?:Uhr\b)?"
 
 #: `Mo`, `Mo-Fr`, `Mo, Di, Do`, and `Mo, Mi-Fr` — one day, a range, a list, or a list of ranges.
 #: ⚠️ Every member has to be a **day this vocabulary names**: the head is what refuses
 #: `"Sa, So, Feiertage: …"` whole, which is the all-or-nothing rule doing its job rather than a gap.
-_SPAN = rf"(?:{_DAY})(?:\s*[-–]\s*(?:{_DAY}))?"
-_DAYS = rf"(?P<days>{_SPAN}(?:\s*,\s*{_SPAN})*)"
+_SPAN = rf"{_DAY}(?:{_TO}{_DAY})?"
+_DAILY = r"(?:Täglich\b|tgl\.)"
+_WEEKEND = r"WE\b"
+_HEAD = rf"(?:{_DAILY}|{_WEEKEND}|{_SPAN}(?:\s*,\s*{_SPAN})*)"
 
-_WITH_DAYS = re.compile(rf"^{_DAYS}\s*:?\s*{_RANGE}$", re.I)
-_EVERY_DAY = re.compile(rf"^{_RANGE}$", re.I)
+#: One group: its days, a window or "closed", and what ends it — a comma, the end of the line, or
+#: the next group's days.
+_GROUP = re.compile(
+    rf"\s*(?:(?P<days>{_HEAD})\s*:?\s*)?(?:(?P<closed>geschlossen\b)|{_RANGE})\s*"
+    rf"(?:,\s*|$|(?={_HEAD}))",
+    re.I,
+)
 
 #: ⚠️ `;` is a line break, not punctuation. Berlin's cool-rooms feed writes its week as
 #: `"Mo - Do: 09:00 - 16:00 Uhr; \nFr: 09:00 - 12:00 Uhr"` — sometimes with the newline, sometimes
@@ -97,24 +109,37 @@ def parse_opening_hours(raw: str | None) -> HoursParse:
         return HoursParse(rules=tuple(_rule(day, always_open=True) for day in _ALL_DAYS))
 
     lines = [line.strip() for line in _LINE_BREAK.split(text) if line.strip()]
-    rules: list[SuggestedHours] = []
-    # The days a headless line takes. Every day to begin with — a value that never names one applies
-    # to all seven — and then whatever the last line that *did* name its days used.
+    groups: list[list[SuggestedHours]] = []
+    closed: set[int] = set()
+    # The days a headless window takes. Every day to begin with — a value that never names one
+    # applies to all seven — and then whatever the last group that *did* name its days used.
     days = _ALL_DAYS
     try:
         for line in lines:
-            days, parsed = _parse_line(line, days)
-            rules.extend(parsed)
+            for match in _groups(line):
+                if match.group("days"):
+                    days = _expand_days(match.group("days"))
+                if match.group("closed"):
+                    if not match.group("days"):
+                        raise ValueError(f"closed, but not when: {line!r}")
+                    closed.update(days)
+                    continue
+                group = _window_rules(match, days)
+                _refuse_exceptions(groups, group)
+                groups.append(group)
+        rules = [rule for group in groups for rule in group]
+        if any(rule.day_of_week in closed for rule in rules):
+            raise ValueError("a day is both open and closed")
     except ValueError:
         return HoursParse(unparsed=text)
 
-    # Two lines can name the same day and window ("Mo-Fr 8-18" then "Mo 8-18"); the schema refuses
+    # Two groups can name the same day and window ("Mo-Fr 8-18" then "Mo 8-18"); the schema refuses
     # exact duplicates, and they say the same thing, so collapse rather than refuse the value.
     # Keyed by hand because a pydantic model is not hashable.
     seen: dict[tuple[int, bool, datetime.time, datetime.time], SuggestedHours] = {}
     for rule in rules:
         seen.setdefault((rule.day_of_week, rule.is_24h, rule.open_time, rule.close_time), rule)
-    # ⚠️ Sorted, not in the order the lines happened to arrive. The rule set is what identity and
+    # ⚠️ Sorted, not in the order the groups happened to arrive. The rule set is what identity and
     # change detection are computed over (`keys.content_hash` and the ledger `snapshot`), and those
     # are order-**sensitive** by design — see that function. A source that writes the same week as
     # "So 10-22\nMo-Sa 7-22" one year and the other way round the next must not read as a change to
@@ -127,51 +152,82 @@ def parse_opening_hours(raw: str | None) -> HoursParse:
     return HoursParse(rules=tuple(deduplicated))
 
 
-def _parse_line(
-    line: str, inherited: tuple[int, ...]
-) -> tuple[tuple[int, ...], list[SuggestedHours]]:
-    """One line to the days it is about and its rules. `ValueError` for any other shape.
-
-    `inherited` is what a line with no day head of its own is about — see `parse_opening_hours`.
-    The days are handed back so the next line can inherit from this one in turn.
-    """
-    match = _WITH_DAYS.match(line)
-    if match:
-        days = _expand_days(match.group("days"))
-    else:
-        match = _EVERY_DAY.match(line)
+def _groups(line: str) -> list[re.Match[str]]:
+    """The groups of one line, which must cover all of it. `ValueError` for any other shape."""
+    groups: list[re.Match[str]] = []
+    position = 0
+    while position < len(line):
+        match = _GROUP.match(line, position)
         if not match:
             raise ValueError(f"unrecognized opening-hours line: {line!r}")
-        days = inherited
+        groups.append(match)
+        position = match.end()
+    return groups
 
+
+def _window_rules(match: re.Match[str], days: tuple[int, ...]) -> list[SuggestedHours]:
     opens = _parse_time(match.group("open"))
     closes = _parse_time(match.group("close"))
     # `0-24 Uhr` and `00:00-00:00` both mean all day. The schema refuses a zero-length window, so
     # this has to become the `is_24h` rule it describes rather than a window nobody can be open for.
     always_open = opens == closes
-    return days, [_rule(day, opens=opens, closes=closes, always_open=always_open) for day in days]
+    return [_rule(day, opens=opens, closes=closes, always_open=always_open) for day in days]
+
+
+def _refuse_exceptions(earlier: list[list[SuggestedHours]], group: list[SuggestedHours]) -> None:
+    """`ValueError` where `group` may replace an earlier group's window instead of adding to it.
+
+    Rules add up, so an exception cannot be expressed. On a day both groups name, `group` may:
+
+    - repeat the same window
+    - add a separate window, if both groups name the same days (a lunch break)
+    - contain the earlier window, if it names fewer days: the specific day extends the general rule
+    """
+    days = {rule.day_of_week for rule in group}
+    for other_group in earlier:
+        other_days = {rule.day_of_week for rule in other_group}
+        if not days & other_days:
+            continue
+        # Every rule of a group has the same window.
+        opens, closes = _minutes(group[0])
+        other_opens, other_closes = _minutes(other_group[0])
+        same = (opens, closes) == (other_opens, other_closes)
+        separate = closes <= other_opens or other_closes <= opens
+        contains = opens <= other_opens and other_closes <= closes
+        if not (same or (separate and days == other_days) or (contains and days < other_days)):
+            raise ValueError("a group may be an exception to an earlier one")
+
+
+def _minutes(rule: SuggestedHours) -> tuple[int, int]:
+    """A window in minutes from its day's midnight; one that ends the next day runs past 1440."""
+    opens = rule.open_time.hour * 60 + rule.open_time.minute
+    closes = rule.close_time.hour * 60 + rule.close_time.minute
+    return opens, closes if closes > opens else closes + 24 * 60
 
 
 def _expand_days(head: str) -> tuple[int, ...]:
-    """`Mo`, `Mo-Sa`, `Mo, Di, Do` or any mixture of the three, to the days they name.
+    """A group's day head to the days it names.
 
     Duplicates are left in — `parse_opening_hours` collapses identical rules anyway, and a feed
     writing `"Mo, Mo-Fr"` is odd rather than wrong.
     """
+    if re.fullmatch(_DAILY, head, re.I):
+        return _ALL_DAYS
+    if re.fullmatch(_WEEKEND, head, re.I):
+        return _expand_span("Sa", "So")
     days: list[int] = []
     for part in head.split(","):
-        span = [piece.strip() for piece in re.split(r"[-–]", part, maxsplit=1)]
+        span = re.split(_TO, part.strip(), maxsplit=1, flags=re.I)
         days.extend(_expand_span(span[0], span[1] if len(span) > 1 else None))
     return tuple(days)
 
 
 def _expand_span(start: str, end: str | None) -> tuple[int, ...]:
     """`Mo`, or `Mo-Sa` inclusive. Ranges run in German week order, so `Sa-So` is a weekend."""
-    canonical = {day.casefold(): day for day in _WEEK_ORDER}
-    first = _WEEK_ORDER.index(canonical[start.casefold()])
+    first = _WEEK_ORDER.index(start[:2].capitalize())
     if end is None:
         return (_DAY_OF_WEEK[_WEEK_ORDER[first]],)
-    last = _WEEK_ORDER.index(canonical[end.casefold()])
+    last = _WEEK_ORDER.index(end[:2].capitalize())
     span = range(first, last + 1) if first <= last else [*range(first, 7), *range(0, last + 1)]
     return tuple(_DAY_OF_WEEK[_WEEK_ORDER[index]] for index in span)
 

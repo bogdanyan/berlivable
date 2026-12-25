@@ -11,7 +11,7 @@ Field mapping:
 | `kuehle_raeume` | `short_location(...)` → `name`; untrimmed → `description` when it differs |
 | `adresse`, `bezirk` | `address` |
 | geometry | `coordinates`, reprojected from EPSG:25833 |
-| `oeffnungszeiten` | a leading `"01.06. - 31.08.:"` line → `season`; the rest → the hours |
+| `oeffnungszeiten` | a leading `"Geöffnet: 01.06.-31.08."` → `season`; the rest → the hours |
 | `hinweis` | `description` — **and** the source of the amenity tags |
 | `rollstuhlgerechter_zugang` | `is_accessible` |
 | `id` | `external_id` — recorded, never matched on |
@@ -19,8 +19,8 @@ Field mapping:
 | — | no `fees_desc`: the feed says nothing about price, and "Free" would be our claim, not its |
 
 ⚠️ **`is_accessible` is exact equality, never a substring test.** Three of the four values contain
-the word `rollstuhlgerecht` and only one of them means it: `eingeschränkt rollstuhlgerecht` (27
-records) and `nicht rollstuhlgerecht` (13) both read as a match to `in`. And "limited" does not earn
+the word `rollstuhlgerecht` and only one of them means it: `eingeschränkt rollstuhlgerecht` (28
+records) and `nicht rollstuhlgerecht` (15) both read as a match to `in`. And "limited" does not earn
 the flag — `is_accessible` is a promise about step-free access, the same call the toilets adapter
 made on `barrierearm`.
 
@@ -28,10 +28,10 @@ made on `barrierearm`.
 narrow on purpose: sentence by sentence, and never from a sentence carrying a negation. 15 of the
 `WC` mentions in this feed are *accessibility* statements — "Es ist kein rollstuhlgerechtes WC
 vorhanden" — and a keyword match without `_NEGATION` would tag every one of them as a toilet. The
-mapping is pinned by a regression table over all 126 records, so a re-worded feed fails a test
+mapping is pinned by a regression table over the whole saved feed, so a re-worded feed fails a test
 rather than the map.
 
-⚠️ `external_id_is_stable = False` (inherited). `id` runs 1…126 with no gaps, which is an export
+⚠️ `external_id_is_stable = False` (inherited). `id` runs 1…140 with no gaps, which is an export
 ordinal wearing an identifier's name. It is recorded, and the resolver rewrites it when the natural
 key re-matches.
 
@@ -46,7 +46,7 @@ from app.ingest import sources
 from app.ingest.hours import parse_opening_hours
 from app.ingest.keys import content_hash, natural_key
 from app.ingest.models import NormalizedRecord
-from app.ingest.season import split_dated_season
+from app.ingest.season import split_season
 from app.ingest.text import short_location
 from app.ingest.wfs import BerlinWfsSource
 from app.schemas.suggestions import (
@@ -66,8 +66,8 @@ COOLING_TAG = "cooling"
 _COORDINATE_PRECISION = 7
 _WHITESPACE = re.compile(r"\s+")
 
-#: The one value that means step-free. Compared with `casefold`, because 3 of 126 records
-#: capitalize it — and by **equality**, because two of the other values contain it.
+#: The one value that means step-free. Compared with `casefold`, because the feed has
+#: capitalized it — and by **equality**, because two of the other values contain it.
 _ACCESSIBLE = "rollstuhlgerecht"
 
 #: Amenities `hinweis` states in prose, and the tag each earns. Narrow patterns: `Toilette` and
@@ -107,9 +107,8 @@ class BerlinCoolRoomsSource(BerlinWfsSource):
         lon = round(lon, _COORDINATE_PRECISION)
         lat = round(lat, _COORDINATE_PRECISION)
         # ⚠️ The season comes off first: it and the weekly schedule share one field, and the hours
-        # parser is all-or-nothing, so a `"01.06. - 31.08.:"` line left in front of them refuses
-        # the whole value.
-        months, schedule = split_dated_season(properties.get("oeffnungszeiten"))
+        # parser is all-or-nothing, so a period left in front of them refuses the whole value.
+        months, schedule = split_season(properties.get("oeffnungszeiten"))
         hours = parse_opening_hours(schedule)
         title = short_location(venue, max_length=MAX_NAME_LENGTH)
 

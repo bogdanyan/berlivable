@@ -1,6 +1,6 @@
 """The Berlin cool-rooms adapter, swept over the whole committed feed.
 
-`tests/fixtures/berlin_cool_rooms_wfs.json` is a capture of the live WFS response — all 126
+`tests/fixtures/berlin_cool_rooms_wfs.json` is a capture of the live WFS response — all 140
 features, verbatim apart from the `timeStamp`, which changes per request and would make the file
 churn. Because `normalize()` is pure, the whole feed runs here with no database and no network.
 
@@ -27,11 +27,11 @@ from app.ingest.hours import parse_opening_hours
 from app.ingest.keys import natural_key
 from app.ingest.models import IngestError
 from app.ingest.run import apply_document, plan_run
-from app.ingest.season import split_dated_season
+from app.ingest.season import split_season
 from app.schemas.suggestions import SuggestRequest
 
 FIXTURE = Path(__file__).parent / "fixtures" / "berlin_cool_rooms_wfs.json"
-FEATURE_COUNT = 126
+FEATURE_COUNT = 140
 
 #: The two venues sharing Bat-Yam-Platz 1 — a seniors' centre and a library, 50 m apart inside one
 #: complex, and the only pair in the whole feed within the matcher's radius of each other.
@@ -114,7 +114,7 @@ class TestNormalizeSweep:
         assert len({record.natural_key for record in records}) == FEATURE_COUNT
 
     def test_external_ids_are_recorded_but_not_trusted(self, source, records):
-        """⚠️ `id` runs 1…126 with no gaps — an export ordinal wearing an identifier's name."""
+        """⚠️ `id` runs 1…140 with no gaps — an export ordinal wearing an identifier's name."""
         assert source.external_id_is_stable is False
         assert all(record.external_id is not None for record in records)
         assert {int(record.external_id) for record in records} == set(range(1, FEATURE_COUNT + 1))
@@ -127,7 +127,7 @@ class TestNormalizeSweep:
 
     def test_the_natural_key_is_built_from_the_source_text(self, with_source):
         """⚠️ Not from `payload.name`: the title is *our* formatting and is free to be tuned, and
-        keying identity on it would re-import all 126 places the day it is."""
+        keying identity on it would re-import every place the day it is."""
         record, properties = with_source[0]
         lon, lat = record.payload.coordinates
         assert record.natural_key == natural_key(lon, lat, properties["kuehle_raeume"].strip())
@@ -148,7 +148,7 @@ class TestFieldMapping:
         )
 
     def test_the_district_link_is_not_mapped(self, records, raw):
-        """It is the *borough's* heat-protection page — 11 URLs across 126 places — so it says
+        """It is the *borough's* heat-protection page — a dozen URLs across 140 places — so it says
         nothing about this venue and would be noise on every card."""
         links = {f["properties"]["link"] for f in raw["features"]}
         assert len(links) < FEATURE_COUNT
@@ -181,7 +181,7 @@ class TestFieldMapping:
                 True,
             ),
             ("Villa offensiv (offensiv’91 e. V.)", "Villa offensiv", True),
-            # Nothing to cut — the other 121.
+            # Nothing to cut.
             ("Lindenkirche", "Lindenkirche", False),
         ],
     )
@@ -202,7 +202,7 @@ class TestFieldMapping:
 
 class TestAccessibility:
     """⚠️ The trap this class exists for: `eingeschränkt rollstuhlgerecht` and `nicht
-    rollstuhlgerecht` both *contain* `rollstuhlgerecht`, so a substring test flags 40 of 126
+    rollstuhlgerecht` both *contain* `rollstuhlgerecht`, so a substring test flags 43 of 140
     records step-free that are not. And "limited" does not earn the flag either — `is_accessible`
     is a promise about step-free access, the same call the toilets adapter made on `barrierearm`.
     """
@@ -211,7 +211,7 @@ class TestAccessibility:
         "value,expected",
         [
             ("rollstuhlgerecht", True),
-            ("Rollstuhlgerecht", True),  # 3 of 126 capitalize it
+            ("Rollstuhlgerecht", True),  # case is not a meaning
             ("eingeschränkt rollstuhlgerecht", False),
             ("nicht rollstuhlgerecht", False),
             ("", False),
@@ -226,7 +226,7 @@ class TestAccessibility:
 
     def test_the_feed_splits_as_expected(self, records):
         counts = Counter(record.payload.is_accessible for record in records)
-        assert counts == {True: 86, False: 40}
+        assert counts == {True: 97, False: 43}
 
 
 class TestAmenityTags:
@@ -278,11 +278,11 @@ class TestAmenityTags:
     def test_the_feed_yields_the_expected_counts(self, records):
         counts = Counter(tag.name for record in records for tag in record.payload.tags)
         assert counts == {
-            "cooling": 126,
-            "toilet": 80,
-            "drinking_water": 62,
-            "wifi": 29,
-            "baby_changing": 1,
+            "cooling": 140,
+            "toilet": 91,
+            "drinking_water": 71,
+            "wifi": 38,
+            "baby_changing": 2,
         }
 
     def test_no_socket_rule_was_invented(self, raw):
@@ -370,13 +370,16 @@ class TestOpeningHours:
     def test_unparsed_text_reaches_the_description(self, by_name):
         record = by_name["Museum - Gropius Bau"]
         assert record.payload.operating_hours is None
-        assert "Opening hours: Mo: 12:00 - 20:00 Uhr;" in record.payload.description
+        assert (
+            "Opening hours: Mo 12:00-20:00 Mi-Fr 12:00-20:00 Sa, So, Feiertage"
+            in record.payload.description
+        )
 
     def test_the_whole_feed_splits_into_the_expected_shapes(self, records):
         """The counts the parser's reach was agreed against, pinned so a change to it is a decision
         rather than a side effect."""
         scheduled = sum(1 for record in records if record.payload.operating_hours)
-        assert (scheduled, FEATURE_COUNT - scheduled) == (97, 29)
+        assert (scheduled, FEATURE_COUNT - scheduled) == (111, 29)
 
 
 class TestSeason:
@@ -384,7 +387,7 @@ class TestSeason:
     a field that also carries the weekly schedule."""
 
     def test_a_leading_date_range_becomes_the_season(self):
-        months, rest = split_dated_season("01.06. - 31.08.: \nMo - Fr: 09:00 - 17:00 Uhr")
+        months, rest = split_season("01.06. - 31.08.: \nMo - Fr: 09:00 - 17:00 Uhr")
         assert months == [6, 8]
         assert rest.strip() == "Mo - Fr: 09:00 - 17:00 Uhr"
 
@@ -405,12 +408,12 @@ class TestSeason:
         ],
     )
     def test_what_is_not_a_season(self, text):
-        months, rest = split_dated_season(text)
+        months, rest = split_season(text)
         assert months is None
         assert rest == text
 
     def test_a_month_outside_the_calendar_is_text_not_a_season(self):
-        months, rest = split_dated_season("01.13. - 31.08.:\nMo: 9-17 Uhr")
+        months, rest = split_season("01.13. - 31.08.:\nMo: 9-17 Uhr")
         assert months is None
         assert rest.startswith("01.13.")
 

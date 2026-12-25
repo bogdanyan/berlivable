@@ -14,10 +14,14 @@ inferred from the hours cases is the *ordering*: out of season the answer is a c
 even for a point with no schedule at all. The wrapping season is asserted against
 `_out_of_season_expression` over all twelve months, because a run-date-relative fixture can only
 ever exercise one side of New Year.
+
+The last part covers **`at`**, the moment a caller chooses. Its dates are fixed, and the tests that
+compare it with now rely on `now()` standing still within the test's transaction.
 """
 
 import datetime
 
+import pytest
 from geoalchemy2.elements import WKTElement
 from sqlalchemy import literal, select, text
 from sqlalchemy.orm import Session
@@ -305,3 +309,161 @@ def test_season_membership_over_all_twelve_months(client, db_session: Session) -
     assert _out_of_season_months(db_session, single) == set(range(1, 13)) - {7}
     # No season is never out of season.
     assert _out_of_season_months(db_session, year_round) == set()
+
+
+# --- a chosen moment (`at`) ---------------------------------------------------------
+
+NINE, NOON, TEN_PM = datetime.time(9), datetime.time(12), datetime.time(22)
+TWO_AM, THREE_AM = datetime.time(2), datetime.time(3)
+MIDNIGHT = datetime.time(0)
+SUNDAY, MONDAY, THURSDAY, FRIDAY, SATURDAY = 0, 1, 4, 5, 6
+
+
+def _cluster(db: Session, timezone: str = "Europe/Berlin") -> int:
+    cluster = Cluster(name=f"At Test Cluster {timezone}", timezone=timezone)
+    db.add(cluster)
+    db.flush()
+    return cluster.id
+
+
+def _state_at(client, cluster_id: int, at: str) -> bool | None:
+    """The state of the cluster's only point, after checking that the filter agrees with it."""
+
+    def search(**filters: bool) -> dict:
+        body = {"at": at, "attribute_filters": {"cluster_id": cluster_id, **filters}}
+        resp = client.post(SEARCH_URL, json=body)
+        assert resp.status_code == 200, resp.text
+        return resp.json()
+
+    (feature,) = search()["features"]
+    state = feature["properties"]["is_open_now"]
+    assert search(is_open_now=True)["total"] == (state is True)
+    assert search(is_open_now=False)["total"] == (state is False)
+    return state
+
+
+@pytest.mark.parametrize("hours_on_file", [True, False])
+def test_a_fountain_is_open_in_july_and_closed_in_february(
+    client, db_session: Session, hours_on_file: bool
+) -> None:
+    cluster_id = _cluster(db_session)
+    rules = [(day, MIDNIGHT, MIDNIGHT, True) for day in range(7)] if hours_on_file else []
+    _make_seasonal_point(db_session, cluster_id, "fountain", season=(5, 10), rules=rules)
+    db_session.flush()
+
+    assert _state_at(client, cluster_id, "2027-07-15T14:00") is (True if hours_on_file else None)
+    assert _state_at(client, cluster_id, "2027-02-15T14:00") is False
+    # The season turns at local midnight.
+    assert _state_at(client, cluster_id, "2027-04-30T23:59:59") is False
+    assert _state_at(client, cluster_id, "2027-05-01T00:00") is (True if hours_on_file else None)
+    assert _state_at(client, cluster_id, "2027-10-31T23:59:59") is (True if hours_on_file else None)
+    assert _state_at(client, cluster_id, "2027-11-01T00:00") is False
+
+
+@pytest.mark.parametrize(
+    ("rule", "at", "expected"),
+    [
+        # Same day, to the second: the opening time counts, the closing time does not.
+        ((THURSDAY, NINE, NOON, False), "2027-07-15T08:59:59", False),
+        ((THURSDAY, NINE, NOON, False), "2027-07-15T09:00", True),
+        ((THURSDAY, NINE, NOON, False), "2027-07-15T11:59:59.999999", True),
+        ((THURSDAY, NINE, NOON, False), "2027-07-15T12:00", False),
+        ((THURSDAY, NINE, NOON, False), "2027-07-16T10:00", False),
+        # Overnight: the evening part, midnight, the early-morning part.
+        ((THURSDAY, TEN_PM, TWO_AM, False), "2027-07-15T01:00", False),
+        ((THURSDAY, TEN_PM, TWO_AM, False), "2027-07-15T21:59:59", False),
+        ((THURSDAY, TEN_PM, TWO_AM, False), "2027-07-15T22:00", True),
+        ((THURSDAY, TEN_PM, TWO_AM, False), "2027-07-16T00:00", True),
+        ((THURSDAY, TEN_PM, TWO_AM, False), "2027-07-16T01:59:59", True),
+        ((THURSDAY, TEN_PM, TWO_AM, False), "2027-07-16T02:00", False),
+        # Across the week boundary, where day 6 is followed by day 0.
+        ((SATURDAY, TEN_PM, TWO_AM, False), "2027-07-17T23:00", True),
+        ((SATURDAY, TEN_PM, TWO_AM, False), "2027-07-18T01:00", True),
+        ((SATURDAY, TEN_PM, TWO_AM, False), "2027-07-18T23:00", False),
+        ((SUNDAY, TEN_PM, TWO_AM, False), "2027-07-19T01:00", True),
+        ((MONDAY, TEN_PM, TWO_AM, False), "2027-07-19T01:00", False),
+        # Across New Year: 31 December 2027 is a Friday.
+        ((FRIDAY, TEN_PM, TWO_AM, False), "2027-12-31T23:00", True),
+        ((FRIDAY, TEN_PM, TWO_AM, False), "2028-01-01T01:00", True),
+        # The clock skips this hour on 28 March 2027 and repeats it on 31 October 2027. Both days
+        # are Sundays, and the time is judged as it was written.
+        ((SUNDAY, TWO_AM, THREE_AM, False), "2027-03-28T02:30", True),
+        ((SUNDAY, TWO_AM, THREE_AM, False), "2027-03-28T03:30", False),
+        ((SUNDAY, TWO_AM, THREE_AM, False), "2027-10-31T02:30", True),
+        ((SUNDAY, TWO_AM, THREE_AM, False), "2027-10-31T01:30", False),
+    ],
+)
+def test_hours_are_judged_at_the_chosen_moment(
+    client, db_session: Session, rule: Rule, at: str, expected: bool
+) -> None:
+    cluster_id = _cluster(db_session)
+    _make_point(db_session, cluster_id, "place", [rule])
+    db_session.flush()
+
+    assert _expected_open_now([rule], datetime.datetime.fromisoformat(at)) is expected
+    assert _state_at(client, cluster_id, at) is expected
+
+
+def test_at_is_local_to_each_cluster(client, db_session: Session) -> None:
+    """One `at` means the same clock time everywhere, not the same instant."""
+    for timezone in ("Europe/Berlin", "Pacific/Honolulu", "Pacific/Kiritimati"):
+        cluster_id = _cluster(db_session, timezone)
+        _make_seasonal_point(
+            db_session, cluster_id, timezone, season=(8, 8), rules=[(SUNDAY, MIDNIGHT, NINE, False)]
+        )
+        db_session.flush()
+        # Sunday 1 August 2027: the neighbouring day is in another month.
+        assert _state_at(client, cluster_id, "2027-08-01T00:30") is True, timezone
+        assert _state_at(client, cluster_id, "2027-07-31T23:30") is False, timezone
+
+
+@pytest.mark.parametrize("timezone", ["Europe/Berlin", "Pacific/Honolulu", "Pacific/Kiritimati"])
+def test_an_at_equal_to_now_changes_nothing(client, db_session: Session, timezone: str) -> None:
+    cluster_id = _cluster(db_session, timezone)
+    now = db_session.execute(
+        text("SELECT now() AT TIME ZONE :timezone"), {"timezone": timezone}
+    ).scalar_one()
+    # One place per hour of the week, half of them in season, so a shifted moment is noticed.
+    for hour in range(7 * 24):
+        opens, closes = datetime.time(hour % 24), datetime.time((hour + 1) % 24)
+        season = (now.month, now.month) if hour % 2 == now.hour % 2 else None
+        _make_seasonal_point(
+            db_session,
+            cluster_id,
+            f"hour {hour}",
+            season=season,
+            rules=[(hour // 24, opens, closes, False)],
+        )
+    db_session.flush()
+
+    for filters in ({}, {"is_open_now": True}, {"is_open_now": False}):
+        body = {
+            "attribute_filters": {"cluster_id": cluster_id, **filters},
+            "pagination": {"limit": 200},
+        }
+        without = client.post(SEARCH_URL, json=body).json()
+        assert client.post(SEARCH_URL, json={**body, "at": now.isoformat()}).json() == without
+        assert client.post(SEARCH_URL, json={**body, "at": None}).json() == without
+        assert without["total"] == {None: 168, True: 1, False: 167}[filters.get("is_open_now")]
+
+
+@pytest.mark.parametrize("url", [SEARCH_URL, f"{SEARCH_URL}/clusters"])
+@pytest.mark.parametrize(
+    "at",
+    [
+        "2027-07-15T14:00Z",
+        "2027-07-15T14:00+02:00",
+        "2027-07-15T14:00-00:00",
+        "2027-07-15",  # no time
+        "1815652800",
+        1815652800,
+        "2027-02-30T14:00",
+        "tomorrow",
+        "",
+    ],
+)
+def test_an_at_that_is_not_a_local_date_and_time_is_refused(client, url: str, at: object) -> None:
+    body = {"at": at, "spatial_filter": {"bbox": [13.0, 52.0, 14.0, 53.0]}}
+    resp = client.post(url, json=body)
+    assert resp.status_code == 400
+    assert resp.json()["error"]["code"] == "VALIDATION_ERROR"

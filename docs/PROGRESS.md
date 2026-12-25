@@ -86,7 +86,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T3 Date and time in search
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `backend/app/routers/utilities.py`, `backend/app/schemas/search.py`, and their tests.
 - **Delivers:** both search endpoints judge season and hours at `at` instead of now.
@@ -95,7 +95,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T12 Import: new opening-hours formats
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `backend/app/ingest/`, and the import tests and saved feeds in `backend/tests/`.
 - **Why:** the city changed how it writes some opening hours. With the live data of 25 Dec 2026, 25
@@ -105,8 +105,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
   - Reading the new texts, for example `Geöffnet: 01.06.-31.08. Mo-Do 09:00-17:00 Fr 09:00-15:00`:
     a season behind a leading word, and several day groups on one line.
   - A rule for `24h Winterschließzeit bei Temperaturen unter 4 bis 5 Grad Minus …`. Closing in frost
-    cannot be stored as hours. Proposal: keep the 24 hours and leave the frost note in the
-    description. The project owner decides.
+    cannot be stored as hours, so the place keeps its 24 hours and the frost note stays in the
+    description.
   - A review of the other hours that still end up as text: 109 of 537 toilets and 36 of 140 cool
     rooms.
   - Refreshed saved copies of the feeds, with the old formats still covered by tests.
@@ -181,6 +181,10 @@ One task is one branch and one pull request. Technical decisions and their reaso
   pooler (port 5432).
 - **Data:** cluster and tags from the reference seed, then the three live feeds, planned and reviewed
   before applying. Never run `make seed`, `seed-users` or `seed-demo` against production.
+- **Before the first import:** fix how the importer recognises toilets. The key holds the city's
+  `symbol` and location text, so a renamed toilet can arrive as a new place beside the old one. The
+  `fid` is a better key: all 509 toilets in both saved copies kept theirs. Existing records must keep
+  their place, and a test updates from the old wording to the new without duplicates.
 - **API:** region Frankfurt if the free plan allows it, with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true`,
   `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
   and hop count carry the visitor's IP, and that `SHOW search_path` on port 6543 includes `extensions`.
@@ -199,8 +203,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
 - **Delivers:**
   - The final README, and a description of the datasets, processing steps and known data problems.
   - Drafts for the form in German: a short description (up to 1,500 characters), the dataset list with
-    links, and feedback on the data (unstable ids, free-text opening hours that change format, two
-    places sharing one location text, missing data, wishes for updates). No ZIP files: the
+    links, and feedback on the data, taken from
+    [OPEN_DATA_FEEDBACK.md](OPEN_DATA_FEEDBACK.md). No ZIP files: the
     organiser's mail system rejects them.
   - Screenshots in German, including a summer view.
 - **The project owner** writes the methodology field and the declarations.

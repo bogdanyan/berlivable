@@ -22,6 +22,7 @@ otherwise.
 counts. Both reads are `Auth: Optional` and surface the caller's own `user_vote`.
 """
 
+import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
@@ -29,6 +30,7 @@ from geoalchemy2 import Geography
 from geoalchemy2.functions import ST_X, ST_Y
 from sqlalchemy import (
     ColumnElement,
+    DateTime,
     Integer,
     Time,
     and_,
@@ -115,15 +117,27 @@ def _spatial_conditions(req: PointQuery) -> list[ColumnElement[bool]]:
     return conditions
 
 
-def _local_now_parts() -> tuple[ColumnElement, ColumnElement, ColumnElement]:
-    """Wall-clock time, day-of-week and month in the point's cluster timezone.
+def _local_time_parts(
+    at: datetime.datetime | None,
+) -> tuple[ColumnElement, ColumnElement, ColumnElement]:
+    """Wall-clock time, day-of-week and month at which open/closed is judged.
 
-    `now() AT TIME ZONE tz` yields a naive local timestamp; from it we derive the local time,
+    Both search endpoints take their moment from here, so they cannot disagree about it.
+
+    `at` is already wall-clock time in each point's cluster timezone, so it is used as it is: a
+    trip through UTC would shift times that a clock change skips or repeats. Without it,
+    `now() AT TIME ZONE tz` yields the same kind of naive local timestamp.
+
+    From that timestamp we derive the local time,
     DOW (Postgres EXTRACT(DOW): 0=Sunday, matching operating_hours.day_of_week) and month
     (1–12, matching `utility_points.season_start_month`). The season is evaluated in the same
     zone as the hours — a point does not come back into season on the caller's clock.
     """
-    local = func.timezone(Cluster.timezone, func.now())
+    local = (
+        func.timezone(Cluster.timezone, func.now())
+        if at is None
+        else cast(at, DateTime(timezone=False))
+    )
     return (
         cast(local, Time),
         cast(func.extract("dow", local), Integer),
@@ -132,7 +146,7 @@ def _local_now_parts() -> tuple[ColumnElement, ColumnElement, ColumnElement]:
 
 
 def _out_of_season_expression(local_month: ColumnElement) -> ColumnElement:
-    """Whether the point's season excludes the current cluster-local month.
+    """Whether the point's season excludes the given cluster-local month.
 
     Inclusive on both ends and **wrapping**: `[11, 3]` is a winter season, true from November
     through March. A point with no season (both columns null) is never out of season — the `IS NOT
@@ -327,8 +341,7 @@ def search_utilities(
     `Auth: Optional` — an authenticated caller sees their own `user_vote` per feature; an
     anonymous one gets `null`.
     """
-    local_time, local_dow, local_month = _local_now_parts()
-    open_now_expr = _open_now_expression(local_time, local_dow, local_month)
+    open_now_expr = _open_now_expression(*_local_time_parts(req.at))
     distance_expr = _distance_expression(req.user_location)
     user_vote_expr = _user_vote_expression(viewer)
 
@@ -412,8 +425,7 @@ def search_clusters(
     construction (`app.core.grid`). The aggregates are all the client needs to draw a bubble —
     how many, where they sit, and what to zoom to.
     """
-    local_time, local_dow, local_month = _local_now_parts()
-    open_now_expr = _open_now_expression(local_time, local_dow, local_month)
+    open_now_expr = _open_now_expression(*_local_time_parts(req.at))
 
     lon, lat = ST_X(UtilityPoint.geom), ST_Y(UtilityPoint.geom)
     dx, dy = cell_size(req.bbox)

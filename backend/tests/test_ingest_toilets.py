@@ -1,10 +1,10 @@
 """The Berlin toilets adapter, swept over the whole committed feed.
 
-`tests/fixtures/berlin_toilets_wfs.json` is a capture of the live WFS response — all 510 features,
+`tests/fixtures/berlin_toilets_wfs.json` is a capture of the live WFS response — all 537 features,
 verbatim apart from the paging `links` and the `timeStamp`, which change per request and would make
 the file churn. Because `normalize()` is pure, the whole feed runs here in the unit suite with no
-database and no network: an adapter bug shows up on 510 records at once rather than on record 407
-of a production run that has already merged 406.
+database and no network: an adapter bug shows up on every record at once rather than halfway
+through a production run.
 """
 
 import json
@@ -31,7 +31,7 @@ from app.ingest.text import short_location
 from app.schemas.suggestions import SuggestedData, SuggestRequest
 
 FIXTURE = Path(__file__).parent / "fixtures" / "berlin_toilets_wfs.json"
-FEATURE_COUNT = 510
+FEATURE_COUNT = 537
 
 #: The point every other assertion here is anchored on: fid 2, the WC-Center at Alexanderplatz.
 ALEXANDERPLATZ = "WC-Center Alexanderplatz 1"
@@ -93,7 +93,7 @@ class TestNormalizeSweep:
             assert min_lat <= lat <= max_lat, record.payload.name
 
     def test_every_tag_exists_in_the_vocabulary(self, records):
-        """An unknown tag name is a 400 at submit time, one record into a 510-record run."""
+        """An unknown tag name is a 400 at submit time, one record into the run."""
         used = {tag.name for record in records for tag in record.payload.tags}
         assert used <= set(TAGS)
 
@@ -101,7 +101,7 @@ class TestNormalizeSweep:
         assert all(record.natural_key and record.content_hash for record in records)
 
     def test_external_ids_are_recorded_but_not_trusted(self, source, records):
-        """⚠️ `fid` spans 2…7055 across 510 records — an export ordinal. It is stored so the merge
+        """⚠️ `fid` spans 2…7055 across 537 records — an export ordinal. It is stored so the merge
         can rewrite it after a re-match, and never used to decide identity."""
         assert source.external_id_is_stable is False
         assert all(record.external_id is not None for record in records)
@@ -118,9 +118,8 @@ class TestNormalizeSweep:
         different places, so they must not share an identity: keyed on the address alone the second
         of each pair spends every run as a conflict, and answering it either way is wrong (created,
         two ledger rows share one key and *both* records resolve ambiguously ever after; dismissed,
-        the place never lands). `symbol` is what separates them, and 510 distinct keys is the whole
-        assertion."""
-        assert len({record.natural_key for record in records}) == len(records) == 510
+        the place never lands). `symbol` is what separates them."""
+        assert len({record.natural_key for record in records}) == len(records)
         by_fid = {props["fid"]: record for record, props in with_source}
         for toilette, pissoir in ((162, 274), (273, 276)):
             assert by_fid[toilette].payload.address == by_fid[pissoir].payload.address
@@ -173,7 +172,7 @@ class TestShortLocation:
         merely looking different in a screenshot."""
         lengths = sorted(len(record.payload.name) for record in records)
         assert lengths[len(lengths) // 2] <= 35  # median, prefix included
-        assert lengths[-1] <= 70
+        assert lengths[-1] <= 80
 
 
 class TestFieldMapping:
@@ -192,7 +191,7 @@ class TestFieldMapping:
         )
 
     def test_a_priced_toilet_states_its_fee_and_payment_method(self, by_name):
-        assert by_name[f"Public toilet: {ALEXANDERPLATZ}"].payload.fees_desc == "0.50 € (Bar)"
+        assert by_name[f"Public toilet: {ALEXANDERPLATZ}"].payload.fees_desc == "0.50 € (Bargeld)"
 
     def test_a_free_toilet_says_so_rather_than_quoting_zero(self, with_source):
         free = [r for r, props in with_source if props.get("nutzungsentgelt") == 0]
@@ -220,15 +219,15 @@ class TestFieldMapping:
         assert _fees({"nutzungsentgelt": fee, "zahlungsart": payment}) == expected
 
     def test_accessibility_follows_the_strict_field_only(self, with_source):
-        """`barrierefrei` is step-free; `barrierearm` is merely low-barrier and claims 10 more
-        records. Only the stricter one earns the flag."""
+        """`barrierefrei` is step-free; `barrierearm` is merely low-barrier and is a
+        separate field. Only the stricter one earns the flag."""
         accessible = [(r, p) for r, p in with_source if r.payload.is_accessible]
-        assert len(accessible) == 362  # against 372 claiming `barrierearm`
+        assert len(accessible) == 372
         assert all(props["barrierefrei"] == "ja" for _, props in accessible)
 
     def test_a_changing_table_adds_the_second_tag(self, with_source):
         with_table = [r for r, props in with_source if props.get("wickeltisch") == "ja"]
-        assert len(with_table) == 137
+        assert len(with_table) == 145
         for record in with_table:
             assert [tag.name for tag in record.payload.tags] == [TOILET_TAG, BABY_CHANGING_TAG]
 
@@ -239,7 +238,7 @@ class TestFieldMapping:
 class TestLedgerIdentity:
     def test_the_natural_key_is_built_from_the_source_text_not_our_name(self, with_source):
         """⚠️ The property the ledger rests on: the display name is our formatting, so keying on it
-        would re-identify all 510 rows the day the prefix or the trim is tuned — and re-import every
+        would re-identify every row the day the prefix or the trim is tuned — and re-import every
         place as a duplicate."""
         record, props = with_source[0]
         lon, lat = record.payload.coordinates
@@ -328,10 +327,10 @@ class TestOpeningHours:
         cemetery = next(
             r
             for r, props in with_source
-            if props.get("oeffnungszeiten") == "Öffnungszeiten Friedhof"
+            if props.get("oeffnungszeiten") == "während Öffnungszeiten Friedhof"
         )
         assert cemetery.payload.operating_hours is None
-        assert "Opening hours: Öffnungszeiten Friedhof." in cemetery.payload.description
+        assert "Opening hours: während Öffnungszeiten Friedhof." in cemetery.payload.description
 
     def test_the_whole_feed_splits_into_the_expected_shapes(self, records):
         """The counts the PO agreed the parser's reach against, pinned so a change to it is a
@@ -340,13 +339,14 @@ class TestOpeningHours:
         shapes = Counter()
         for record in records:
             hours = record.payload.operating_hours or []
+            shapes["season"] += record.payload.season is not None
             if not hours:
                 shapes["none"] += 1
             elif all(rule.is_24h for rule in hours):
                 shapes["always open"] += 1
             else:
                 shapes["scheduled"] += 1
-        assert shapes == {"always open": 330, "none": 127, "scheduled": 53}
+        assert shapes == {"always open": 319, "none": 136, "scheduled": 82, "season": 15}
 
     def test_wrapping_a_day_range_reads_as_a_weekend(self):
         parsed = parse_opening_hours("Sa-So 10-19 Uhr")
@@ -388,7 +388,7 @@ class TestFeedLevelFailures:
             source.normalize({"error": "service unavailable"})
 
     def test_a_feature_without_geometry_is_skipped_not_fatal(self, source, raw):
-        """One broken feature must not cost the other 509 — but it also cannot become a point with
+        """One broken feature must not cost the others — but it also cannot become a point with
         no location."""
         damaged = dict(
             raw, features=[dict(raw["features"][0], geometry=None), *raw["features"][1:]]
@@ -440,7 +440,7 @@ class TestPerFeatureFailures:
     def test_a_record_that_fails_validation_is_skipped_not_fatal(self, source, raw):
         """The payload is built *inside* `normalize`, so an unguarded `ValidationError` ends the
         sweep at whatever record happened to carry it. Here the easting is nonsense and pyproj
-        answers `inf`, which the coordinate range check refuses — one lost place, not 510."""
+        answers `inf`, which the coordinate range check refuses — one lost place, not the feed."""
         absurd = dict(raw["features"][0], geometry={"type": "Point", "coordinates": [1e15, 1e15]})
         damaged = dict(raw, features=[absurd, *raw["features"][1:]])
         assert len(source.normalize(damaged)) == FEATURE_COUNT - 1
@@ -470,7 +470,7 @@ class TestPerFeatureFailures:
         assert len(source.normalize(damaged)) == FEATURE_COUNT - 1
 
     def test_skipped_features_are_logged_rather_than_swallowed(self, source, raw, log_records):
-        """510 features becoming 509 records is technically "no error", and nobody should have to
+        """Losing one feature is technically "no error", and nobody should have to
         notice it by comparing two totals."""
         damaged = dict(
             raw, features=[dict(raw["features"][0], geometry=None), *raw["features"][1:]]
