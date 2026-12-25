@@ -57,7 +57,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T1 Repository and contracts
 
-**Status:** built; both workflows still have to pass on GitHub
+**Status:** done
 
 - **Owns:** root files, `docs/`, the scaffold of `web/`.
 - **Delivers:** backend, licences, CI, API types, design tokens, filter state, `ComingSoon`,
@@ -201,8 +201,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
     places sharing one location text, missing data, wishes for updates). No ZIP files: the
     organiser's mail system rejects them.
   - Screenshots in German, including a summer view.
-- **The project owner** writes the methodology field and the declarations, and makes the repository
-  public.
+- **The project owner** writes the methodology field and the declarations.
 
 ## T11 Final check
 
