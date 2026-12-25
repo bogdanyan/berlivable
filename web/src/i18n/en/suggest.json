@@ -1,3 +1,8 @@
 {
-  "title": "Suggest a place"
+  "title": "Suggest a place",
+  "subtitle": "Is a place missing from the map? This is where you will be able to suggest it.",
+  "add": "Add a place",
+  "addText": "Name, location, what it offers and opening hours",
+  "mine": "My suggestions",
+  "mineText": "Your suggestions and their status"
 }

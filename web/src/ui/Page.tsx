@@ -36,6 +36,8 @@ export const Page = ({
 
 interface DetailProps {
   title: string;
+  /** For a title that is dataset text and stays in German. */
+  titleLang?: string;
   children?: ReactNode;
   /** Buttons that stay in view at the bottom, such as "Apply". Put the main one first. */
   actions?: ReactNode;
@@ -50,7 +52,7 @@ export const cameFromInside = () =>
  * the bottom navigation. *Back* returns to the previous page, or to Home with the current filters
  * when the page was opened by a link.
  */
-export function DetailScaffold({ title, children, actions }: DetailProps) {
+export function DetailScaffold({ title, titleLang, children, actions }: DetailProps) {
   const { t } = useTranslation('common');
   const navigate = useNavigate();
   const [filters] = useFilters();
@@ -70,7 +72,9 @@ export function DetailScaffold({ title, children, actions }: DetailProps) {
         >
           <Icon name="chevronLeft" size={22} />
         </Link>
-        <h1 className={styles.title}>{title}</h1>
+        <h1 className={styles.title} lang={titleLang}>
+          {title}
+        </h1>
       </div>
       <div className={styles.body}>{children}</div>
       {actions && (

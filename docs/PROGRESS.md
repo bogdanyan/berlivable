@@ -146,7 +146,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T7 Place, suggest, settings, onboarding
 
-**Status:** not started
+**Status:** done, except the legal text, which the project owner supplies
 
 - **Owns:** `web/src/features/place/`, `web/src/features/suggest/`, `web/src/features/settings/`,
   `web/src/features/onboarding/`.

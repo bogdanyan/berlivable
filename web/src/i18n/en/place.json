@@ -1,3 +1,61 @@
 {
-  "title": "Place"
+  "title": "Place",
+  "error": "The place could not be loaded.",
+  "stale": "The update failed. This information may be out of date.",
+  "notFound": {
+    "title": "Place not found",
+    "text": "This place does not exist, or no longer does.",
+    "home": "Go to the home page"
+  },
+  "openAt": "Open on {{date}}",
+  "closedAt": "Closed on {{date}}",
+  "flags": {
+    "accessible": "Step-free access",
+    "petFriendly": "Pets welcome",
+    "ownerSubmitted": "Submitted by owner",
+    "trusted": "Trusted place"
+  },
+  "directions": "Directions",
+  "directionsNote": " (Google Maps, new tab)",
+  "viewOnMap": "View on map",
+  "sections": {
+    "tags": "What is here",
+    "visit": "Season, hours and fees",
+    "improve": "Improve this information",
+    "rating": "Rating",
+    "photos": "Photos",
+    "source": "Source"
+  },
+  "season": {
+    "label": "Season",
+    "allYear": "All year",
+    "outside": "out of season"
+  },
+  "hours": {
+    "label": "Opening hours",
+    "unknown": "Unknown. The description may say more.",
+    "always": "Around the clock, every day",
+    "allDay": "Around the clock",
+    "closed": "Closed",
+    "daily": "Every day"
+  },
+  "fees": {
+    "label": "Fees",
+    "free": "Free",
+    "unknown": "Not stated"
+  },
+  "suggestEdit": "Suggest an edit",
+  "suggestRemoval": "Suggest removal",
+  "photo": {
+    "alt": "Photo {{number}} of {{total}}",
+    "failed": "The photo could not be loaded."
+  },
+  "source": {
+    "dataset": "Dataset",
+    "licence": "Licence",
+    "attribution": "Attribution",
+    "community": "Community",
+    "communityText": "This place was added by users.",
+    "edited": "Some details were changed by the community."
+  }
 }

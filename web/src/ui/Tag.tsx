@@ -103,14 +103,27 @@ export const CategoryGrid = ({ children }: { children: ReactNode }) => (
 );
 
 /** One tag of a place with its note. */
-export function TagDetailRow({ tag, note }: { tag: string; note?: string | null }) {
+export function TagDetailRow({
+  tag,
+  note,
+  noteLang,
+}: {
+  tag: string;
+  note?: string | null;
+  /** For a note that is dataset text and stays in German. */
+  noteLang?: string;
+}) {
   const { t } = useTranslation('common');
   return (
     <div className={styles.detail}>
       <TagIconTile tag={tag} size="sm" decorative />
       <div>
         <p className={styles.detailTitle}>{tagLabel(tag, t)}</p>
-        {note && <p className={styles.detailNote}>{note}</p>}
+        {note && (
+          <p className={styles.detailNote} lang={noteLang}>
+            {note}
+          </p>
+        )}
       </div>
     </div>
   );

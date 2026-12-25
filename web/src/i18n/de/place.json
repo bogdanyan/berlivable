@@ -1,3 +1,61 @@
 {
-  "title": "Ort"
+  "title": "Ort",
+  "error": "Der Ort konnte nicht geladen werden.",
+  "stale": "Die Aktualisierung ist fehlgeschlagen. Die Angaben könnten veraltet sein.",
+  "notFound": {
+    "title": "Ort nicht gefunden",
+    "text": "Diesen Ort gibt es nicht oder nicht mehr.",
+    "home": "Zur Startseite"
+  },
+  "openAt": "Geöffnet am {{date}}",
+  "closedAt": "Geschlossen am {{date}}",
+  "flags": {
+    "accessible": "Stufenlos zugänglich",
+    "petFriendly": "Haustiere willkommen",
+    "ownerSubmitted": "Vom Betreiber eingetragen",
+    "trusted": "Gut bewertet"
+  },
+  "directions": "Route",
+  "directionsNote": " (Google Maps, neuer Tab)",
+  "viewOnMap": "Auf der Karte",
+  "sections": {
+    "tags": "Angebot",
+    "visit": "Saison, Zeiten und Kosten",
+    "improve": "Angaben verbessern",
+    "rating": "Bewertung",
+    "photos": "Fotos",
+    "source": "Quelle"
+  },
+  "season": {
+    "label": "Saison",
+    "allYear": "Ganzjährig",
+    "outside": "außerhalb der Saison"
+  },
+  "hours": {
+    "label": "Öffnungszeiten",
+    "unknown": "Unbekannt. Hinweise stehen eventuell in der Beschreibung.",
+    "always": "Täglich rund um die Uhr",
+    "allDay": "Rund um die Uhr",
+    "closed": "Geschlossen",
+    "daily": "Täglich"
+  },
+  "fees": {
+    "label": "Kosten",
+    "free": "Kostenlos",
+    "unknown": "Keine Angabe"
+  },
+  "suggestEdit": "Änderung vorschlagen",
+  "suggestRemoval": "Entfernung vorschlagen",
+  "photo": {
+    "alt": "Foto {{number}} von {{total}}",
+    "failed": "Das Foto konnte nicht geladen werden."
+  },
+  "source": {
+    "dataset": "Datensatz",
+    "licence": "Lizenz",
+    "attribution": "Namensnennung",
+    "community": "Community",
+    "communityText": "Dieser Ort wurde von Nutzerinnen und Nutzern eingetragen.",
+    "edited": "Einige Angaben wurden von der Community geändert."
+  }
 }

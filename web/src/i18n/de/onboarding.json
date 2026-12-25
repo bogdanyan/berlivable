@@ -1,3 +1,35 @@
 {
-  "title": "Willkommen"
+  "title": "Willkommen",
+  "next": "Weiter",
+  "skip": "Überspringen",
+  "intro": {
+    "title": "Alltagshilfe in Berlin auf einer Karte",
+    "text": "Toiletten, Trinkwasser, kühle Räume, WLAN und Wickeltische aus den offenen Daten der Stadt.",
+    "open": {
+      "title": "Was ist geöffnet?",
+      "text": "Jetzt oder zu einer anderen Zeit, mit Saison und Öffnungszeiten."
+    },
+    "filters": {
+      "title": "Passende Orte",
+      "text": "Zum Beispiel nur stufenlos zugängliche."
+    },
+    "source": {
+      "title": "Klare Herkunft",
+      "text": "Jeder Ort nennt seine Quelle."
+    }
+  },
+  "location": {
+    "title": "Was ist in der Nähe?",
+    "text": "Mit dem Standort stehen die nächsten Orte oben.",
+    "distance": {
+      "title": "Entfernungen",
+      "text": "Dafür geht der Standort an den Server von Berlivable."
+    },
+    "optional": {
+      "title": "Freiwillig",
+      "text": "Alles andere geht auch ohne. In den Einstellungen lässt sich das jederzeit ändern."
+    },
+    "allow": "Standort verwenden",
+    "later": "Nicht jetzt"
+  }
 }

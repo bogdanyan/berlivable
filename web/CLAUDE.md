@@ -165,4 +165,22 @@ Each task edits only its own section. Facts and rules, no history.
 
 ### T7 Place, suggest, settings, onboarding
 
-Not started.
+**Place**
+- `place/openState.ts` repeats the rule of `_open_now_expression` in `backend/app/routers/utilities.py`.
+  Change both together.
+- With `at` set, the open state names that moment; "now" would be wrong.
+- Show a flag only when it is true. The import writes `false` also where the source says nothing, so
+  "no pets" or "not accessible" would be a claim nobody made.
+- Dataset text gets `lang="de"`: `titleLang` on `DetailScaffold`, `noteLang` on `TagDetailRow`. Only
+  the import's own word `Free` is translated.
+- An id the API cannot have sends no request.
+
+**Data sources and legal text**
+- `settings/sources.ts` repeats names, licences and credits from `THIRD_PARTY.md`. Change both together.
+- The legal texts are the `legal` keys in `i18n/{de,en}/settings.json`. When they are filled in, remove
+  the notice and the `placeholder` style in `LegalPage.tsx`.
+
+**Onboarding**
+- `OnboardingGate` looks only at the address the app was opened with, and stores `onboarded` = `yes`
+  when the introduction is finished or skipped.
+- It does not wait for the location: an unanswered permission prompt must not block the app.
