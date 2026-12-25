@@ -204,7 +204,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
   - AI crawlers are blocked.
   - Bot Protection only logs. Switch it to challenge if the logs show a need.
   - The guide explains Attack Mode, the emergency switch.
-- **Database:** a Neon project in Frankfurt; the region cannot be changed later. PostGIS is in the
+- **Database:** a Neon project in Frankfurt; the region cannot be changed later. Its terms allow private
+  persons. It sleeps after 5 minutes without requests and wakes with the next one. PostGIS is in the
   schema `extensions`. The API uses the transaction pooler (the host name with `-pooler`); migrations,
   imports and the local console use the direct connection.
 - **Data:** cluster and tags from the reference seed, then the three live feeds, planned and reviewed
@@ -215,7 +216,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
   their place, and a test updates from the old wording to the new without duplicates.
 - **API:** region Frankfurt (`fra1`), with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true`,
   `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
-  and hop count carry the visitor's IP, so that visitors do not share one rate limit. Check that `SHOW search_path` through the pooler includes `extensions`.
+  and hop count carry the visitor's IP, so that visitors do not share one rate limit. Check
+  that `SHOW search_path` through the pooler includes `extensions`.
 - **Imprint and privacy, before publishing:** replace the placeholders on `/legal` with a short text
   in both languages, cut to what a competition demo needs. The project owner supplies it. Leave no
   placeholder on the public site.

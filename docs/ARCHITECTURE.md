@@ -72,20 +72,14 @@ the import.
 
 ## Hosting
 
-Planned; T9 sets it up. `make dev-readonly` runs the same setup locally.
+These rules hold for any host. `make dev-readonly` runs the same setup locally.
 
-| Part | Where |
-|---|---|
-| Web app | Vercel project, root directory `web/` |
-| API | Second Vercel project, root directory `backend/` |
-| Database | Neon in Frankfurt |
-
-- **One address.** The web project forwards `/api/*` to the API, so no cross-origin setup is needed.
-- **Production is read-only.** Only the public read routes are available. Console, sign-in and write
-  routes are not.
-- **The console runs locally**, if needed against the production database. Its imports run in a
-  background thread, which serverless functions do not support.
-- **The database sleeps** after 5 minutes without requests and wakes with the next one.
+- **One address.** `/api/*` leads to the API and everything else to the web app, so no cross-origin
+  setup is needed.
+- **The public site is read-only.** Only the public read routes are available. Console, sign-in and
+  write routes are not.
+- **The console and the imports run locally**, if needed against the production database. Imports run in
+  a background thread, which serverless functions do not support.
 
 ## Decisions
 
@@ -93,7 +87,6 @@ Planned; T9 sets it up. `make dev-readonly` runs the same setup locally.
 |---|---|
 | Static single-page app | No server rendering needed; free to host |
 | MapLibre with basemap.de | Free, no access key, official open geodata |
-| Neon for the database | Its terms allow private persons; it has PostGIS and wakes by itself |
 | Filters in the URL | Any view can be shared and survives a reload |
 | Selectable date and time | Seasonal places can be explored in winter |
 | No public accounts, no analytics | The app stores no personal data of visitors |
