@@ -1,5 +1,8 @@
 # Berlivable
 
+[![Backend](https://github.com/bogdanyan/berlivable/actions/workflows/backend.yml/badge.svg?branch=main)](https://github.com/bogdanyan/berlivable/actions/workflows/backend.yml)
+[![Web](https://github.com/bogdanyan/berlivable/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/bogdanyan/berlivable/actions/workflows/web.yml)
+
 A map of everyday help in Berlin: public toilets, drinking water, cool rooms for hot days, Wi-Fi and
 baby-changing tables. It is built on the city's open data.
 
