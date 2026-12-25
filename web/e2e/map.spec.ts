@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 import { expect, expectAccessible, test } from './fixtures';
 
 type Bbox = [number, number, number, number];
@@ -386,3 +386,61 @@ for (const width of [390, 1440]) {
     await expectAccessible(page);
   });
 }
+
+test('Escape in the date picker or the list leaves the selected place alone', async ({ page }) => {
+  await mock(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/map?place=7');
+  await expect(card(page)).toBeVisible();
+  await page.getByRole('button', { name: 'Zeitpunkt: jetzt' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(card(page)).toBeVisible();
+
+  await page.getByRole('region', { name: 'Liste der Orte' }).getByRole('link').first().focus();
+  await page.keyboard.press('Escape');
+  await expect(card(page)).toBeVisible();
+  await expect(page).toHaveURL('/map?place=7');
+
+  await canvas(page).focus();
+  await page.keyboard.press('Escape');
+  await expect(preview(page)).toBeHidden();
+});
+
+test('the preview of a place names a lost connection and can be repeated', async ({
+  page,
+  context,
+}) => {
+  await mock(page);
+  await page.goto('/map');
+  await expect(status(page)).toHaveText(/37/);
+  await context.setOffline(true);
+  // Mocked answers would still arrive.
+  const lost = (route: Route) => route.abort();
+  await page.route('**/api/v1/utilities/7', lost);
+  // As with Back and Forward: the address changes without a new page load.
+  await page.evaluate(() => {
+    history.pushState(null, '', '/map?place=7');
+    dispatchEvent(new PopStateEvent('popstate'));
+  });
+  const retry = preview(page).getByRole('button', { name: 'Erneut versuchen' });
+  await expect(retry).toBeVisible({ timeout: 10_000 });
+  await context.setOffline(false);
+  await page.unroute('**/api/v1/utilities/7', lost);
+  await retry.click();
+  await expect(card(page)).toBeVisible();
+});
+
+test('places hidden by "open now" are not all called closed', async ({ page }) => {
+  await mock(page);
+  await page.route('**/api/v1/utilities/search', (route) => {
+    const open = (route.request().postDataJSON() as Body).attribute_filters?.is_open_now;
+    const features = open ? [] : [PLACE];
+    return route.fulfill({ json: { features, total: features.length, limit: 2000, offset: 0 } });
+  });
+  await page.goto('/map?place=7');
+  await expect(page.getByText(/oder Öffnungszeiten unbekannt: 1\./)).toBeVisible();
+  await page.getByRole('button', { name: 'Diese Orte auch zeigen' }).click();
+  await expect(page).toHaveURL('/map?place=7&flags=');
+});

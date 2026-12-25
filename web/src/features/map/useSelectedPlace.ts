@@ -18,6 +18,7 @@ export function useSelectedPlace(
     queryKey: ['place', id],
     queryFn: ({ signal }) => getPlace(Number(id), signal),
     enabled: id !== null,
+    networkMode: 'always',
   });
   const coordinates = known?.geometry.coordinates ?? detail.data?.coordinates;
   const request = toSearchRequest(
@@ -28,6 +29,7 @@ export function useSelectedPlace(
     queryKey: ['search', request],
     queryFn: ({ signal }) => searchPlaces(request, signal),
     enabled: id !== null && coordinates !== undefined,
+    networkMode: 'always',
   });
   const place = findPlace(search.data, id) ?? known;
   const gone = detail.error instanceof ApiError && detail.error.status === 404;

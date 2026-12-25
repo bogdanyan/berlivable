@@ -29,8 +29,8 @@
   "empty": {
     "plain": "Keine Orte in diesem Ausschnitt.",
     "filtered": "Keine Orte in diesem Ausschnitt für: {{filters}}.",
-    "closed": "Zur gewählten Zeit geschlossen, teils wegen der Saison: {{number}}. Oben lässt sich eine andere Zeit wählen.",
-    "showClosed": "Auch geschlossene zeigen",
+    "closed": "Zur gewählten Zeit geschlossen, teils wegen der Saison, oder Öffnungszeiten unbekannt: {{number}}. Oben lässt sich eine andere Zeit wählen.",
+    "showClosed": "Diese Orte auch zeigen",
     "reset": "Filter entfernen"
   },
   "selected": {

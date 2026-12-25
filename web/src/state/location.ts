@@ -36,7 +36,10 @@ function remember(wanted: boolean) {
   }
 }
 
-/** May open the browser's permission prompt: call it only after a user action. Never rejects. */
+/**
+ * May open the browser's permission prompt: call it only after a user action. Never rejects, and
+ * returns the outcome. A position that is already known survives a failed attempt, but not a refusal.
+ */
 export function requestLocation(): Promise<LocationState> {
   const current = ++attempt;
   return new Promise((resolve) => {
@@ -44,9 +47,10 @@ export function requestLocation(): Promise<LocationState> {
       if (current === attempt) {
         if (next.status === 'on') remember(true);
         if (next.status === 'denied') remember(false);
-        set(next);
-      }
-      resolve(state);
+        const keep = next.status === 'unavailable' && state.position;
+        set(keep ? { status: 'on', position: state.position } : next);
+        resolve(next);
+      } else resolve(state);
     };
     if (!('geolocation' in navigator)) {
       finish({ status: 'unavailable', position: null });

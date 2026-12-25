@@ -43,8 +43,14 @@ const MAX_TAGS = 20;
 const list = (value: string | null) => (value ?? '').split(',').filter(Boolean);
 const orderFlags = (flags: readonly string[]) => FLAGS.filter((flag) => flags.includes(flag));
 
+/** The range the date picker offers. */
+export const MIN_DATE = '2020-01-01';
+export const MAX_DATE = '2099-12-31';
+
 export function isValidAt(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return false;
+  const day = value.slice(0, 10);
+  if (day < MIN_DATE || day > MAX_DATE) return false;
   const date = new Date(`${value}Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }

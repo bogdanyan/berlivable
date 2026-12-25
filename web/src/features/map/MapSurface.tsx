@@ -65,6 +65,7 @@ export default function MapSurface() {
   const { status, position } = useLocationState();
   const placeId = parsePlaceId(params.get('place'));
 
+  const surface = useRef<HTMLDivElement>(null);
   const container = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const controller = useRef<MapController | null>(null);
@@ -185,7 +186,10 @@ export default function MapSurface() {
   };
 
   const onEscape = useEffectEvent((event: KeyboardEvent) => {
-    if (event.key === 'Escape') close();
+    if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    // Escape in the list, the filters or a message is not meant for the map.
+    const target = event.target as Node;
+    if (target === document.body || surface.current?.contains(target)) close();
   });
   useEffect(() => {
     if (placeId === null) return;
@@ -205,7 +209,7 @@ export default function MapSurface() {
       : null;
 
   return (
-    <div className={styles.surface}>
+    <div ref={surface} className={styles.surface}>
       <div ref={container} className={styles.canvas} />
 
       <div className={styles.notices}>

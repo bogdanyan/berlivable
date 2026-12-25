@@ -29,8 +29,8 @@
   "empty": {
     "plain": "No places in this area.",
     "filtered": "No places in this area for: {{filters}}.",
-    "closed": "Closed at the chosen time, some because of the season: {{number}}. You can choose another date and time above.",
-    "showClosed": "Show closed places too",
+    "closed": "Closed at the chosen time, some because of the season, or hours unknown: {{number}}. You can choose another date and time above.",
+    "showClosed": "Show these places too",
     "reset": "Remove filters"
   },
   "selected": {

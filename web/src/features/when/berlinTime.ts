@@ -1,4 +1,4 @@
-import { isValidAt } from '../../state/filters';
+import { isValidAt, MIN_DATE } from '../../state/filters';
 
 /** The time on a Berlin clock at this moment, as in the URL: `2027-07-15T14:00`. */
 export const berlinTime = (moment: Date): string =>
@@ -42,9 +42,5 @@ export const formatAt = (at: string, language: string, dateStyle: 'full' | 'medi
     asUtc(at),
   );
 
-export const MIN_DATE = '2020-01-01';
-export const MAX_DATE = '2099-12-31';
-
-export const isValidDate = (date: string) =>
-  isValidAt(`${date}T00:00`) && date >= MIN_DATE && date <= MAX_DATE;
+export const isValidDate = (date: string) => isValidAt(`${date}T00:00`);
 export const isValidTime = (time: string) => isValidAt(`${MIN_DATE}T${time}`);

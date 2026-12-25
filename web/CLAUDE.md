@@ -27,6 +27,7 @@ What the screens do is in `docs/FUNCTIONAL.md`. This file holds only what the co
 - Location is optional, and every screen works without it: no distances, and sorting by distance
   falls back to rating.
 - Ask for it only after a user action, never on page load.
+- A failed attempt keeps the position already known. Only a refusal clears it.
 
 **Tags**
 - Icons, colours and labels come from `src/state/tags.ts`. Unknown tags get the fallback.

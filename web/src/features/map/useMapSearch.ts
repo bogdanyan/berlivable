@@ -62,15 +62,17 @@ export function useEmptyReason(filters: Filters, view: View | null, empty: boole
     queryKey: ['search', closedRequest],
     queryFn: ({ signal }) => searchPlaces(closedRequest, signal),
     enabled: empty && flags.includes('openNow'),
+    networkMode: 'always',
   });
   const tagRequest = toSearchRequest({ tags, flags: [], sort: 'rating', at: null }, { limit: 1 });
   const tag = useQuery({
     queryKey: ['search', tagRequest],
     queryFn: ({ signal }) => searchPlaces(tagRequest, signal),
     enabled: empty && tags.length === 1,
+    networkMode: 'always',
   });
   return {
-    /** Places here that are only closed, or out of season, at the chosen time. */
+    /** Places here that only "open now" hides: closed, out of season, or hours unknown. */
     closed: closed.data?.total ?? 0,
     /** The one selected tag has no places anywhere. */
     noData: tags.length === 1 && tag.data?.total === 0,

@@ -189,3 +189,19 @@ test('errors are named, also above older results', async ({ page }) => {
   await expect(page.getByRole('link', { name: /^Ort 1 / })).toBeVisible();
   await expectAccessible(page);
 });
+
+test('a double click on Apply goes back only once', async ({ page }) => {
+  await page.goto('/settings');
+  await page.getByRole('link', { name: 'Start', exact: true }).click();
+  await page.getByRole('link', { name: /^Filter/ }).click();
+  await page.getByRole('switch', { name: 'Jetzt geöffnet' }).click();
+  await page.getByRole('button', { name: 'Anwenden' }).dblclick();
+  await expect(page).toHaveURL('/?flags=');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Orte in der Nähe');
+});
+
+test('a link with an impossible year opens the current places', async ({ page }) => {
+  await page.goto('/?at=0202-01-15T14:00');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Orte in der Nähe');
+  await expect(page.getByRole('button', { name: 'Zeitpunkt: jetzt' })).toBeVisible();
+});

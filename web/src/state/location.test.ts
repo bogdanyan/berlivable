@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from 'vitest';
-import { renderHook } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { requestLocation, restoreLocation, turnLocationOff, useLocationState } from './location';
 
 type Success = (position: { coords: { latitude: number; longitude: number } }) => void;
@@ -43,6 +43,20 @@ test('locating again keeps the last position until the answer', async () => {
     status: 'locating',
     position: { lat: 52.52, lon: 13.4 },
   });
+});
+
+test('a failed attempt is reported and keeps the known position; a refusal clears it', async () => {
+  mockBrowser((success) => success(HERE));
+  await requestLocation();
+  const { result } = renderHook(() => useLocationState());
+  mockBrowser((_, failure) => failure({ code: 3, PERMISSION_DENIED: 1 }));
+  let outcome;
+  await act(async () => (outcome = await requestLocation()));
+  expect(outcome).toEqual({ status: 'unavailable', position: null });
+  expect(result.current).toEqual({ status: 'on', position: { lat: 52.52, lon: 13.4 } });
+  mockBrowser((_, failure) => failure({ code: 1, PERMISSION_DENIED: 1 }));
+  await act(async () => void (await requestLocation()));
+  expect(result.current).toEqual({ status: 'denied', position: null });
 });
 
 test('switching off wins over a late answer', async () => {

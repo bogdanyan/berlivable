@@ -25,6 +25,19 @@ const ICONS: Record<Flag, IconName> = {
   trusted: 'shieldCheck',
 };
 
+const DOUBLE_CLICK_MS = 400;
+
+/** The second click would go back twice, or hit whatever the previous page shows at that spot. */
+function ignoreDoubleClick() {
+  const ignore = (event: MouseEvent) => {
+    if (event.detail < 2) return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  window.addEventListener('click', ignore, { capture: true });
+  setTimeout(() => window.removeEventListener('click', ignore, { capture: true }), DOUBLE_CLICK_MS);
+}
+
 /** Edits a draft. Only *Apply* writes it, to the page the filters were opened from. */
 export function FiltersPage() {
   const { t } = useTranslation('filters');
@@ -34,6 +47,7 @@ export function FiltersPage() {
   const [draft, setDraft] = useState(filters.flags);
 
   const apply = () => {
+    ignoreDoubleClick();
     const show = (pathname: string, search: string) => {
       const params = new URLSearchParams(search);
       const next = serializeFilters({ ...parseFilters(params), flags: draft }, params);
