@@ -185,3 +185,10 @@ Each task edits only its own section. Facts and rules, no history.
 - `OnboardingGate` looks only at the address the app was opened with, and stores `onboarded` = `yes`
   when the introduction is finished or skipped.
 - It does not wait for the location: an unanswered permission prompt must not block the app.
+
+### T8 Local run and integration
+
+- A page that must keep something in view at the bottom sets `--toast-clearance`, so that messages do
+  not cover it. The map does this for the credit.
+- Names from one dataset start alike, so `PlaceListTile` shows two lines of a name.
+- The browser tests use their own Vite cache folder. Without it they cannot start beside `npm run dev`.

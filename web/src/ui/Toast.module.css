@@ -11,7 +11,10 @@
   position: fixed;
   z-index: 100;
   inset-inline: 0;
-  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + var(--space-lg));
+  /* A page with something to keep in view at the bottom sets `--toast-clearance`. */
+  bottom: calc(
+    var(--nav-height) + env(safe-area-inset-bottom) + var(--toast-clearance, 0px) + var(--space-lg)
+  );
   display: flex;
   align-items: center;
   gap: var(--space-sm);

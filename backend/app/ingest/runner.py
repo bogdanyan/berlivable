@@ -565,6 +565,14 @@ def pending_apply_count(session: Session, run: ImportRun) -> int:
     return len(pending_apply_indexes(item_rows(session, run)))
 
 
+def pending_write_count(session: Session, run: ImportRun) -> int:
+    """How many places an apply would still change: the pending items without the skips."""
+    return sum(
+        row.action != ActionKind.SKIP.value and is_pending_apply(row)
+        for row in item_rows(session, run)
+    )
+
+
 def document_of(
     run: ImportRun, rows: list[ImportRunItem], source: Source | None = None
 ) -> PlanDocument:

@@ -60,7 +60,7 @@ offers a reset. If a season hides places, the list says so and offers the picker
 
 - **Navigation:** Home, Map, Suggest and Settings, at the bottom on phones and at the side from
   1024 px, where the list also sits beside the map.
-- **List item:** name, tag icons, distance if known, open state, last updated.
+- **List item:** name (up to two lines), tag icons, distance if known, open state, last updated.
 - **Map:** opens on the user's location if known and near Berlin, otherwise on the whole city. Far out it shows
   counts, closer in single places.
 - **Place, in this order:** name, description and address; distance, open state, last updated and
