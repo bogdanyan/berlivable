@@ -157,7 +157,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T8 Local run and integration
 
-**Status:** not started
+**Status:** built. Open: the approval of the project owner
 
 - **Owns:** a root `Makefile`, a development guide in `docs/`, and `.github/workflows/web.yml`. Fixes go
   to the package concerned.
@@ -176,7 +176,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T13 Import: texts in German
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `backend/app/ingest/` and the import tests in `backend/tests/`.
 - **Why:** the import adds English words to German data, such as `Public toilet: …`,

@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /** `PORT` lets several checkouts run side by side. */
-const url = `http://localhost:${process.env.PORT ?? 5173}`;
+const port = process.env.PORT ?? '5173';
+const url = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -16,6 +17,8 @@ export default defineConfig({
   webServer: {
     command: 'npm run dev',
     url,
+    // Lets the tests run while `npm run dev` runs on another port.
+    env: { VITE_CACHE_DIR: `node_modules/.vite-e2e-${port}` },
     reuseExistingServer: !process.env.CI,
   },
 });

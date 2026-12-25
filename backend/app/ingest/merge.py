@@ -42,6 +42,7 @@ from app.db.suggestions import MergeResult, submit_suggestion
 from app.ingest.matching import Match, MatchBand, MatchTier, RunState, resolve_record
 from app.ingest.models import IngestError, NormalizedRecord
 from app.ingest.sources import Source
+from app.ingest.wording import only_wording_changed
 from app.schemas.suggestions import SuggestedData, SuggestRequest
 
 logger = logging.getLogger(__name__)
@@ -235,7 +236,35 @@ def plan_record(
             note="the source changed only fields an edit cannot apply",
             snapshot_stale=True,
         )
+    for name in _corrected_here(session, match.ledger, changes):
+        del changes[name]
+    if not changes:
+        return PlannedAction(
+            ActionKind.SKIP,
+            record,
+            match,
+            note="only the import's own wording changed, and the text was corrected here",
+            snapshot_stale=True,
+        )
     return PlannedAction(ActionKind.UPDATE, record, match, changes=changes)
+
+
+def _corrected_here(
+    session: Session, row: UtilityPointSource, changes: dict[str, tuple[Any, Any]]
+) -> list[str]:
+    """Fields where only our own wording moved, and the live place no longer says what we wrote.
+
+    The source did not change them, so the correction stays, as it does for any untouched field.
+    """
+    reworded = [name for name, sides in changes.items() if only_wording_changed(name, *sides)]
+    if not reworded:
+        return []
+    live = session.execute(
+        select(*(getattr(UtilityPoint, name) for name in reworded)).where(
+            UtilityPoint.id == row.utility_point_id
+        )
+    ).one()
+    return [name for name, value in zip(reworded, live, strict=True) if value != changes[name][0]]
 
 
 def _conflict(

@@ -3,6 +3,7 @@
 REST API, open data import and admin console: Python, FastAPI and SQLAlchemy on PostgreSQL with
 PostGIS. Photos go to S3-compatible storage, locally MinIO.
 
+- Run it together with the web app: [docs/DEVELOPMENT.md](../docs/DEVELOPMENT.md)
 - How the API behaves: [docs/API.md](../docs/API.md)
 - How the parts fit together: [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
 - Tables: [docs/db_schema.dbml](../docs/db_schema.dbml)

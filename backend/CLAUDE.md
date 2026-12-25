@@ -92,3 +92,12 @@ Each task edits only its own section.
   decision; the note stays in the description.
 - Feeds reuse their own numbers. `_release_reassigned_ids` clears moved ids before an apply writes.
 - After refreshing the saved feeds, add the texts that changed to `berlin_hours_previous.json`.
+
+### T13 Import: texts in German
+
+- Every word an adapter adds to a place is German. Suggestion reasons, plans, logs and the console stay
+  English.
+- When you change such a word, add the old one to `_EARLIER` in `ingest/wording.py`. Otherwise the
+  merge takes the new wording for a change at the source and overwrites corrections.
+- The web app translates exactly `Kostenlos` (`web/src/features/place/PlacePage.tsx`). Change both
+  together.

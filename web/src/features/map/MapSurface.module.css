@@ -138,3 +138,8 @@
   color: var(--color-text);
   font: var(--type-body-sm);
 }
+
+/* A message must not cover the credit. Two lines, because a narrow screen wraps it. */
+:root:has(.attribution) {
+  --toast-clearance: 2.75rem;
+}

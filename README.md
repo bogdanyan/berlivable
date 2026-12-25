@@ -6,7 +6,7 @@
 A map of everyday help in Berlin: public toilets, drinking water, cool rooms for hot days, Wi-Fi and
 baby-changing tables. It is built on the city's open data.
 
-**Status:** in development. The backend works. The web app is a scaffold; its screens are being built.
+**Status:** in development. The backend and the web app work locally. The public site is not online yet.
 
 ## Built to grow
 
@@ -29,11 +29,11 @@ baby-changing tables. It is built on the city's open data.
 
 ## What works where
 
-The backend supports every feature. The web app and the hosting do not yet.
+The backend supports every feature. The web app shows those it does not support yet.
 
 | Feature | Backend | Web app | Public hosting |
 |---|---|---|---|
-| Find places: list, filters, map, details | yes | being built | planned |
+| Find places: list, filters, map, details | yes | yes | planned |
 | Sign in, suggest and rate places, upload photos | yes | shown as "future versions" | no |
 | Review suggestions, manage places, users and imports | yes, admin console | no | no, runs locally |
 
@@ -56,18 +56,19 @@ made here are kept. Places that disappeared are removed only after a person conf
 
 ## Quick start
 
-You need Docker, [uv](https://docs.astral.sh/uv/), Node.js 24 and `make`.
+You need Docker, [uv](https://docs.astral.sh/uv/), Node.js 24 or newer and `make`.
 
 ```bash
-cd backend && make init-seed && make run   # API on http://localhost:8000/docs
-cd web && npm ci && npm run dev            # second terminal: app on http://localhost:5173
+make setup    # installs everything and prepares the database
+make data     # loads saved copies of the three city datasets
+make dev      # app on http://localhost:5173, API on http://localhost:8000/docs
 ```
 
-This starts with 24 invented sample places.
-[Load the open data](backend/README.md#update-the-open-data) to see the real ones.
+More commands, ports and debugging: [Development guide](docs/DEVELOPMENT.md).
 
 ## Project documents
 
+- [Development guide](docs/DEVELOPMENT.md)
 - [Screens and features](docs/FUNCTIONAL.md)
 - [Architecture and hosting](docs/ARCHITECTURE.md)
 - [API](docs/API.md) and [database schema](docs/db_schema.dbml)

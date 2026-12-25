@@ -4,12 +4,12 @@ Field mapping:
 
 | Feed | Ours |
 |---|---|
-| `standort` | `"Public toilet: " + short_location(...)` → `name`; the **full** text → `address` |
+| `standort` | `NAME_PREFIX + short_location(...)` → `name`; the **full** text → `address` |
 | `bezirk` | appended to `address` |
 | geometry | `coordinates`, reprojected from EPSG:25833 |
 | `oeffnungszeiten` | a leading `"April-Oktober"` → `season`; the rest → `operating_hours` |
 | — | where the rest does not parse, the text itself → `description` (and see `_FROST_CLOSURE`) |
-| `modelltyp`, `betreiber` | `description` — English label, German value verbatim |
+| `modelltyp`, `betreiber` | `description` — German label, the value verbatim |
 | `nutzungsentgelt`, `zahlungsart` | `fees_desc` |
 | `barrierefrei` | `is_accessible` |
 | `wickeltisch` | the `baby_changing` tag |
@@ -43,7 +43,7 @@ stricter field earns the flag.
 import re
 
 from app.ingest import sources
-from app.ingest.hours import parse_opening_hours
+from app.ingest.hours import HOURS_LABEL, parse_opening_hours
 from app.ingest.keys import content_hash, natural_key
 from app.ingest.models import NormalizedRecord
 from app.ingest.season import split_season
@@ -71,7 +71,10 @@ _COORDINATE_PRECISION = 7
 _WHITESPACE = re.compile(r"\s+")
 
 #: What a card title says this place is. Per source, because the other feeds say something else.
-NAME_PREFIX = "Public toilet: "
+NAME_PREFIX = "Öffentliche Toilette: "
+#: The fee text for a toilet that costs nothing. ⚠️ The web app translates exactly this word
+#: (`web/src/features/place/PlacePage.tsx`); change both together.
+FREE = "Kostenlos"
 #: What is left for the trimmed location once the prefix has had its share of the field bound.
 _TITLE_LENGTH = MAX_NAME_LENGTH - len(NAME_PREFIX)
 
@@ -181,7 +184,7 @@ def _fee_amount(value: object) -> float | None:
 
 
 def _fees(properties: dict) -> str | None:
-    """`"Free"`, `"0.50 € (Karte/App)"`, or nothing at all when the feed is silent.
+    """`"Kostenlos"`, `"0,50 € (Karte/App)"`, or nothing at all when the feed is silent.
 
     A value that is neither a number nor empty is carried **verbatim** ("auf Anfrage"): a person can
     read what the formatter could not, and dropping it would lose the only thing the feed said about
@@ -191,14 +194,15 @@ def _fees(properties: dict) -> str | None:
     payment = (properties.get("zahlungsart") or "").strip()
     suffix = f" ({payment})" if payment else ""
     if fee is None:
-        return f"Payment: {payment}" if payment else None
+        return f"Zahlung: {payment}" if payment else None
     amount = _fee_amount(fee)
     if amount is None:
         text = " ".join(str(fee).split())
-        return (text + suffix)[:MAX_FEES_DESC_LENGTH] if text else "Free"
+        return (text + suffix)[:MAX_FEES_DESC_LENGTH] if text else FREE
     if not amount:
-        return "Free"  # "0.00 €" reads like a price, not like free
-    return f"{amount:.2f} €{suffix}"[:MAX_FEES_DESC_LENGTH]
+        return FREE  # "0,00 €" reads like a price, not like free
+    price = f"{amount:.2f}".replace(".", ",")
+    return f"{price} €{suffix}"[:MAX_FEES_DESC_LENGTH]
 
 
 def _description(properties: dict, *, unparsed_hours: str | None) -> str | None:
@@ -215,9 +219,9 @@ def _description(properties: dict, *, unparsed_hours: str | None) -> str | None:
     for field in ("modelltyp", "betreiber"):
         value = (properties.get(field) or "").strip()
         if value:
-            parts.append(value if field == "modelltyp" else f"Operated by {value}")
+            parts.append(value if field == "modelltyp" else f"Betreiber: {value}")
     if unparsed_hours:
-        parts.append(f"Opening hours: {_WHITESPACE.sub(' ', unparsed_hours).strip()}")
+        parts.append(f"{HOURS_LABEL} {_WHITESPACE.sub(' ', unparsed_hours).strip()}")
     return "\n".join(f"{part.rstrip('.')}." for part in parts)[:MAX_DESCRIPTION_LENGTH] or None
 
 

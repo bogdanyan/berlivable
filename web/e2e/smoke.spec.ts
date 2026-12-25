@@ -4,7 +4,7 @@ const PAGES = {
   '/': 'Orte in der Nähe',
   '/filters': 'Filter',
   '/map': 'Karte',
-  '/places/1': 'Public toilet: Görlitzer Park',
+  '/places/1': 'Öffentliche Toilette: Görlitzer Park',
   '/suggest': 'Ort vorschlagen',
   '/settings': 'Einstellungen',
   '/data-sources': 'Datenquellen',

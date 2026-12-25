@@ -157,7 +157,7 @@ class TestFieldMapping:
         )
 
     def test_nothing_claims_a_price(self, records):
-        """The feed is silent on fees, and "Free" would be our claim rather than its."""
+        """The feed is silent on fees, so "Kostenlos" would be our claim."""
         assert all(record.payload.fees_desc is None for record in records)
 
     @pytest.mark.parametrize(
@@ -371,7 +371,7 @@ class TestOpeningHours:
         record = by_name["Museum - Gropius Bau"]
         assert record.payload.operating_hours is None
         assert (
-            "Opening hours: Mo 12:00-20:00 Mi-Fr 12:00-20:00 Sa, So, Feiertage"
+            "Öffnungszeiten: Mo 12:00-20:00 Mi-Fr 12:00-20:00 Sa, So, Feiertage"
             in record.payload.description
         )
 

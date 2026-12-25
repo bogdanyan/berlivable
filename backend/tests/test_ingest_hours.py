@@ -196,7 +196,7 @@ class TestFrost:
     def test_closing_in_frost_keeps_the_24_hours_and_the_note(self):
         payload = self._payload(FROST)
         assert [rule.is_24h for rule in payload.operating_hours] == [True] * 7
-        assert payload.description == f"Opening hours: {' '.join(FROST.split())}."
+        assert payload.description == f"Öffnungszeiten: {' '.join(FROST.split())}."
 
     @pytest.mark.parametrize(
         "text", [f"{FROST} und bei Veranstaltungen", "24h, außer bei Frost", "24h\nim Winter zu"]
@@ -204,7 +204,7 @@ class TestFrost:
     def test_any_other_restriction_does_not(self, text):
         payload = self._payload(text)
         assert payload.operating_hours is None
-        assert payload.description.startswith("Opening hours: 24h")
+        assert payload.description.startswith("Öffnungszeiten: 24h")
 
 
 #: Places whose current text no longer states the hours their previous text did.
@@ -257,4 +257,4 @@ class TestUpdateFromThePreviousWording:
         for text, payload in current.values():
             if text and not payload.operating_hours and text.strip() != "April-Oktober":
                 kept = " ".join(split_season(text)[1].split()).rstrip(".")
-                assert f"Opening hours: {kept}." in payload.description
+                assert f"Öffnungszeiten: {kept}." in payload.description

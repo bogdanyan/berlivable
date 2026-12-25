@@ -346,6 +346,32 @@ test('says when the location is blocked', async ({ page }) => {
   await expect(status(page)).toHaveText(/37/);
 });
 
+for (const width of [320, 390]) {
+  for (const base of ['main', 'fallback']) {
+    test(`a message does not cover the credit (${width} px, ${base})`, async ({ page }) => {
+      await mock(page, base === 'main' ? [] : [LIGHT]);
+      await page.setViewportSize({ width, height: 844 });
+      await page.addInitScript(() => {
+        navigator.geolocation.getCurrentPosition = (_done, failed) =>
+          failed?.({ code: 1, PERMISSION_DENIED: 1 } as GeolocationPositionError);
+      });
+      await page.goto('/map');
+      const credit = page.locator('p').filter({
+        has: page.getByRole('link', { name: base === 'main' ? 'BKG' : 'OpenFreeMap' }),
+      });
+      await expect(credit).toBeVisible();
+      await page.getByRole('button', { name: 'Meinen Standort zeigen' }).click();
+      const message = page.getByRole('status').filter({ hasText: 'Der Browser blockiert' });
+      await expect(message).toBeVisible();
+      const top = await credit.evaluate((element) => element.getBoundingClientRect().top);
+      const bottom = await message.evaluate(
+        (element) => element.parentElement?.getBoundingClientRect().bottom,
+      );
+      expect(bottom).toBeLessThanOrEqual(top);
+    });
+  }
+}
+
 test('Back returns to the same view and preview', async ({ page }) => {
   const api = await mock(page);
   await page.goto('/map?place=7');

@@ -86,6 +86,8 @@ welche Toiletten nur bei Veranstaltungen geöffnet sind.
 ### Uneinheitliche oder fehlende Angaben
 
 - **`nutzungsentgelt`:** fehlt bei 7 Toiletten (6002, 6016, 6060, 6065, 6070, 6099, 6114).
+  Bei drei davon (6002, 6016, 6114) stand im September noch „0“. Es bleibt offen, ob sie weiterhin
+  kostenlos sind.
 - **`zahlungsart`:**
   - Fehlt bei 18 kostenpflichtigen Toiletten: 6001, 6004, 6012, 6017, 6019–6021, 6023, 6024, 6039,
     6056, 6064, 6075, 6076, 6087, 6097, 6178, 6210.

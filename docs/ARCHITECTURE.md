@@ -72,7 +72,7 @@ the import.
 
 ## Hosting
 
-Planned; T2 and T9 build it.
+Planned; T9 sets it up. `make dev-readonly` runs the same setup locally.
 
 | Part | Where |
 |---|---|

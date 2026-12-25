@@ -35,3 +35,32 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run e2e
+
+      # Open a trace with `npx playwright show-trace <trace.zip>`.
+      - name: Keep the traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: playwright-traces
+          path: web/test-results/
+          if-no-files-found: ignore

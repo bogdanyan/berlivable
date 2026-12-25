@@ -16,7 +16,7 @@ Field mapping:
 | `rollstuhlgerechter_zugang` | `is_accessible` |
 | `id` | `external_id` — recorded, never matched on |
 | `link` | read but not mapped — the *district's* page, shared by up to 22 places |
-| — | no `fees_desc`: the feed says nothing about price, and "Free" would be our claim, not its |
+| — | no `fees_desc`: the feed says nothing about price, so "Kostenlos" would be our claim |
 
 ⚠️ **`is_accessible` is exact equality, never a substring test.** Three of the four values contain
 the word `rollstuhlgerecht` and only one of them means it: `eingeschränkt rollstuhlgerecht` (28
@@ -43,7 +43,7 @@ Bat-Yam-Platz 1 (a seniors' centre and a library, 50 m apart in one complex) two
 import re
 
 from app.ingest import sources
-from app.ingest.hours import parse_opening_hours
+from app.ingest.hours import HOURS_LABEL, parse_opening_hours
 from app.ingest.keys import content_hash, natural_key
 from app.ingest.models import NormalizedRecord
 from app.ingest.season import split_season
@@ -186,7 +186,7 @@ def _description(
     if note:
         parts.append(note)
     if unparsed_hours:
-        parts.append(f"Opening hours: {_WHITESPACE.sub(' ', unparsed_hours).strip()}")
+        parts.append(f"{HOURS_LABEL} {_WHITESPACE.sub(' ', unparsed_hours).strip()}")
     return "\n".join(f"{part.rstrip('.')}." for part in parts)[:MAX_DESCRIPTION_LENGTH] or None
 
 

@@ -333,6 +333,7 @@ def _run_context(db: Session, run: ImportRun) -> dict:
         "outcome": runner.item_status_counts(db, run),
         "warnings": anomalies(run.counts, run.feed),
         "pending": pending,
+        "writes": runner.pending_write_count(db, run),
         "is_live": run.status in _LIVE_STATUSES,
         "is_stale": runner.age_is_stale(age),
         "quiet_for": None if age is None or age < _QUIET_SECONDS else int(age),

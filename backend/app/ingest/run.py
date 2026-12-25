@@ -56,6 +56,7 @@ from app.db.models import (
 from app.db.seed import CLUSTER_NAME
 from app.db.session import session_scope
 from app.ingest.accounts import importer_account
+from app.ingest.hours import HOURS_LABEL
 from app.ingest.matching import MatchBand, RunState
 from app.ingest.merge import (
     ActionKind,
@@ -144,7 +145,7 @@ def feed_summary(records: list[NormalizedRecord], cluster: Cluster) -> dict[str,
             shapes["always open"] += 1
         else:
             shapes["scheduled"] += 1
-        if payload.description and "Opening hours:" in payload.description:
+        if payload.description and HOURS_LABEL in payload.description:
             shapes["hours as text"] += 1
         for tag in payload.tags or []:
             tags[tag.name] += 1

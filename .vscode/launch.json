@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/backend/.venv/bin/python",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend"
+    },
+    {
+      "name": "Web app in Chrome",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}/web",
+      "env": { "NO_COLOR": "1" },
+      "console": "integratedTerminal",
+      "serverReadyAction": {
+        "action": "debugWithChrome",
+        "pattern": "Local: +(http://localhost:[0-9]+)",
+        "uriFormat": "%s",
+        "webRoot": "${workspaceFolder}/web",
+        "killOnServerStop": true
+      }
+    },
+    {
+      "name": "Backend tests in this file",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/backend/.venv/bin/python",
+      "module": "pytest",
+      "args": ["${file}"],
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "API and web app",
+      "configurations": ["API", "Web app in Chrome"],
+      "stopAll": true
+    }
+  ]
+}

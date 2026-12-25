@@ -9,6 +9,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {# HTMX would otherwise add an inline <style>, which the CSP blocks. #}
+    <meta name="htmx-config" content='{"includeIndicatorStyles": false}' />
     <title>{% block title %}Console{% endblock %} · Berlivable</title>
     <link rel="stylesheet" href="{{ static_path }}/panel.css" />
     <script src="{{ static_path }}/htmx.min.js" defer></script>

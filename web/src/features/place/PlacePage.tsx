@@ -323,7 +323,7 @@ function Fees({ text }: { text: string | null }) {
   const { t } = useTranslation('place');
   if (!text) return t('fees.unknown');
   // The import writes this one word itself; everything else is the publisher's text.
-  if (text === 'Free') return t('fees.free');
+  if (text === 'Kostenlos') return t('fees.free');
   return <span lang="de">{text}</span>;
 }
 

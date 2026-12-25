@@ -3,17 +3,18 @@
 The public client: a static single-page app in React and strict TypeScript, built with Vite. The map
 uses MapLibre GL.
 
+- Run it together with the backend: [docs/DEVELOPMENT.md](../docs/DEVELOPMENT.md)
 - What each screen does: [docs/FUNCTIONAL.md](../docs/FUNCTIONAL.md)
 - The API it uses: [docs/API.md](../docs/API.md)
 - Rules for changing the code: [CLAUDE.md](CLAUDE.md)
 
 ## Run
 
-You need Node.js 24 and a [running backend](../backend/README.md). Tests need no backend.
+You need Node.js 24 or newer and a [running backend](../backend/README.md). Tests need no backend.
 
 ```bash
 npm ci
-npm run dev          # :5173, forwards /api to the backend on :8000
+npm run dev          # :5173, forwards /api to :8000; change with PORT and API_PORT
 npm run lint         # ESLint and Prettier; `npm run format` fixes
 npm test             # Vitest
 npm run build        # type check and production build

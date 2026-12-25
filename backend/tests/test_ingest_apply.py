@@ -197,7 +197,7 @@ class TestFirstRun:
             assert row.natural_key and row.content_hash
             # ⚠️ The snapshot is the normalized payload — what a write consists of — so the next
             # run's diff is source-then against source-now.
-            assert row.snapshot["name"].startswith("Public toilet: ")
+            assert row.snapshot["name"].startswith("Öffentliche Toilette: ")
             assert "coordinates" in row.snapshot
             assert row.external_id is not None  # recorded, though never trusted for matching
 
@@ -254,9 +254,9 @@ class TestRerun:
         assert kinds(document) == {"update": 1, "skip": SLICE - 1}
         update = items(document, ActionKind.UPDATE)[0]
         assert set(update.changes) == {"fees_desc"}
-        assert update.changes["fees_desc"].after == "1.50 € (Bargeld)"
+        assert update.changes["fees_desc"].after == "1,50 € (Bargeld)"
         assert outcome["applied"] == 1
-        assert seeded_db.get(UtilityPoint, update.point_id).fees_desc == "1.50 € (Bargeld)"
+        assert seeded_db.get(UtilityPoint, update.point_id).fees_desc == "1,50 € (Bargeld)"
 
     def test_a_contributors_edit_survives_the_refresh(self, run, feed, seeded_db: Session) -> None:
         """⚠️ Rule 3, and the whole reason for the snapshot. The feed never mentioned this
@@ -283,7 +283,7 @@ class TestRerun:
         assert set(items(document, ActionKind.UPDATE)[0].changes) == {"fees_desc"}
         seeded_db.refresh(point)
         assert point.description == "Ask the attendant for the key."
-        assert point.fees_desc == "2.00 € (Bargeld)"
+        assert point.fees_desc == "2,00 € (Bargeld)"
 
     def test_a_withdrawn_tag_is_removed(self, run, feed, seeded_db: Session) -> None:
         """A supplied collection replaces, which is what makes a lost `wickeltisch` actually go."""
@@ -671,7 +671,7 @@ class TestOwnerVerified:
         apply_document(seeded_db, aggregator, document, cluster)
 
         seeded_db.refresh(point)
-        assert point.fees_desc == "2.00 € (Bargeld)"  # the refresh really did happen
+        assert point.fees_desc == "2,00 € (Bargeld)"  # the refresh really did happen
         assert point.is_owner_verified
 
     def test_adoption_flips_it_too(self, run, feed, seeded_db: Session, source) -> None:

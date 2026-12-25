@@ -363,6 +363,17 @@ class TestReviewThenApply:
         assert confirmed.status_code == 303
         assert len(imported_points(seeded_db)) == SLICE
 
+    def test_unchanged_places_are_not_counted_as_changes(
+        self, client: TestClient, seeded_db: Session, signed_in: str, source, cluster, feed
+    ):
+        first = plan(seeded_db, source, cluster, feed())
+        assert f"Apply {SLICE} changes" in client.get(f"{IMPORTS_PATH}/runs/{first.id}").text
+        apply_all(client, signed_in, seeded_db, first)
+
+        again = plan(seeded_db, source, cluster, feed())
+
+        assert "Apply 0 changes" in client.get(f"{IMPORTS_PATH}/runs/{again.id}").text
+
     def test_a_discarded_plan_frees_its_source(
         self, client: TestClient, seeded_db: Session, signed_in: str, source, cluster, feed
     ):
