@@ -91,7 +91,7 @@ test('the scroll position starts at the top and comes back with Back', async ({ 
   const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(500);
   await target.click();
-  await expect(heading(page)).toHaveText('Public toilet: Görlitzer Park');
+  await expect(heading(page)).toHaveText('Öffentliche Toilette: Görlitzer Park');
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await page.goBack();
   await expect

@@ -51,6 +51,9 @@ _ALL_DAYS = tuple(_DAY_OF_WEEK[day] for day in _WEEK_ORDER)
 
 _ALWAYS_OPEN = "24h"
 
+#: What an adapter writes in front of hours it keeps as text in `description`.
+HOURS_LABEL = "Öffnungszeiten:"
+
 #: Each day by its abbreviation or its full name; the first two letters identify it either way.
 #: `Sonnabend` is left out: it is a Saturday that starts like a Sunday.
 _DAY = (

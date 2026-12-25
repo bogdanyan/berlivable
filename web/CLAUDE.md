@@ -173,7 +173,7 @@ Each task edits only its own section. Facts and rules, no history.
 - Show a flag only when it is true. The import writes `false` also where the source says nothing, so
   "no pets" or "not accessible" would be a claim nobody made.
 - Dataset text gets `lang="de"`: `titleLang` on `DetailScaffold`, `noteLang` on `TagDetailRow`. Only
-  the import's own word `Free` is translated.
+  the import's own word `Kostenlos` is translated.
 - An id the API cannot have sends no request.
 
 **Data sources and legal text**

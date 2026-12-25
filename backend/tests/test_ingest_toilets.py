@@ -171,47 +171,52 @@ class TestShortLocation:
         """Pinned as a distribution, so a future tweak that re-lengthens the tail fails rather than
         merely looking different in a screenshot."""
         lengths = sorted(len(record.payload.name) for record in records)
-        assert lengths[len(lengths) // 2] <= 35  # median, prefix included
-        assert lengths[-1] <= 80
+        assert lengths[len(lengths) // 2] <= 40  # median, prefix included
+        assert lengths[-1] <= 90
 
 
 class TestFieldMapping:
     def test_the_name_states_the_category_then_the_place(self, by_name):
-        assert by_name[f"Public toilet: {ALEXANDERPLATZ}"].payload.name.startswith(NAME_PREFIX)
+        assert by_name[f"Öffentliche Toilette: {ALEXANDERPLATZ}"].payload.name.startswith(
+            NAME_PREFIX
+        )
 
     def test_the_address_is_the_full_location_plus_the_district(self, by_name):
         """What the trim dropped is not lost — it lands on the line under the title."""
-        assert by_name["Public toilet: Museumsinsel"].payload.address == (
+        assert by_name["Öffentliche Toilette: Museumsinsel"].payload.address == (
             "Museumsinsel, Am Lustgarten vor Bodestr. (neben Berliner Dom), Mitte"
         )
 
     def test_description_names_the_model_and_the_operator(self, by_name):
-        assert by_name[f"Public toilet: {ALEXANDERPLATZ}"].payload.description == (
-            "WC-Center.\nOperated by Wall GmbH."
+        assert by_name[f"Öffentliche Toilette: {ALEXANDERPLATZ}"].payload.description == (
+            "WC-Center.\nBetreiber: Wall GmbH."
         )
 
     def test_a_priced_toilet_states_its_fee_and_payment_method(self, by_name):
-        assert by_name[f"Public toilet: {ALEXANDERPLATZ}"].payload.fees_desc == "0.50 € (Bargeld)"
+        assert (
+            by_name[f"Öffentliche Toilette: {ALEXANDERPLATZ}"].payload.fees_desc
+            == "0,50 € (Bargeld)"
+        )
 
     def test_a_free_toilet_says_so_rather_than_quoting_zero(self, with_source):
         free = [r for r, props in with_source if props.get("nutzungsentgelt") == 0]
-        assert free and all(r.payload.fees_desc == "Free" for r in free)
+        assert free and all(r.payload.fees_desc == "Kostenlos" for r in free)
 
     @pytest.mark.parametrize(
         "fee,payment,expected",
         [
-            (0, "Bar", "Free"),
-            (0.5, "Karte/App", "0.50 € (Karte/App)"),
-            (1, None, "1.00 €"),
+            (0, "Bar", "Kostenlos"),
+            (0.5, "Karte/App", "0,50 € (Karte/App)"),
+            (1, None, "1,00 €"),
             # ⚠️ The feed is district-maintained free text upstream, and German decimals carry a
             # comma. `f"{'0,50':.2f}"` is a `ValueError`, which took the whole run down with it.
-            ("0,50", None, "0.50 €"),
-            ("2.00", "Bar", "2.00 € (Bar)"),
+            ("0,50", None, "0,50 €"),
+            ("2.00", "Bar", "2,00 € (Bar)"),
             # Not a number at all: kept verbatim, because the feed still said something a reader
             # can use and we would otherwise publish the place as free.
             ("auf Anfrage", "Bar", "auf Anfrage (Bar)"),
-            ("", "Bar", "Free"),
-            (None, "Bar/Karte", "Payment: Bar/Karte"),
+            ("", "Bar", "Kostenlos"),
+            (None, "Bar/Karte", "Zahlung: Bar/Karte"),
             (None, None, None),
         ],
     )
@@ -330,7 +335,7 @@ class TestOpeningHours:
             if props.get("oeffnungszeiten") == "während Öffnungszeiten Friedhof"
         )
         assert cemetery.payload.operating_hours is None
-        assert "Opening hours: während Öffnungszeiten Friedhof." in cemetery.payload.description
+        assert "Öffnungszeiten: während Öffnungszeiten Friedhof." in cemetery.payload.description
 
     def test_the_whole_feed_splits_into_the_expected_shapes(self, records):
         """The counts the PO agreed the parser's reach against, pinned so a change to it is a

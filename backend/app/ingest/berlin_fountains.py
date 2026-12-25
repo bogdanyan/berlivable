@@ -10,10 +10,10 @@ Field mapping:
 | `bezirk`, `postleitzahl` | appended to `address` |
 | geometry | `coordinates`, reprojected from EPSG:25833 |
 | `informationen` | `season` where the operating period parses, else the text into `description` |
-| `trinkbrunnenart`, `baujahr` | `description` — English label, German value verbatim |
+| `trinkbrunnenart`, `baujahr` | `description` — German label, the value verbatim |
 | `einschraenkungen` | leads `description`, **and takes the hours away** (see below) |
 | `nummer` | `external_id` — recorded, never matched on |
-| — | `fees_desc` is always `"Free"`: the dataset's own definition of a public fountain |
+| — | `fees_desc` is always `"Kostenlos"`: the dataset's own definition of a public fountain |
 | the BWB link in `informationen` | read, not mapped — identical on all 242, so it is card noise |
 
 ⚠️ **A fountain is `is_24h`, but only while it is in season *and* in service.** Street furniture
@@ -64,10 +64,10 @@ from app.schemas.suggestions import (
 #: Every record is drinking water and nothing else — the feed has no second dimension to tag on.
 DRINKING_WATER_TAG = "drinking_water"
 
-#: What a card title says this place is. ⚠️ **"Public" first**, deliberately: the map mixes public
-#: utilities with cafés and shops, and the prefix is what makes a fountain read as a public service
-#: at a glance rather than as a water feature.
-NAME_PREFIX = "Public drinking fountain: "
+#: What a card title says this place is. ⚠️ **"Öffentlicher" first**, deliberately: the
+#: map mixes public utilities with cafés and shops, and the prefix is what makes a fountain
+#: read as a public service at a glance rather than as a water feature.
+NAME_PREFIX = "Öffentlicher Trinkbrunnen: "
 #: What is left for the trimmed location once the prefix has had its share of the field bound.
 _TITLE_LENGTH = MAX_NAME_LENGTH - len(NAME_PREFIX)
 
@@ -78,7 +78,8 @@ _WHITESPACE = re.compile(r"\s+")
 
 #: Constant across the feed, and stated by the dataset itself ("kostenlos und öffentlich
 #: zugänglich"). Written here rather than read from a field because there is no field.
-FEES = "Free"
+#: ⚠️ The web app translates exactly this word (`web/src/features/place/PlacePage.tsx`).
+FEES = "Kostenlos"
 OPERATOR = "Berliner Wasserbetriebe"
 
 #: Sanity bounds on `baujahr`. A year outside them is a typo or a sentinel, not a build date.
@@ -202,16 +203,16 @@ def _description(
     """
     parts: list[str] = []
     if restriction:
-        parts.append(f"Currently out of service: {restriction}")
+        parts.append(f"Derzeit außer Betrieb: {restriction}")
     model = _WHITESPACE.sub(" ", (properties.get("trinkbrunnenart") or "").strip())
     if model:
-        parts.append(f"Model: {model}")
-    parts.append(f"Operated by {OPERATOR}")
+        parts.append(f"Modell: {model}")
+    parts.append(f"Betreiber: {OPERATOR}")
     year = _year(properties.get("baujahr"))
     if year:
-        parts.append(f"Installed {year}")
+        parts.append(f"Aufgestellt {year}")
     if unparsed_season:
-        parts.append(f"Operating period: {_WHITESPACE.sub(' ', unparsed_season).strip()}")
+        parts.append(f"Betriebszeitraum: {_WHITESPACE.sub(' ', unparsed_season).strip()}")
     return "\n".join(f"{part.rstrip('.')}." for part in parts)[:MAX_DESCRIPTION_LENGTH] or None
 
 

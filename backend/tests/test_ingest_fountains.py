@@ -129,7 +129,7 @@ class TestNormalizeSweep:
         two fountains, and a title is not an identity."""
         assert len({record.natural_key for record in records}) == FEATURE_COUNT
         titles = Counter(record.payload.name for record in records)
-        assert titles["Public drinking fountain: Bürgerpark"] == 2
+        assert titles["Öffentlicher Trinkbrunnen: Bürgerpark"] == 2
 
     def test_two_fountains_at_one_coordinate_stay_two_records(self, records):
         """⚠️ `nummer` 1 and 2 are published at the *same* geometry — the feed's own duplicate, and
@@ -150,12 +150,12 @@ class TestFieldMapping:
         assert record.payload.name == (
             f"{NAME_PREFIX}{short_location(props['standort'], max_length=_TITLE_LENGTH)}"
         )
-        assert record.payload.name == "Public drinking fountain: Sangerhauser Weg/ Haselnussweg"
+        assert record.payload.name == "Öffentlicher Trinkbrunnen: Sangerhauser Weg/ Haselnussweg"
 
     def test_the_prefix_says_public_before_it_says_what(self, records):
         """⚠️ A product decision, not a formatting one: the map mixes public utilities with cafés and
         shops, and the first two words are what makes a fountain read as a public service."""
-        assert NAME_PREFIX.startswith("Public")
+        assert NAME_PREFIX.startswith("Öffentlich")
         assert all(record.payload.name.startswith(NAME_PREFIX) for record in records)
 
     def test_the_address_is_the_full_location_plus_postcode_and_district(self, with_source):
@@ -167,9 +167,9 @@ class TestFieldMapping:
     def test_the_description_carries_the_model_the_operator_and_the_year(self, with_source):
         record, _ = with_source["2"]
         assert record.payload.description.splitlines() == [
-            "Model: Kaiser.",
-            f"Operated by {OPERATOR}.",
-            "Installed 1985.",
+            "Modell: Kaiser.",
+            f"Betreiber: {OPERATOR}.",
+            "Aufgestellt 1985.",
         ]
 
     def test_public_water_is_free(self, records):
@@ -258,7 +258,7 @@ class TestSeason:
 
         assert record.payload.season is None
         assert record.payload.operating_hours is None
-        assert "Operating period: Brunnen läuft, wenn er läuft." in record.payload.description
+        assert "Betriebszeitraum: Brunnen läuft, wenn er läuft." in record.payload.description
 
 
 class TestOutOfService:
@@ -268,7 +268,7 @@ class TestOutOfService:
         record, props = with_source[BRITZER_GARTEN]
         assert props["einschraenkungen"] == "zur Zeit wegen Reparatur außer Betrieb"
         assert record.payload.description.startswith(
-            "Currently out of service: zur Zeit wegen Reparatur außer Betrieb."
+            "Derzeit außer Betrieb: zur Zeit wegen Reparatur außer Betrieb."
         )
 
     def test_a_broken_fountain_keeps_its_season_and_loses_its_hours(self, with_source):
