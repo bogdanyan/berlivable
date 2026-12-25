@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import styles from './ComingSoon.module.css';
+import { IconButton } from './Button';
+import styles from './Toast.module.css';
 
 export interface ComingSoonTriggerProps {
   type: 'button';
@@ -37,7 +38,7 @@ export function ComingSoon({ children }: Props) {
   }, [open]);
 
   return (
-    <span ref={root} className={styles.root}>
+    <span ref={root} className={styles.inlineRoot}>
       {children({
         type: 'button',
         onClick: (event) => {
@@ -45,18 +46,11 @@ export function ComingSoon({ children }: Props) {
           setOpen(true);
         },
       })}
-      <span className={open ? styles.badge : undefined}>
+      <span className={open ? styles.bar : styles.idle}>
         {/* Always mounted: screen readers announce changes only in a region they already know. */}
         <span role="status">{open && t('comingSoon.message')}</span>
         {open && (
-          <button
-            type="button"
-            className={styles.close}
-            aria-label={t('comingSoon.dismiss')}
-            onClick={() => setOpen(false)}
-          >
-            <span aria-hidden="true">×</span>
-          </button>
+          <IconButton icon="close" label={t('comingSoon.dismiss')} onClick={() => setOpen(false)} />
         )}
       </span>
     </span>

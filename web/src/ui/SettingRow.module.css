@@ -1,0 +1,46 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
+}
+
+.toggle {
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    background: var(--color-hover);
+  }
+}
+
+.texts {
+  display: grid;
+  flex: 1;
+  gap: var(--space-xs);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font: var(--type-title-md);
+  letter-spacing: 0;
+  hyphens: auto;
+}
+
+.description {
+  color: var(--color-text-muted);
+  font: var(--type-body-sm);
+}
+
+.muted,
+.trailing {
+  color: var(--color-text-muted);
+}
+
+.trailing {
+  display: grid;
+  margin-inline-start: calc(-1 * var(--space-sm));
+}

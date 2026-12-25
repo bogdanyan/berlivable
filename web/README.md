@@ -40,8 +40,8 @@ cd ../web && npm run api:types
 | `src/app/`                     | Providers, routes, app shell                                              |
 | `src/api/`                     | `client.ts`; generated `openapi.json` and `types.ts` (never edit by hand) |
 | `src/state/`                   | `filters.ts` (state in the URL), `tags.ts` (tag registry)                 |
-| `src/theme/`                   | `tokens.css`, `global.css`, fonts                                         |
-| `src/ui/`                      | Shared components and tag icons                                           |
+| `src/theme/`                   | `tokens.css`, `global.css`, `theme.ts`, fonts                             |
+| `src/ui/`                      | Shared components and icons, shown at `/gallery`                          |
 | `src/features/<area>/`         | One folder per screen                                                     |
 | `src/i18n/{de,en}/<area>.json` | Translations, one file per area                                           |
 | `src/test/`                    | Test setup, and `fixtures/` with real API responses                       |

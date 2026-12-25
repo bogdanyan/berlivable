@@ -1,0 +1,174 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+.skip {
+  position: fixed;
+  z-index: 200;
+  top: var(--space-sm);
+  inset-inline-start: var(--space-sm);
+  display: grid;
+  place-items: center;
+  min-height: var(--size-tap);
+  padding-inline: var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font: var(--type-label-lg);
+}
+
+.skip:not(:focus) {
+  transform: translateY(-200%);
+}
+
+.header {
+  padding: 9px var(--space-lg) 0;
+}
+
+.brand {
+  display: none;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.navFrame {
+  z-index: 20;
+  bottom: 0;
+  order: 1;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+  padding-bottom: max(var(--space-sm), env(safe-area-inset-bottom));
+}
+
+/* On a very low or strongly zoomed screen the bar moves to the end of the page. */
+@media (min-height: 20rem) {
+  .navFrame {
+    position: sticky;
+  }
+}
+
+.nav {
+  display: flex;
+}
+
+.nav li {
+  flex: 1 1 0;
+  min-width: fit-content;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding: var(--space-md) 2px var(--space-xs);
+  color: var(--color-text-muted);
+  font: var(--type-label-md);
+  /* Four labels share one line, so they grow only a little with the text size. */
+  font-size: min(0.75rem, 15.6px);
+  text-align: center;
+  text-decoration: none;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.link[aria-current] {
+  color: var(--color-text-accent);
+}
+
+.link:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-md);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-text);
+  }
+
+  .link[aria-current]:hover {
+    color: var(--color-text-accent);
+  }
+}
+
+.detail {
+  --nav-height: 0px;
+}
+
+@media (max-width: 1023.98px) {
+  .detail .navFrame {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    --nav-height: 0px;
+
+    flex-direction: row;
+  }
+
+  .header {
+    display: none;
+  }
+
+  .navFrame {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    order: 0;
+    flex: none;
+    width: var(--size-side-nav);
+    height: 100vh;
+    padding: var(--space-2xl) var(--space-md);
+    border-top: 0;
+    border-inline-end: 1px solid var(--color-border);
+    overflow-y: auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    min-height: var(--size-tap);
+    margin-bottom: var(--space-xl);
+    padding-inline: var(--space-sm);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .link {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-md);
+    min-height: var(--size-button);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-md);
+    font: var(--type-label-lg);
+    letter-spacing: 0;
+    text-align: start;
+  }
+
+  .link[aria-current] {
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+
+  .link:not([aria-current]):hover {
+    background: var(--color-hover);
+  }
+}

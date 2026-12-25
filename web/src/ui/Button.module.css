@@ -1,0 +1,114 @@
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--size-button);
+  padding: var(--space-xs) var(--space-2xl);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font: var(--type-label-lg);
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.compact {
+  padding-inline: var(--space-sm);
+}
+
+.inline {
+  width: fit-content;
+}
+
+.primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.secondary {
+  border-color: var(--color-border);
+  color: var(--color-text-accent);
+}
+
+.text {
+  color: var(--color-text-muted);
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    background: color-mix(in srgb, var(--color-accent) 88%, white);
+  }
+
+  .secondary:hover,
+  .text:hover,
+  .iconButton:hover {
+    background: var(--color-hover);
+  }
+}
+
+.button:disabled {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-text) 12%, transparent);
+  color: color-mix(in srgb, var(--color-text) 45%, transparent);
+  cursor: default;
+}
+
+.secondary:disabled,
+.text:disabled {
+  background: transparent;
+}
+
+.secondary:disabled {
+  border-color: var(--color-border);
+}
+
+.button[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.spinner {
+  --spinner-size: 20px;
+  --spinner-width: 2.5px;
+
+  position: absolute;
+  display: grid;
+}
+
+.hiddenLabel {
+  opacity: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* Also matches buttons inside `ComingSoon`. */
+.row .button {
+  flex: 1 1 9.5rem;
+}
+
+.stacked .button {
+  flex-basis: 16rem;
+}
+
+.iconButton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-tap);
+  height: var(--size-tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}

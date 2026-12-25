@@ -1,0 +1,33 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  border-radius: var(--radius-sm);
+  font: var(--type-label-md);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-label);
+}
+
+.neutral {
+  color: var(--color-text-muted);
+}
+
+.positive {
+  color: var(--status-approved);
+}
+
+.negative {
+  color: var(--status-error);
+}
+
+.info {
+  color: var(--status-in-review);
+}

@@ -1,0 +1,26 @@
+.buttons {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: var(--size-button);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  font: var(--type-title-md);
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--color-hover);
+  }
+}

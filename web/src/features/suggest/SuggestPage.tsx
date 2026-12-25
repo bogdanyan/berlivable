@@ -1,12 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { usePageTitle } from '../../app/usePageTitle';
+import { Page } from '../../ui/Page';
 
 export function SuggestPage() {
   const { t } = useTranslation('suggest');
   usePageTitle(t('title'));
-  return (
-    <main>
-      <h1>{t('title')}</h1>
-    </main>
-  );
+  return <Page title={t('title')} />;
 }

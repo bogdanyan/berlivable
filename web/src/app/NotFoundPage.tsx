@@ -1,14 +1,16 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { SecondaryButton } from '../ui/Button';
+import { Page } from '../ui/Page';
 import { usePageTitle } from './usePageTitle';
 
 export function NotFoundPage() {
   const { t } = useTranslation('common');
   usePageTitle(t('notFound.title'));
   return (
-    <main>
-      <h1>{t('notFound.title')}</h1>
-      <Link to="/">{t('notFound.home')}</Link>
-    </main>
+    <Page title={t('notFound.title')}>
+      <SecondaryButton to="/" icon="home" inline>
+        {t('notFound.home')}
+      </SecondaryButton>
+    </Page>
   );
 }

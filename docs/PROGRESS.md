@@ -115,7 +115,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T4 App shell and design system
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `web/src/ui/`, `web/src/app/`, `web/src/theme/`.
 - **Delivers:** navigation for both widths, theme and language switches, buttons, cards, chips, tag

@@ -1,0 +1,46 @@
+.switch {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 44px;
+  height: 27px;
+  margin: 0;
+  padding: 0 5px;
+  border: 2px solid var(--color-border-control);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-high);
+  appearance: none;
+  cursor: inherit;
+  transition: background-color 150ms;
+}
+
+.switch::before {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-border-control);
+  content: '';
+  transition: transform 150ms;
+}
+
+.switch:checked {
+  border-color: var(--color-text-accent);
+  background: var(--color-accent);
+}
+
+.switch:checked::before {
+  background: white;
+  box-shadow: 0 0 0 1px var(--color-text-accent);
+  transform: translateX(15px) scale(1.45);
+}
+
+.switch:disabled {
+  opacity: 0.45;
+}
+
+@media (forced-colors: active) {
+  .switch::before,
+  .switch:checked::before {
+    background: ButtonText;
+  }
+}

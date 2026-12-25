@@ -1,0 +1,102 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xl);
+  width: 100%;
+  min-width: 0;
+}
+
+.text,
+.detail {
+  max-width: 45rem;
+  margin-inline: auto;
+}
+
+.text {
+  padding: var(--space-lg);
+}
+
+.heading {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.title {
+  font: var(--type-title-lg);
+  overflow-wrap: anywhere;
+}
+
+.display {
+  max-width: 24rem;
+  font: var(--type-display-md);
+}
+
+.titleSubtitle,
+.displaySubtitle {
+  color: var(--color-text-muted);
+}
+
+.displaySubtitle {
+  font: var(--type-body-lg);
+}
+
+.detail {
+  gap: 0;
+}
+
+.bar {
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg) var(--space-md) var(--space-sm);
+  background: var(--color-bg);
+}
+
+.back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-tap);
+  height: var(--size-tap);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+
+@media (hover: hover) {
+  .back:hover {
+    background: var(--color-hover);
+  }
+}
+
+.body {
+  flex: 1;
+  padding: 0 var(--space-lg) var(--space-lg);
+}
+
+.actions {
+  z-index: 10;
+  bottom: 0;
+  padding: var(--space-md) var(--space-lg) calc(var(--space-lg) + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+}
+
+/* On a very low or strongly zoomed screen the bars scroll away and leave room for the content. */
+@media (min-height: 20rem) {
+  .bar,
+  .actions {
+    position: sticky;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text {
+    padding: var(--space-3xl) var(--space-2xl);
+  }
+
+  .bar {
+    padding-top: var(--space-2xl);
+  }
+}

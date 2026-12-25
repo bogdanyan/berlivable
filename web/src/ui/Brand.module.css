@@ -1,0 +1,52 @@
+.wordmark {
+  --mark: 30px;
+  --name: 1.5rem;
+
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--mark) * 0.25);
+  color: var(--color-text);
+  font: var(--type-headline-md);
+  /* The name is part of the logo and grows only a little with the text size. */
+  font-size: min(var(--name), 29px);
+  letter-spacing: 0;
+}
+
+.wordmark img {
+  width: auto;
+  height: var(--mark);
+}
+
+.sm {
+  --mark: 22px;
+  --name: 1.25rem;
+}
+
+.lg {
+  --mark: 48px;
+  --name: 1.75rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-md);
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-tap);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.city {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font: var(--type-title-md);
+  letter-spacing: 0;
+}
