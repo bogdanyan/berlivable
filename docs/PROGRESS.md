@@ -159,17 +159,20 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 **Status:** not started
 
-- **Owns:** a root `Makefile` and a development guide in `docs/`. Fixes go to the package concerned.
+- **Owns:** a root `Makefile`, a development guide in `docs/`, and `.github/workflows/web.yml`. Fixes go
+  to the package concerned.
 - **Delivers:**
   - Root commands: `make setup`, `make data` (saved feeds), `make data-live`, `make dev` (both apps),
     `make dev-readonly` (as in production), `make check` (all checks, including Playwright).
+  - Playwright in CI: a second job in the web workflow runs the browser tests in Chromium and WebKit,
+    and keeps the traces of failed tests.
   - Editor configurations for debugging both apps.
   - Every screen checked against the real API, in both languages and themes, and with the API stopped.
   - The console's import and place editing checked by hand.
   - A pass over all docs.
   - On a phone, the "location blocked" message no longer covers the map credit.
 - **Done when:** a fresh clone reaches a working app using only the guide, all checks pass in both
-  modes, and the project owner has approved the local app.
+  modes, the browser tests pass in CI, and the project owner has approved the local app.
 
 ## T13 Import: texts in German
 
