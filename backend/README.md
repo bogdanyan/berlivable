@@ -26,6 +26,21 @@ and keeps the data; `make nuke` deletes it.
 No configuration is needed locally. All settings are explained in `.env.example`; copy it to `.env`
 to change one.
 
+For a database without sample places, run `uv run python -m app.db.seed --reference-only` after
+`make migrate`: it adds only the cluster and the tags.
+
+## Public hosting
+
+| Setting | Use |
+|---|---|
+| `PUBLIC_READ_ONLY=true` | Serves only the public read routes; everything else is a 404 |
+| `DATABASE_TRANSACTION_POOLER=true` | `DATABASE_URL` points at a transaction pooler |
+| `CLIENT_IP_HEADER`, `CLIENT_IP_TRUSTED_HOPS` | Read the visitor's IP from the proxy's header, for rate limits and logs |
+
+Migrations put PostGIS in the schema `extensions` and add it to the database's `search_path`; where
+PostGIS is already installed, it stays. They need a direct or session-pooler connection, and a user
+that owns the database unless its `search_path` already includes the schema.
+
 ## Update the open data
 
 The backend reads three live WFS services of the city. The first import fills the map; every later

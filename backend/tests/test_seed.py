@@ -12,6 +12,7 @@ file, which no amount of environment patching can hide.
 """
 
 from collections.abc import Iterator
+from contextlib import nullcontext
 
 import pytest
 from sqlalchemy import func, select
@@ -43,15 +44,54 @@ from app.db.seed import (
     POINTS,
     TAGS,
     PointSpec,
+    main,
     seed,
     seed_accounts,
     seed_demo_activity,
+    seed_reference,
 )
 from app.db.suggestions import apply_suggestion
 
 
 def _count(session: Session, model) -> int:
     return session.scalar(select(func.count()).select_from(model))
+
+
+def test_reference_seed_creates_cluster_and_tags_but_no_places(db_session: Session) -> None:
+    summary = seed_reference(db_session)
+
+    assert summary.cluster_created
+    assert summary.tags_created == len(TAGS)
+    assert _count(db_session, Cluster) == 1
+    assert _count(db_session, Tag) == len(TAGS)
+    assert _count(db_session, UtilityPoint) == 0
+    assert _count(db_session, User) == 0
+
+    again = seed_reference(db_session)
+    assert not again.cluster_created
+    assert again.tags_created == 0
+
+
+def test_reference_only_flag_seeds_no_places(
+    db_session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("app.db.seed.session_scope", lambda: nullcontext(db_session))
+    monkeypatch.setattr("app.db.seed.configure_logging", lambda *args, **kwargs: None)
+    monkeypatch.setattr("sys.argv", ["seed", "--reference-only"])
+
+    main()
+
+    assert _count(db_session, Cluster) == 1
+    assert _count(db_session, UtilityPoint) == 0
+
+
+@pytest.mark.parametrize("other", ["--users", "--demo"])
+def test_reference_only_flag_refuses_other_layers(
+    other: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("sys.argv", ["seed", "--reference-only", other])
+    with pytest.raises(SystemExit):
+        main()
 
 
 def test_point_spec_rejects_tag_notes_for_unassigned_tag() -> None:

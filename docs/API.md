@@ -5,7 +5,9 @@ Base path: `/api/v1`. JSON only. `GET /health` sits outside it.
 The OpenAPI schema (`/docs`, `/openapi.json`) is authoritative for field names, types and bounds.
 This file holds what a schema cannot say.
 
-The public site will offer only the routes marked **public**. The others exist and work locally.
+With `PUBLIC_READ_ONLY`, as on the public site, only `/health` and the routes marked **public**
+exist. Everything else is a 404, including `/docs`, `/openapi.json` and a wrong method on a public
+route.
 
 ## Conventions
 

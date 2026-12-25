@@ -4,8 +4,11 @@ Kept read-only: `session_scope()` commits its own transaction (outside the fixtu
 rolled-back one), so this test only issues a trivial SELECT and writes no rows.
 """
 
-from sqlalchemy import Engine, text
+import pytest
+from sqlalchemy import Engine, NullPool, func, select, text
 
+from app.core.config import get_settings
+from app.db.models import UtilityPoint
 from app.db.session import get_engine, session_scope
 
 
@@ -19,3 +22,23 @@ def test_session_scope_round_trips(test_database_url: str) -> None:
     # the lazily-created engine is first used.
     with session_scope() as session:
         assert session.scalar(text("SELECT 1")) == 1
+
+
+def test_default_engine_keeps_connections(test_database_url: str) -> None:
+    assert not isinstance(get_engine().pool, NullPool)
+
+
+def test_transaction_pooler_engine_holds_and_prepares_nothing(
+    test_database_url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    default_engine = get_engine()
+    monkeypatch.setattr(get_settings(), "database_transaction_pooler", True)
+
+    engine = get_engine()
+
+    assert engine is not default_engine
+    assert isinstance(engine.pool, NullPool)
+    with engine.connect() as connection:
+        assert connection.connection.driver_connection.prepare_threshold is None
+        # PostGIS is found without any session-level setup.
+        assert connection.scalar(select(func.count(func.ST_AsText(UtilityPoint.geom)))) == 0

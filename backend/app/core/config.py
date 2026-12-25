@@ -6,7 +6,7 @@ has a local-development default, so the service starts without a `.env`.
 
 from functools import lru_cache
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,6 +28,12 @@ class Settings(BaseSettings):
     release: str = "dev"
     api_v1_prefix: str = "/api/v1"
     database_url: str = "postgresql+psycopg://berlivable:berlivable@localhost:5432/berlivable"
+    # Set when `database_url` points at a transaction pooler (PgBouncer, Supavisor). See
+    # `app.db.session`.
+    database_transaction_pooler: bool = False
+
+    # Public hosting: serve only the routes in `app.main.PUBLIC_ROUTES`.
+    public_read_only: bool = False
 
     # Auth / JWT. The default secret is for local dev only and MUST be overridden in
     # production (strong random value); tokens are HS256-signed and long-lived (revocation
@@ -78,6 +84,11 @@ class Settings(BaseSettings):
     # `rate_limit_enabled=False` disables every rule (local load testing, and the escape hatch if
     # a limit ever misfires in production).
     rate_limit_enabled: bool = True
+
+    # Where the caller's IP comes from behind a proxy (`app.core.clientip`). Name only a header the
+    # proxy itself sets: a client can forge any other, and with it a fresh rate limit per request.
+    client_ip_header: str | None = None
+    client_ip_trusted_hops: int = Field(default=1, ge=1)
 
     # /auth/login — keyed on the request body's **email**: credential stuffing arrives from
     # thousands of IPs against one account, which a per-IP rule cannot see. The per-IP companion
@@ -162,6 +173,12 @@ class Settings(BaseSettings):
         misspelled `ENVIRONMENT` in production therefore still marks the session cookie Secure.
         """
         return self.environment != "local"
+
+    @field_validator("client_ip_header", mode="after")
+    @classmethod
+    def _empty_header_is_none(cls, value: str | None) -> str | None:
+        """Treat a blank `CLIENT_IP_HEADER` as unset."""
+        return (value or "").strip() or None
 
     @field_validator("s3_endpoint_url", mode="after")
     @classmethod

@@ -69,7 +69,13 @@ Each task edits only its own section.
 
 ### T2 Backend for public hosting
 
-Not started.
+- `PUBLIC_ROUTES` in `main.py` is the allowlist for `PUBLIC_READ_ONLY`. A new or renamed public
+  route must be named there and in `tests/test_public_read_only.py`.
+- Never rely on a session-level `SET` or startup options at runtime; a transaction pooler drops
+  them. `search_path` is a database setting made in `alembic/env.py`.
+- PostGIS is in `extensions` on fresh databases (tests) and in `public` on the Docker image's own
+  database (dev, CI). Support both: never write a schema name in front of a PostGIS object.
+- Read the caller's IP only through `core/clientip.py`.
 
 ### T3 Date and time in search
 
