@@ -40,7 +40,10 @@ export function PlaceListTile({
     <Card to={to} padding="none" elevated={elevated}>
       <span className={styles.tile}>
         <span className={styles.line}>
-          <span className={styles.name}>{name}</span>{' '}
+          {/* Dataset text stays in German. */}
+          <span className={styles.name} lang="de">
+            {name}
+          </span>{' '}
           {typeof distanceMeters === 'number' && (
             <span className={styles.distance}>{formatDistance(distanceMeters, i18n.language)}</span>
           )}

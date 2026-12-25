@@ -29,8 +29,15 @@
   padding: 9px var(--space-lg) 0;
 }
 
-.brand {
+.sideHeader {
   display: none;
+}
+
+/* Leaves the height of a phone held sideways to the content. */
+@media (max-width: 1023.98px) and (max-height: 480px) and (orientation: landscape) {
+  .header {
+    display: none;
+  }
 }
 
 .main {
@@ -92,6 +99,16 @@
   border-radius: var(--radius-md);
 }
 
+@media (forced-colors: active) {
+  .link[aria-current],
+  .link[aria-current]:hover {
+    background: Highlight;
+    color: HighlightText;
+    outline-color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
 @media (hover: hover) {
   .link:hover {
     color: var(--color-text);
@@ -135,6 +152,10 @@
     border-top: 0;
     border-inline-end: 1px solid var(--color-border);
     overflow-y: auto;
+  }
+
+  .sideHeader {
+    display: block;
   }
 
   .brand {

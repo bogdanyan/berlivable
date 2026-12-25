@@ -81,6 +81,11 @@
     "light": "Hell",
     "dark": "Dunkel"
   },
+  "textSize": {
+    "label": "Textgröße",
+    "normal": "Normal",
+    "large": "Groß"
+  },
   "language": {
     "label": "Sprache"
   }

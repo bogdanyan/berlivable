@@ -19,5 +19,7 @@ export const InfoChip = ({ children, icon, tone = 'neutral' }: Props) => (
 
 /** The list around `InfoChip`s. Put the most useful fact first. */
 export const InfoChips = ({ children }: { children: ReactNode }) => (
-  <ul className={styles.chips}>{children}</ul>
+  <ul role="list" className={styles.chips}>
+    {children}
+  </ul>
 );

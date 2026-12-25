@@ -43,6 +43,37 @@
     "basemap": "Hintergrundkarte",
     "openfreemap": "Ersatz, falls die Hintergrundkarte nicht lädt"
   },
+  "accessibility": {
+    "title": "Barrierefreiheit",
+    "link": "Was funktioniert, was geprüft ist und wo Grenzen liegen",
+    "intro": "Berlivable soll für alle nutzbar sein. Unser Ziel ist die Stufe AA der Richtlinie WCAG 2.2. Diese Seite nennt den Stand und die bekannten Grenzen.",
+    "features": {
+      "title": "Was die App bietet",
+      "list": "Die Liste auf der Startseite zeigt dieselben Orte wie die Karte als Text. Niemand braucht die Karte, um einen Ort zu finden.",
+      "wheelchair": "Der Filter „Rollstuhlgerecht“ zeigt nur Orte mit stufenlosem Zugang. Er steht auf der Seite „Filter“ und über der Karte.",
+      "keyboard": "Alle Funktionen lassen sich mit der Tastatur bedienen.",
+      "text": "In den Einstellungen gibt es eine größere Schrift. Auf dem iPhone und iPad folgt die App auch der Textgröße des Systems.",
+      "contrast": "Es gibt eine helle und eine dunkle Darstellung. Die Systemeinstellungen für mehr Kontrast und weniger Bewegung werden beachtet."
+    },
+    "tested": {
+      "title": "Was geprüft ist",
+      "axe": "Automatische Tests mit axe suchen auf den wichtigsten Seiten nach Barrieren, in Chromium und in WebKit, der Technik hinter Safari.",
+      "keyboard": "Weitere automatische Tests prüfen die Bedienung mit der Tastatur, zum Beispiel auf der Karte.",
+      "people": "Noch nicht geprüft ist die App mit Menschen, die einen Screenreader oder andere Hilfsmittel im Alltag nutzen."
+    },
+    "limits": {
+      "title": "Bekannte Grenzen",
+      "map": "Ein Screenreader liest die einzelnen Orte auf der Karte nicht vor. Die Liste ist dafür die Alternative.",
+      "data": "Die Daten der Stadt bestätigen nur, was rollstuhlgerecht ist. Fehlt die Angabe bei einem Ort, ist der Zugang unbekannt und nicht unbedingt versperrt.",
+      "german": "Namen und Beschreibungen der Orte gibt es nur auf Deutsch, so wie sie veröffentlicht sind.",
+      "baseMap": "Die Beschriftung der Hintergrundkarte kommt von einem anderen Dienst und wächst nicht mit der Textgröße."
+    },
+    "contact": {
+      "title": "Barriere melden",
+      "text": "Etwas funktioniert nicht oder ist schwer zu verstehen? Beschreibe es bitte auf GitHub. Dafür ist ein Konto bei GitHub nötig.",
+      "link": "Problem auf GitHub melden"
+    }
+  },
   "legal": {
     "title": "Impressum und Datenschutz",
     "link": "Angaben zum Anbieter und zu persönlichen Daten",

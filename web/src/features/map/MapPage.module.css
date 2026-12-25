@@ -47,6 +47,13 @@
   background: var(--color-surface-high);
 }
 
+/* A phone held sideways: the whole map fits above the navigation. */
+@media (max-width: 1023.98px) and (max-height: 480px) and (orientation: landscape) {
+  .map {
+    min-height: 12rem;
+  }
+}
+
 .unavailable {
   display: grid;
   justify-items: center;

@@ -52,7 +52,7 @@ export function NoPlaces({ filters: { tags, flags, at }, onChange, season }: Pro
           {flags.includes('openNow') && <p>{t('empty.unknownHours')}</p>}
         </>
       )}
-      <ul className={styles.filters} aria-label={t('empty.loosen')}>
+      <ul role="list" className={styles.filters} aria-label={t('empty.loosen')}>
         {active.map(({ key, label, patch }) => (
           <li key={key}>
             <SecondaryButton inline compact icon="close" onClick={() => onChange(patch)}>

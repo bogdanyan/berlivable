@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { IconButton } from './Button';
 import styles from './Toast.module.css';
 
-const DURATION_MS = 4000;
+const DURATION_MS = 8000;
 
 interface ToastContent {
   message: string;

@@ -15,7 +15,8 @@ const blocks = [...css.matchAll(/(:root[^{]*)\{([^}]*)\}/g)].map(
     ) as Tokens,
   }),
 );
-const [light, dark, chosenLight, chosenDark] = blocks.map(({ tokens }) => tokens) as [
+const [light, dark, chosenLight, chosenDark, moreContrast] = blocks.map(({ tokens }) => tokens) as [
+  Tokens,
   Tokens,
   Tokens,
   Tokens,
@@ -45,6 +46,7 @@ test('a chosen theme has the same values as the system theme', () => {
     ':root',
     ":root[data-theme='light']",
     ":root[data-theme='dark']",
+    ':root,\n  :root[data-theme]',
   ]);
   expect(chosenDark).toEqual(dark);
   expect(light).toMatchObject(chosenLight);
@@ -87,4 +89,24 @@ test.each([
     4.5,
   );
   expect(failures).toEqual([]);
+});
+
+test.each([
+  ['light', chosenLight],
+  ['dark', chosenDark],
+])('more contrast strengthens borders and muted text (%s)', (_name, tokens) => {
+  const color = (name: string) => rgb(tokens[name] ?? '');
+  for (const [name, minimum] of [
+    ['--color-text-muted', 7],
+    ['--color-border', 3],
+    ['--color-border-control', 4.5],
+  ] as const) {
+    const share = Number(/--color-text\) (\d+)%/.exec(moreContrast[name] ?? '')?.[1]) / 100;
+    const mixed = tint(color('--color-text'), color('--color-bg'), share);
+    for (const where of SURFACES) {
+      const ratio = contrast(mixed, color(where));
+      expect(ratio, `${name} on ${where}`).toBeGreaterThanOrEqual(minimum);
+      expect(ratio, `${name} on ${where}`).toBeGreaterThan(contrast(color(name), color(where)));
+    }
+  }
 });

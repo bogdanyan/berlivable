@@ -78,9 +78,11 @@ export function AppShell() {
           </header>
         )}
         <div className={styles.navFrame}>
-          <Link to={home} className={styles.brand}>
-            <BrandWordmark />
-          </Link>
+          <header className={styles.sideHeader}>
+            <Link to={home} className={styles.brand}>
+              <BrandWordmark />
+            </Link>
+          </header>
           <nav aria-label={t('nav.label')}>
             <ul className={styles.nav}>
               {DESTINATIONS.map(({ path, key, icon, activeIcon }) => (

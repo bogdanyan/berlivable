@@ -210,7 +210,7 @@ function PlaceContent({ place }: { place: PlaceDetail }) {
       {place.tags.length > 0 && (
         <Section name="tags">
           <Card padding="row">
-            <ul className={styles.divided}>
+            <ul role="list" className={styles.divided}>
               {place.tags.map(({ name, description }) => (
                 <li key={name}>
                   <TagDetailRow tag={name} note={description} noteLang="de" />
@@ -263,7 +263,7 @@ function PlaceContent({ place }: { place: PlaceDetail }) {
 
       {place.images_urls.length > 0 && (
         <Section name="photos">
-          <ul className={styles.photos}>
+          <ul role="list" className={styles.photos}>
             {place.images_urls.map((url, index) => (
               <li key={url}>
                 <Photo
@@ -304,7 +304,7 @@ function OpeningHours({ schedule }: Pick<PlaceDetail, 'schedule'>) {
   const [first] = groups;
   if (groups.length === 1 && first?.hours === 'allDay') return t('hours.always');
   return (
-    <ul className={styles.hours}>
+    <ul role="list" className={styles.hours}>
       {groups.map(({ from, to, hours }) => (
         <li key={from}>
           <span>

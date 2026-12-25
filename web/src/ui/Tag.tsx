@@ -51,6 +51,13 @@ export const IconTile = ({
   </span>
 );
 
+/** Shows a selected tag also without its colour. Takes no room in the layout. */
+const SelectedMark = () => (
+  <span className={styles.mark}>
+    <Icon name="check" size={10} />
+  </span>
+);
+
 interface ToggleProps {
   tag: string;
   selected: boolean;
@@ -72,6 +79,7 @@ export function TagToggle({ tag, selected, onToggle }: ToggleProps) {
       onClick={onToggle}
     >
       <TagIcon tag={tag} size={22} decorative />
+      {selected && <SelectedMark />}
     </button>
   );
 }
@@ -91,6 +99,7 @@ export function CategoryTile({ tag, selected, onToggle, note }: ToggleProps & { 
       <TagIcon tag={tag} size={26} decorative />
       <span className={styles.categoryLabel}>{actionKey ? t(actionKey) : tagLabel(tag, t)}</span>
       {note && <span className={styles.categoryNote}>{note}</span>}
+      {selected && <SelectedMark />}
     </button>
   );
 }

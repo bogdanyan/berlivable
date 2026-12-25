@@ -12,7 +12,7 @@ import { InfoChip, InfoChips } from '../../ui/InfoChip';
 import { OnboardingDots, OnboardingPage } from '../../ui/Onboarding';
 import { DetailScaffold } from '../../ui/Page';
 import { PlaceListTile } from '../../ui/PlaceListTile';
-import { LanguageSwitch, ThemeSwitch } from '../../ui/PreferenceSwitches';
+import { LanguageSwitch, TextSizeSwitch, ThemeSwitch } from '../../ui/PreferenceSwitches';
 import { RatingButtons } from '../../ui/RatingButtons';
 import { RowButton, RowControls, RowSelect } from '../../ui/RowControls';
 import { SectionHeader } from '../../ui/SectionHeader';
@@ -411,6 +411,7 @@ export default function GalleryPage() {
         <Section name="segments">
           <ThemeSwitch />
           <LanguageSwitch />
+          <TextSizeSwitch />
         </Section>
 
         <Section name="fields">

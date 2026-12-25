@@ -100,6 +100,7 @@ const ICONS = {
       {...solid}
     />
   ),
+  minus: <path d="M7.5 12h9" strokeWidth="3.8" />,
   money: (
     <>
       <rect x="2.5" y="6" width="19" height="12" rx="2" />
@@ -125,6 +126,7 @@ const ICONS = {
     </>
   ),
   pinOff: <path d={`${PIN}${SLASH}`} />,
+  plus: <path d="M12 7.5v9M7.5 12h9" strokeWidth="3.8" />,
   refresh: <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4v5h-5" />,
   searchOff: (
     <>

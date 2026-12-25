@@ -5,7 +5,7 @@ import { serializeFilters, useFilters } from '../../state/filters';
 import { requestLocation, turnLocationOff, useLocationState } from '../../state/location';
 import { ComingSoon } from '../../ui/ComingSoon';
 import { Page } from '../../ui/Page';
-import { LanguageSwitch, ThemeSwitch } from '../../ui/PreferenceSwitches';
+import { LanguageSwitch, TextSizeSwitch, ThemeSwitch } from '../../ui/PreferenceSwitches';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { ActionSettingRow, ToggleSettingRow } from '../../ui/SettingRow';
 import styles from './Info.module.css';
@@ -32,6 +32,9 @@ export function SettingsPage() {
         </Section>
         <Section title={t('common:theme.label')}>
           <ThemeSwitch />
+        </Section>
+        <Section title={t('common:textSize.label')}>
+          <TextSizeSwitch />
         </Section>
         <Section title={t('sections.location')}>
           <ToggleSettingRow
@@ -67,6 +70,12 @@ export function SettingsPage() {
             title={t('dataSources.title')}
             description={t('dataSources.link')}
             to={{ pathname: '/data-sources', search }}
+          />
+          <ActionSettingRow
+            icon="accessible"
+            title={t('accessibility.title')}
+            description={t('accessibility.link')}
+            to={{ pathname: '/accessibility', search }}
           />
           <ActionSettingRow
             icon="info"

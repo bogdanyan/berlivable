@@ -34,6 +34,14 @@
   outline-offset: 2px;
 }
 
+@media (forced-colors: active) {
+  .option:has(:checked) {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
 @media (hover: hover) {
   .option:not(:has(:checked)):hover {
     background: var(--color-hover);
