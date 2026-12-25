@@ -210,10 +210,6 @@ One task is one branch and one pull request. Technical decisions and their reaso
   imports and the local console use the direct connection.
 - **Data:** cluster and tags from the reference seed, then the three live feeds, planned and reviewed
   before applying. Never run `make seed`, `seed-users` or `seed-demo` against production.
-- **Before the first import:** fix how the importer recognises toilets. The key holds the city's
-  `symbol` and location text, so a renamed toilet can arrive as a new place beside the old one. The
-  `fid` is a better key: all 509 toilets in both saved copies kept theirs. Existing records must keep
-  their place, and a test updates from the old wording to the new without duplicates.
 - **API:** region Frankfurt (`fra1`), with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true`,
   `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
   and hop count carry the visitor's IP, so that visitors do not share one rate limit. Check
