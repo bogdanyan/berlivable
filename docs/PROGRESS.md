@@ -191,7 +191,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 **Status:** not started
 
-- **Owns:** Vercel configuration, `prod-*` make targets, a deployment guide in `docs/`. The project owner creates the accounts and follows the guide.
+- **Owns:** Vercel configuration, `prod-*` make targets, a deployment guide in `docs/`. The project
+  owner creates the accounts and follows the guide.
 - **Where things run:** see [Hosting](ARCHITECTURE.md#hosting).
 - **Database:** a Neon project in Frankfurt; the region cannot be changed later. PostGIS is in the
   schema `extensions`. The API uses the transaction pooler (the host name with `-pooler`); migrations,
@@ -248,7 +249,6 @@ One task is one branch and one pull request. Technical decisions and their reaso
 |---|---|
 | A free limit is used up and the site stops | Usage checked monthly, on 13 Jan and on 14 Feb; then pay for use |
 | The base map is slow, or its dark beta style disappears | Fallback style |
-| Vercel's free plan is for personal or non-commercial use, and its terms do not mention prize money | The project owner asks Vercel, or moves to a paid plan if the entry wins |
 | The first request is slow on free hosting | Loading states; measured in T9 |
 | A feed changes or fails | Import before the freeze; every update is reviewed before it is applied |
 | A local command reaches production by mistake | Separate `prod-*` commands that ask first |
