@@ -26,7 +26,7 @@ the first; the web app only shows them as future features.
 | Rule | What it means for us |
 |---|---|
 | Entry by 15 Jan 2027, 23:59, by email | Feature freeze 10 Jan, submit 13 Jan |
-| Reachable at the deadline and for the jury on 15 Feb; award on 26 May | The database must not pause (T9) |
+| Reachable at the deadline and for the jury on 15 Feb; award on 26 May | The free limits must last (T9) |
 | At least one dataset from daten.berlin.de, all of them linked | Toilets, drinking fountains, cool rooms |
 | Complete source code, with server and data preparation, under an open licence | EUPL-1.2, and CC BY 4.0 for texts and images |
 | Seasonal entries need screenshots, a video or a selectable date | The date and time picker is a core feature (T3, T5) |
@@ -191,26 +191,29 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 **Status:** not started
 
-- **Owns:** Vercel configuration, a keep-alive workflow, `prod-*` make targets, a deployment guide in
-  `docs/`. The project owner creates the accounts and follows the guide.
+- **Owns:** Vercel configuration, `prod-*` make targets, a deployment guide in `docs/`. The project owner creates the accounts and follows the guide.
 - **Where things run:** see [Hosting](ARCHITECTURE.md#hosting).
-- **Database:** PostGIS in the schema `extensions`. The API uses the transaction pooler (port 6543); migrations, imports and the local console use the session
-  pooler (port 5432).
+- **Database:** a Neon project in Frankfurt; the region cannot be changed later. PostGIS is in the
+  schema `extensions`. The API uses the transaction pooler (the host name with `-pooler`); migrations,
+  imports and the local console use the direct connection.
 - **Data:** cluster and tags from the reference seed, then the three live feeds, planned and reviewed
   before applying. Never run `make seed`, `seed-users` or `seed-demo` against production.
 - **Before the first import:** fix how the importer recognises toilets. The key holds the city's
   `symbol` and location text, so a renamed toilet can arrive as a new place beside the old one. The
   `fid` is a better key: all 509 toilets in both saved copies kept theirs. Existing records must keep
   their place, and a test updates from the old wording to the new without duplicates.
-- **API:** region Frankfurt if the free plan allows it, with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true`,
+- **API:** region Frankfurt (`fra1`), with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true`,
   `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
-  and hop count carry the visitor's IP, and that `SHOW search_path` on port 6543 includes `extensions`.
+  and hop count carry the visitor's IP behind the web project's forwarding, so that visitors do not
+  share one rate limit. Check that `SHOW search_path` through the pooler includes `extensions`.
 - **Imprint and privacy, before publishing:** replace the placeholders on `/legal` with a short text
   in both languages, cut to what a competition demo needs. The project owner supplies it. Leave no
   placeholder on the public site.
 - **Licences:** the site serves `licenses.md` (made by the web build) and both font licences.
-- **Keep-alive:** a daily workflow sends a few real search requests. GitHub stops scheduled workflows
-  after 60 days without activity in the repository.
+- **Free limits per month:** Neon gives 100 compute hours, about 400 hours awake at the smallest size,
+  and 5 GB of traffic. Vercel gives 4 hours of processor time and 100 GB of traffic. A service that
+  runs out stops. Limit the compute size to the smallest, send no regular requests that keep the
+  database awake, and describe in the guide where to read the usage.
 - **Safety:** only `prod-*` commands read the production settings, and each asks before writing.
 - **Done when:** the public address works on a phone and a desktop; about 920 places are live and
   none of the invented ones; `/panel` and `/api/v1/auth/login` answer 404.
@@ -243,9 +246,9 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 | Risk | Response |
 |---|---|
-| The database pauses before the jury meets | Daily keep-alive, and a check by hand on 14 Feb |
+| A free limit is used up and the site stops | Usage checked monthly, on 13 Jan and on 14 Feb; then pay for use |
 | The base map is slow, or its dark beta style disappears | Fallback style |
-| Supabase's terms require professional, not private, use | The project owner checks this or picks another PostGIS host before T9 |
+| Vercel's free plan is for personal or non-commercial use, and its terms do not mention prize money | The project owner asks Vercel, or moves to a paid plan if the entry wins |
 | The first request is slow on free hosting | Loading states; measured in T9 |
 | A feed changes or fails | Import before the freeze; every update is reviewed before it is applied |
 | A local command reaches production by mistake | Separate `prod-*` commands that ask first |
