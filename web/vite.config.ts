@@ -6,7 +6,7 @@ export default defineConfig({
   // Writes the licence notices of all bundled packages to dist/licenses.md.
   build: { license: { fileName: 'licenses.md' } },
   server: {
-    port: 5173,
+    port: Number(process.env.PORT ?? 5173),
     strictPort: true,
     proxy: { '/api': 'http://localhost:8000' },
   },

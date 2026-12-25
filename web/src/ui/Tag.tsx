@@ -76,8 +76,8 @@ export function TagToggle({ tag, selected, onToggle }: ToggleProps) {
   );
 }
 
-/** A tag filter with its action label, for the grid on Home. */
-export function CategoryTile({ tag, selected, onToggle }: ToggleProps) {
+/** A tag filter with its action label, for the grid on Home. `note`: "No open data yet". */
+export function CategoryTile({ tag, selected, onToggle, note }: ToggleProps & { note?: string }) {
   const { t } = useTranslation('common');
   const { actionKey } = tagStyle(tag);
   return (
@@ -90,6 +90,7 @@ export function CategoryTile({ tag, selected, onToggle }: ToggleProps) {
     >
       <TagIcon tag={tag} size={26} decorative />
       <span className={styles.categoryLabel}>{actionKey ? t(actionKey) : tagLabel(tag, t)}</span>
+      {note && <span className={styles.categoryNote}>{note}</span>}
     </button>
   );
 }
@@ -102,14 +103,27 @@ export const CategoryGrid = ({ children }: { children: ReactNode }) => (
 );
 
 /** One tag of a place with its note. */
-export function TagDetailRow({ tag, note }: { tag: string; note?: string | null }) {
+export function TagDetailRow({
+  tag,
+  note,
+  noteLang,
+}: {
+  tag: string;
+  note?: string | null;
+  /** For a note that is dataset text and stays in German. */
+  noteLang?: string;
+}) {
   const { t } = useTranslation('common');
   return (
     <div className={styles.detail}>
       <TagIconTile tag={tag} size="sm" decorative />
       <div>
         <p className={styles.detailTitle}>{tagLabel(tag, t)}</p>
-        {note && <p className={styles.detailNote}>{note}</p>}
+        {note && (
+          <p className={styles.detailNote} lang={noteLang}>
+            {note}
+          </p>
+        )}
       </div>
     </div>
   );

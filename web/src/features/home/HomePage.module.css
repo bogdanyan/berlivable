@@ -1,0 +1,10 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* An empty message must not add a gap, but has to stay in the accessibility tree. */
+.section > [role='status']:empty {
+  margin-top: calc(-1 * var(--space-md));
+}

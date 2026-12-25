@@ -44,9 +44,16 @@ describe('URL', () => {
     });
   });
 
-  test.each(['2027-02-30T10:00', '2027-07-15T24:00', '2027-07-15', '2027-07-15T14:00Z', 'x'])(
-    'an invalid time is ignored: %s',
-    (at) => expect(parse(`at=${encodeURIComponent(at)}`).at).toBeNull(),
+  test.each([
+    '2027-02-30T10:00',
+    '2027-07-15T24:00',
+    '2027-07-15',
+    '2027-07-15T14:00Z',
+    '0202-01-15T14:00',
+    '2100-01-01T00:00',
+    'x',
+  ])('an invalid time is ignored: %s', (at) =>
+    expect(parse(`at=${encodeURIComponent(at)}`).at).toBeNull(),
   );
 
   test('other parameters are kept', () => {

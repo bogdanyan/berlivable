@@ -27,6 +27,7 @@ What the screens do is in `docs/FUNCTIONAL.md`. This file holds only what the co
 - Location is optional, and every screen works without it: no distances, and sorting by distance
   falls back to rating.
 - Ask for it only after a user action, never on page load.
+- A failed attempt keeps the position already known. Only a refusal clears it.
 
 **Tags**
 - Icons, colours and labels come from `src/state/tags.ts`. Unknown tags get the fallback.
@@ -94,29 +95,93 @@ Each task edits only its own section. Facts and rules, no history.
 
 ### T5 Home, filters, date picker
 
-Not started. Changing `at` refetches the list and the map.
+**Shared parts** (no required props; they read the URL)
+- `PlaceList`, `WhenControl` and `WhenNotice` also stand on the map page. `PlaceList` brings its own
+  heading, states and date picker. `WhenControl` fills its container.
+- To offer the picker elsewhere, render `WhenDialog` and stop rendering it in `onClose`.
+
+**Date and time**
+- `at` is a Berlin clock reading. Convert "now" with `berlinTime()` and format `at` with `formatAt()`;
+  never pass it to `new Date()` without a timezone.
+- With `at` set, texts must not say "now": use `flagKey()` for the flag, `open.then` for a place.
+- Changing `at` refetches the list and the map.
+- Season check: the search does not return seasons. `PlaceList` counts the same filters at the same
+  weekday and time in July. More places there means that many are closed only for their season.
+
+**List**
+- Infinite queries use the key `['search', request, 'pages']`, because their data has another shape
+  than a single answer.
+- Queries set `networkMode: 'always'`; otherwise an offline request looks like endless loading.
+- A tag has no open data if a search for it alone, without flags, finds nothing.
+- A control that disappears when used hands the focus on: to the list, the first new place, or
+  `WhenControl`.
+
+**Filters**
+- *Apply* goes back first and then replaces that entry, so the previous page gets the new filters and
+  the history no extra entry.
 
 ### T6 Map
 
-Not started. Rules to build to:
+**Structure** (`src/features/map/`)
+- `MapPage` holds the filters and, from 1024 px, the list. It loads `MapSurface` and MapLibre lazily;
+  nothing outside that chunk may import `maplibre-gl`, except types.
+- `mapController.ts` is the only file that touches MapLibre. `requests.ts` holds the search logic as
+  plain functions.
 
+**Search**
 - **Zoom 10 and below: server counts** (`/utilities/search/clusters`). **Above 10: real places**
   (`/utilities/search`, limit 2000) in a clustered GeoJSON source. Only one source holds data at a
   time.
 - The camera triggers the search; a search never moves the camera.
 - Request a padded box and skip a pan inside it, but only if the last answer was complete, the mode
   is the same and, for counts, the zoom is the same.
-- Ignore answers that arrive after a newer request.
+- The query key ties an answer to its request, so late answers are ignored. After a failure the map
+  keeps the older places and a notice says so.
 - If the limit was hit, say that counts are approximate.
-- Clustering: radius 26, max zoom 14, at least 2 points. A tap on a bubble zooms in by at least one
-  level. Opening a place from its card uses zoom 16.
+
+**Camera and selection**
+- Opens on, in this order: the same view after *Back*, `place` in the address at zoom 16, the last
+  view of this visit, the person's location, the whole city. A location far from Berlin is not used.
+- `place=<id>` is the selected place. Selecting replaces the history entry. The place shows even if
+  the filters hide it.
+- A tap on a bubble zooms in by at least one level. For a cell, the extent chooses the zoom and the
+  centroid the target.
+- Enter on the map opens what is nearest to the middle.
+
+**Drawing**
+- Clustering: radius 26, max zoom 14, at least 2 points.
 - Counts and clusters share the same size and colour rules. All pins have one colour; selection
   changes size and brightness.
-- Use a cell's extent to choose the zoom and its centroid to choose the target.
-- A style change removes sources and layers, so add them again after a theme switch.
+- Markers are images drawn in `markers.ts` from the colour tokens, so they need no font server. Use
+  symbol layers: the buildings of the base map cover circle layers.
+- A style change removes sources, layers and images. `addContent` adds them again.
+
+**Base map**
+- `baseMap.ts` tries the main style, then the fallback, then a plain background. The fallback is also
+  used when the main style loads but its tiles do not.
 - Attribution stays visible, with the wording and links from `THIRD_PARTY.md`. The credit built into
-  the basemap.de styles lacks the licence, so set our own. If the base map fails to load, switch to the fallback style.
+  the basemap.de styles lacks the licence, so `Attribution.tsx` sets our own.
+- A content security policy must allow `connect-src` for `sgx.geodatenzentrum.de`, `basemap.de` and
+  `tiles.openfreemap.org`, and `worker-src 'self'`.
 
 ### T7 Place, suggest, settings, onboarding
 
-Not started.
+**Place**
+- `place/openState.ts` repeats the rule of `_open_now_expression` in `backend/app/routers/utilities.py`.
+  Change both together.
+- With `at` set, the open state names that moment; "now" would be wrong.
+- Show a flag only when it is true. The import writes `false` also where the source says nothing, so
+  "no pets" or "not accessible" would be a claim nobody made.
+- Dataset text gets `lang="de"`: `titleLang` on `DetailScaffold`, `noteLang` on `TagDetailRow`. Only
+  the import's own word `Free` is translated.
+- An id the API cannot have sends no request.
+
+**Data sources and legal text**
+- `settings/sources.ts` repeats names, licences and credits from `THIRD_PARTY.md`. Change both together.
+- The legal texts are the `legal` keys in `i18n/{de,en}/settings.json`. When they are filled in, remove
+  the notice and the `placeholder` style in `LegalPage.tsx`.
+
+**Onboarding**
+- `OnboardingGate` looks only at the address the app was opened with, and stores `onboarded` = `yes`
+  when the introduction is finished or skipped.
+- It does not wait for the location: an unanswered permission prompt must not block the app.

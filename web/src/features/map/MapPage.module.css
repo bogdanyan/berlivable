@@ -1,0 +1,101 @@
+.layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg);
+}
+
+/* The rows scroll sideways; the padding keeps the focus ring inside. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-inline: calc(-1 * var(--space-lg));
+  padding: 5px var(--space-lg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.flags {
+  display: flex;
+  flex: none;
+  gap: var(--space-sm);
+}
+
+.when {
+  flex: none;
+  width: 12.5rem;
+}
+
+.when:empty,
+.notice:empty {
+  display: none;
+}
+
+.map {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-content: center;
+  min-height: 20rem;
+  background: var(--color-surface-high);
+}
+
+.unavailable {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-lg);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    flex: none;
+    grid-template: auto minmax(0, 1fr) / 22.5rem minmax(0, 1fr);
+    height: 100vh;
+    min-height: 30rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    column-gap: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .row {
+    flex: none;
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .flags {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+  }
+
+  .notice {
+    flex: 1 1 24rem;
+    padding-block: 5px;
+  }
+
+  .list {
+    /* Keeps the visually hidden texts of the list inside its scroll area. */
+    position: relative;
+    padding: var(--space-lg);
+    border-inline-end: 1px solid var(--color-border);
+    overflow-y: auto;
+    /* The end of the list does not scroll the page. */
+    overscroll-behavior: contain;
+  }
+}

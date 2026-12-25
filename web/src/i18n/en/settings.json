@@ -1,3 +1,89 @@
 {
-  "title": "Settings"
+  "title": "Settings",
+  "newTab": "(new tab)",
+  "sections": {
+    "location": "Location",
+    "account": "Account",
+    "about": "About Berlivable"
+  },
+  "location": {
+    "title": "Use my location",
+    "text": "Shows distances and sorts by them. Everything else works without it.",
+    "locating": "Finding your location …",
+    "on": "Your location is known.",
+    "denied": "The browser refused access to your location. You can allow it in the browser's settings.",
+    "unavailable": "Your location could not be found. You can try again at any time."
+  },
+  "account": {
+    "title": "Sign in or register",
+    "text": "For suggestions and ratings"
+  },
+  "dataSources": {
+    "title": "Data sources",
+    "link": "Datasets, licences and map services",
+    "intro": "All places from open data come from three datasets of the city of Berlin, including the details on Wi‑Fi and baby changing.",
+    "datasets": "Datasets",
+    "processing": "Processing",
+    "maps": "Map services",
+    "publisher": "Publisher",
+    "provider": "Provided by",
+    "licence": "Licence",
+    "credit": "Credit",
+    "berlin_toilets": "Public toilets. About a quarter of them have a baby-changing table.",
+    "berlin_fountains": "Drinking fountains in the city.",
+    "berlin_cool_rooms": "Cool rooms for hot days, some of them with Wi‑Fi.",
+    "steps": {
+      "download": "Berlivable downloads the current data from the city's services and brings it into one common form.",
+      "compare": "It compares the new data with the map: what is new, changed or gone?",
+      "review": "A person starts each update and approves the result. There is no fixed schedule.",
+      "keep": "Only what changed at the source is updated. Corrections made here are kept.",
+      "remove": "Places that disappeared are removed only after a person confirms it."
+    },
+    "mapsIntro": "The browser loads the base map directly from these services.",
+    "basemap": "Base map",
+    "openfreemap": "Fallback if the base map does not load"
+  },
+  "legal": {
+    "title": "Imprint and privacy",
+    "link": "About the provider and personal data",
+    "missing": "This page is not finished. The legal texts are missing and must be added before publication.",
+    "imprint": {
+      "title": "Imprint",
+      "provider": {
+        "title": "Provider",
+        "text": "[PLACEHOLDER: name and address of the provider]"
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "[PLACEHOLDER: contact details]"
+      }
+    },
+    "privacy": {
+      "title": "Privacy",
+      "controller": {
+        "title": "Controller",
+        "text": "[PLACEHOLDER: controller and contact]"
+      },
+      "hosting": {
+        "title": "Hosting and logs",
+        "text": "[PLACEHOLDER: text on hosting and server logs]"
+      },
+      "location": {
+        "title": "Location",
+        "text": "[PLACEHOLDER: text on the use of the location]"
+      },
+      "storage": {
+        "title": "Browser storage",
+        "text": "[PLACEHOLDER: text on the settings stored in the browser]"
+      },
+      "services": {
+        "title": "Map services and links",
+        "text": "[PLACEHOLDER: text on map services and external links]"
+      },
+      "rights": {
+        "title": "Rights",
+        "text": "[PLACEHOLDER: text on the rights of data subjects]"
+      }
+    }
+  }
 }

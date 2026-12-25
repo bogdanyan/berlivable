@@ -1,3 +1,47 @@
 {
-  "title": "Orte in der Nähe"
+  "title": "Orte in der Nähe",
+  "categories": "Was brauchst du?",
+  "categoriesError": "Die Kategorien konnten nicht geladen werden. Vielleicht fehlen welche.",
+  "sort": {
+    "label": "Sortierung",
+    "distance": "Nach Entfernung",
+    "distanceOff": "Nach Entfernung (braucht Standort)",
+    "rating": "Nach Bewertung"
+  },
+  "filters_zero": "Filter",
+  "filters_one": "Filter: {{count}} aktiv",
+  "filters_other": "Filter: {{count}} aktiv",
+  "location": {
+    "use": "Standort nutzen",
+    "locating": "Standort wird gesucht …",
+    "on": "Standort: an",
+    "denied": "Der Browser gibt den Standort nicht frei. Erlaube ihn in den Einstellungen des Browsers für diese Seite, um Entfernungen zu sehen. Alles andere funktioniert auch ohne.",
+    "unavailable": "Der Standort wurde nicht gefunden. Versuche es später noch einmal. Alles andere funktioniert auch ohne."
+  },
+  "results": "Orte",
+  "total_one": "{{number}} Ort",
+  "total_other": "{{number}} Orte",
+  "updating": "Wird aktualisiert …",
+  "shown": "{{shown}} von {{total}} Orten",
+  "more": "Mehr anzeigen",
+  "error": "Die Orte konnten nicht geladen werden.",
+  "tooMany": "Zu viele Anfragen. Bitte warte ein paar Minuten.",
+  "older": "Die Liste zeigt den letzten Stand.",
+  "moreError": "Weitere Orte konnten nicht geladen werden.",
+  "season": {
+    "choose": "Datum wählen",
+    "more_one": "{{number}} weiterer Ort ist außerhalb seiner Saison.",
+    "more_other": "{{number}} weitere Orte sind außerhalb ihrer Saison.",
+    "all_one": "{{number}} passender Ort ist zu diesem Zeitpunkt außerhalb seiner Saison.",
+    "all_other": "{{number}} passende Orte sind zu diesem Zeitpunkt außerhalb ihrer Saison."
+  },
+  "empty": {
+    "nothing": "Es gibt noch keine Orte.",
+    "filtered": "Kein Ort passt zu: {{filters}}",
+    "allTags": "Ein Ort muss alles bieten, was du ausgewählt hast.",
+    "unknownHours": "Orte mit unbekannten Öffnungszeiten sind ausgeblendet.",
+    "loosen": "Aktive Filter",
+    "remove": "Filter entfernen",
+    "removeAll": "Alle Filter entfernen"
+  }
 }

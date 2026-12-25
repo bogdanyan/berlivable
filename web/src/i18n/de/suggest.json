@@ -1,3 +1,8 @@
 {
-  "title": "Ort vorschlagen"
+  "title": "Ort vorschlagen",
+  "subtitle": "Fehlt ein Ort auf der Karte? Hier wird man ihn vorschlagen können.",
+  "add": "Ort hinzufügen",
+  "addText": "Name, Lage, Angebot und Öffnungszeiten",
+  "mine": "Meine Vorschläge",
+  "mineText": "Eigene Vorschläge und ihr Stand"
 }

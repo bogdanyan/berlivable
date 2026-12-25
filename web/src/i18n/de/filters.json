@@ -30,5 +30,11 @@
   "sort": {
     "distance": "Entfernung",
     "rating": "Bewertung"
-  }
+  },
+  "openThen": {
+    "label": "Zum gewählten Zeitpunkt geöffnet",
+    "description": "Zeigt Orte, die am gewählten Datum zur gewählten Uhrzeit geöffnet sind"
+  },
+  "apply": "Anwenden",
+  "reset": "Zurücksetzen"
 }

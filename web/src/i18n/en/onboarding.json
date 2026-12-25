@@ -1,3 +1,35 @@
 {
-  "title": "Welcome"
+  "title": "Welcome",
+  "next": "Next",
+  "skip": "Skip",
+  "intro": {
+    "title": "Everyday help in Berlin on one map",
+    "text": "Toilets, drinking water, cool rooms, Wi‑Fi and baby changing, from the city's open data.",
+    "open": {
+      "title": "What is open?",
+      "text": "Now or at another time, by season and opening hours."
+    },
+    "filters": {
+      "title": "Places that fit",
+      "text": "For example, only those with step-free access."
+    },
+    "source": {
+      "title": "Clear origin",
+      "text": "Every place names its source."
+    }
+  },
+  "location": {
+    "title": "What is nearby?",
+    "text": "With your location, the closest places come first.",
+    "distance": {
+      "title": "Distances",
+      "text": "For this, your location is sent to Berlivable's server."
+    },
+    "optional": {
+      "title": "Optional",
+      "text": "Everything else works without it. You can change this in the settings at any time."
+    },
+    "allow": "Use my location",
+    "later": "Not now"
+  }
 }

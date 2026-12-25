@@ -1,3 +1,89 @@
 {
-  "title": "Einstellungen"
+  "title": "Einstellungen",
+  "newTab": "(neuer Tab)",
+  "sections": {
+    "location": "Standort",
+    "account": "Konto",
+    "about": "Über Berlivable"
+  },
+  "location": {
+    "title": "Standort verwenden",
+    "text": "Zeigt Entfernungen und sortiert danach. Alles andere geht auch ohne.",
+    "locating": "Standort wird ermittelt …",
+    "on": "Der Standort ist bekannt.",
+    "denied": "Der Browser hat den Zugriff auf den Standort abgelehnt. Er lässt sich in den Einstellungen des Browsers erlauben.",
+    "unavailable": "Der Standort konnte nicht ermittelt werden. Ein erneuter Versuch ist jederzeit möglich."
+  },
+  "account": {
+    "title": "Anmelden oder registrieren",
+    "text": "Für Vorschläge und Bewertungen"
+  },
+  "dataSources": {
+    "title": "Datenquellen",
+    "link": "Datensätze, Lizenzen und Kartendienste",
+    "intro": "Alle Orte aus offenen Daten stammen aus drei Datensätzen der Stadt Berlin, auch die Angaben zu WLAN und Wickeltischen.",
+    "datasets": "Datensätze",
+    "processing": "Verarbeitung",
+    "maps": "Kartendienste",
+    "publisher": "Herausgeber",
+    "provider": "Bereitgestellt durch",
+    "licence": "Lizenz",
+    "credit": "Quellenvermerk",
+    "berlin_toilets": "Öffentliche Toiletten. Etwa ein Viertel davon hat einen Wickeltisch.",
+    "berlin_fountains": "Trinkbrunnen im Stadtgebiet.",
+    "berlin_cool_rooms": "Kühle Räume für heiße Tage, einige davon mit WLAN.",
+    "steps": {
+      "download": "Berlivable lädt die aktuellen Daten von den Diensten der Stadt und überträgt sie in eine gemeinsame Form.",
+      "compare": "Der neue Stand wird mit der Karte verglichen: Was ist neu, geändert oder weggefallen?",
+      "review": "Ein Mensch startet jede Aktualisierung und gibt das Ergebnis frei. Einen festen Zeitplan gibt es nicht.",
+      "keep": "Übernommen wird nur, was sich an der Quelle geändert hat. Hier vorgenommene Korrekturen bleiben erhalten.",
+      "remove": "Verschwundene Orte werden erst entfernt, wenn ein Mensch das bestätigt."
+    },
+    "mapsIntro": "Der Browser lädt die Hintergrundkarte direkt von diesen Diensten.",
+    "basemap": "Hintergrundkarte",
+    "openfreemap": "Ersatz, falls die Hintergrundkarte nicht lädt"
+  },
+  "legal": {
+    "title": "Impressum und Datenschutz",
+    "link": "Angaben zum Anbieter und zu persönlichen Daten",
+    "missing": "Diese Seite ist noch nicht fertig. Die rechtlichen Texte fehlen und müssen vor der Veröffentlichung ergänzt werden.",
+    "imprint": {
+      "title": "Impressum",
+      "provider": {
+        "title": "Anbieter",
+        "text": "[PLATZHALTER: Name und Anschrift des Anbieters]"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "text": "[PLATZHALTER: Kontaktdaten]"
+      }
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "controller": {
+        "title": "Verantwortliche Stelle",
+        "text": "[PLATZHALTER: verantwortliche Stelle und Kontakt]"
+      },
+      "hosting": {
+        "title": "Hosting und Protokolle",
+        "text": "[PLATZHALTER: Text zu Hosting und Server-Protokollen]"
+      },
+      "location": {
+        "title": "Standort",
+        "text": "[PLATZHALTER: Text zur Verwendung des Standorts]"
+      },
+      "storage": {
+        "title": "Speicher im Browser",
+        "text": "[PLATZHALTER: Text zu den im Browser gespeicherten Einstellungen]"
+      },
+      "services": {
+        "title": "Kartendienste und Links",
+        "text": "[PLATZHALTER: Text zu Kartendiensten und externen Links]"
+      },
+      "rights": {
+        "title": "Rechte",
+        "text": "[PLATZHALTER: Text zu den Rechten der betroffenen Personen]"
+      }
+    }
+  }
 }

@@ -45,7 +45,7 @@ Home, Filters and Map share one filter state, stored in the address, so a link r
 | Date and time | now | Judges season and hours at that moment |
 
 **Date and time:** offered on Home and Map. While a time other than now is set, a notice names it and
-offers a reset. If a season hides places, the empty state says so and offers the picker.
+offers a reset. If a season hides places, the list says so and offers the picker.
 
 ## Screens
 
@@ -61,7 +61,7 @@ offers a reset. If a season hides places, the empty state says so and offers the
 - **Navigation:** Home, Map, Suggest and Settings, at the bottom on phones and at the side from
   1024 px, where the list also sits beside the map.
 - **List item:** name, tag icons, distance if known, open state, last updated.
-- **Map:** opens on the user's location if known, otherwise on the whole city. Far out it shows
+- **Map:** opens on the user's location if known and near Berlin, otherwise on the whole city. Far out it shows
   counts, closer in single places.
 - **Place, in this order:** name, description and address; distance, open state, last updated and
   flags; directions (opens a maps provider in a new tab) and *View on map*; tags with notes; season,

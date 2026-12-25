@@ -1,3 +1,45 @@
 {
-  "title": "Map"
+  "title": "Map",
+  "canvas": "Map. Move it with the arrow keys, zoom with plus and minus, and press Enter to open what is in the middle.",
+  "list": "List of places",
+  "filters": {
+    "tags": "Kinds of help",
+    "more": "More filters"
+  },
+  "flags": {
+    "openNow": "Open now",
+    "openThen": "Open then",
+    "accessible": "Wheelchair accessible",
+    "petFriendly": "Pet-friendly",
+    "ownerSubmitted": "Submitted by owner",
+    "trusted": "Trusted places"
+  },
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "recenter": "Show my location",
+  "location": {
+    "denied": "The browser blocks your location. You can allow it in the browser settings.",
+    "unavailable": "Your location could not be found."
+  },
+  "failed": "The places could not be updated. What the map shows may be out of date.",
+  "partial": "Too many places for this view, so the counts are approximate. Zoom in for all of them.",
+  "noBaseMap": "The background map could not be loaded. The places are still shown.",
+  "unavailable": "The map could not be loaded.",
+  "toList": "Go to the list",
+  "empty": {
+    "plain": "No places in this area.",
+    "filtered": "No places in this area for: {{filters}}.",
+    "closed": "Closed at the chosen time, some because of the season, or hours unknown: {{number}}. You can choose another date and time above.",
+    "showClosed": "Show these places too",
+    "reset": "Remove filters"
+  },
+  "selected": {
+    "label": "Selected place",
+    "close": "Close preview",
+    "gone": "This place no longer exists.",
+    "failed": "The place could not be loaded."
+  },
+  "inView": "Places in this area: {{number}}",
+  "inViewAbout": "Places in this area: about {{number}}",
+  "dataFrom": "data from"
 }

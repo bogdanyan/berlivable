@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { To } from 'react-router';
+import { useFilters } from '../state/filters';
 import { Card } from './Card';
 import { formatDate, formatDistance } from './format';
 import { TagIconTile } from './Tag';
@@ -32,6 +33,7 @@ export function PlaceListTile({
   elevated,
 }: Props) {
   const { t, i18n } = useTranslation('common');
+  const [{ at }] = useFilters();
   const more = tags.length - MAX_TAGS;
   const open = openNow === null ? 'unknown' : openNow ? 'yes' : 'no';
   return (
@@ -55,7 +57,10 @@ export function PlaceListTile({
               </span>
             )}
           </span>{' '}
-          <span className={`${styles.open} ${styles[open]}`}>{t(`open.${open}`)}</span>
+          <span className={`${styles.open} ${styles[open]}`}>
+            {/* At a chosen date and time, "now" would be wrong. */}
+            {t(openNow && at ? 'open.then' : `open.${open}`)}
+          </span>
         </span>
         {updatedAt && (
           <span className={styles.updated}>

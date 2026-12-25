@@ -1,0 +1,140 @@
+.surface,
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.surface {
+  /* Keeps the overlays below the navigation bar. */
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* MapLibre's own class sets `relative` and loads later. */
+.canvas.canvas {
+  position: absolute;
+}
+
+.canvas canvas:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+/* Marks the middle, where Enter picks a place. Only for people who use the keyboard. */
+.canvas:has(canvas:focus-visible)::after {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-focus);
+  border-radius: var(--radius-pill);
+  content: '';
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.notices {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-md);
+  inset-inline: var(--space-md);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  max-width: 28rem;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.notices > * {
+  pointer-events: auto;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  /* Quick answers do not flash. */
+  animation: appear 1ms 400ms both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+.bottom {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  pointer-events: none;
+}
+
+.bottom > * {
+  pointer-events: auto;
+}
+
+.buttons {
+  display: grid;
+  justify-self: end;
+  gap: var(--space-sm);
+  margin-inline-end: var(--space-md);
+}
+
+.button {
+  --spinner-size: 20px;
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-tap);
+  height: var(--size-tap);
+  padding: 0;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: var(--type-headline-md);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
+  }
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: min(100%, 28rem);
+  padding-inline: var(--space-md);
+}
+
+.cardContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.attribution {
+  justify-self: end;
+  padding: 2px var(--space-sm);
+  border-start-start-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  color: var(--color-text);
+  font: var(--type-body-sm);
+}

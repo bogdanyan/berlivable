@@ -1,0 +1,29 @@
+.section,
+.places {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+/* Receives the focus only when the control that had it disappears. */
+.section:focus {
+  outline: none;
+}
+
+.total,
+.more p {
+  color: var(--color-text-muted);
+}
+
+.more {
+  display: grid;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}

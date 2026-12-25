@@ -92,6 +92,14 @@
   overflow-wrap: anywhere;
 }
 
+.categoryNote {
+  max-width: 100%;
+  color: var(--color-text-muted);
+  font: var(--type-label-sm);
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .gridContainer {
   container-type: inline-size;
 }

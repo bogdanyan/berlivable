@@ -1,0 +1,4 @@
+.flags {
+  display: grid;
+  gap: var(--space-md);
+}
