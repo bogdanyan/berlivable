@@ -7,6 +7,8 @@ const PAGES = {
   '/places/1': 'Ort',
   '/suggest': 'Ort vorschlagen',
   '/settings': 'Einstellungen',
+  '/data-sources': 'Datenquellen',
+  '/legal': 'Impressum und Datenschutz',
   '/nowhere': 'Seite nicht gefunden',
 };
 

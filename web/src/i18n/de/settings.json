@@ -1,3 +1,9 @@
 {
-  "title": "Einstellungen"
+  "title": "Einstellungen",
+  "dataSources": {
+    "title": "Datenquellen"
+  },
+  "legal": {
+    "title": "Impressum und Datenschutz"
+  }
 }

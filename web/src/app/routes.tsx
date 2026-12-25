@@ -3,7 +3,10 @@ import type { RouteObject } from 'react-router';
 import { FiltersPage } from '../features/filters/FiltersPage';
 import { HomePage } from '../features/home/HomePage';
 import { MapPage } from '../features/map/MapPage';
+import { OnboardingGate } from '../features/onboarding/OnboardingGate';
 import { PlacePage } from '../features/place/PlacePage';
+import { DataSourcesPage } from '../features/settings/DataSourcesPage';
+import { LegalPage } from '../features/settings/LegalPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { SuggestPage } from '../features/suggest/SuggestPage';
 import { LoadingState } from '../ui/StateViews';
@@ -15,7 +18,11 @@ const detail: RouteHandle = { detail: true };
 
 export const routes: RouteObject[] = [
   {
-    element: <AppShell />,
+    element: (
+      <OnboardingGate>
+        <AppShell />
+      </OnboardingGate>
+    ),
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/filters', element: <FiltersPage />, handle: detail },
@@ -23,6 +30,8 @@ export const routes: RouteObject[] = [
       { path: '/places/:id', element: <PlacePage />, handle: detail },
       { path: '/suggest', element: <SuggestPage /> },
       { path: '/settings', element: <SettingsPage /> },
+      { path: '/data-sources', element: <DataSourcesPage />, handle: detail },
+      { path: '/legal', element: <LegalPage />, handle: detail },
       {
         path: '/gallery',
         element: (
