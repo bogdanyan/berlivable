@@ -1,0 +1,239 @@
+{# The point authoring form — one template for a new point and an existing one.
+
+   Everything on this page posts to `app.panel.points`, which turns it into a suggestion: the
+   console never writes a point directly. Three details are load-bearing rather than stylistic:
+
+   - `tag_name` and `tag_note` are rendered for **every** tag in the vocabulary, so the two lists
+     stay aligned by position; membership travels in the `tags` checkboxes, whose values are tag
+     names. The same trick shapes the hours grid, where the row's day select doubles as its
+     "delete this row" control (blank = ignore the row).
+   - Delete and restore are their own forms, after the main one — a form cannot nest, and a
+     destructive action must not ride on the Save button.
+   - The uploader is driven by `data-` attributes read by panel.js; the CSP forbids inline script,
+     and an image never passes through this service (it goes straight to object storage). #}
+{% extends "base.html" %}
+{% block title %}{% if point %}{{ point.name }}{% else %}New point{% endif %}{% endblock %}
+
+{% block content %}
+  <p class="muted"><a href="{{ points_path }}">← Back to points</a></p>
+
+  {% if point %}
+    <h1>{{ point.name }}</h1>
+    <p class="muted">
+      Point {{ point.id }} ·
+      {% if point.is_active %}
+        <span class="badge badge-approved">ACTIVE</span>
+      {% else %}
+        <span class="badge badge-rejected">DELETED</span>
+      {% endif %}
+      · updated {{ point.updated_at.strftime('%Y-%m-%d %H:%M') }}
+      {% if point.is_owner_verified %} · owner-verified{% endif %}
+    </p>
+    {# Provenance: where this point's data came from. A contributed point has no ledger row
+       and so no credit — the absence is the answer, and the console says so in words because an
+       operator reading a point screen should never have to infer it from a blank. #}
+    <p class="muted">
+      {% if credit %}
+        Source: {{ credit.name }} ({{ credit.key }})
+        {%- if credit.has_community_edits %} · with community edits{% endif %}
+        {%- if credit.licence %} · {{ credit.licence }}{% endif %}
+        {%- if credit.attribution %} · attribution: {{ credit.attribution }}{% endif %}
+      {% else %}
+        Source: community — contributed here, not imported
+      {% endif %}
+    </p>
+  {% else %}
+    <h1>New point</h1>
+    <p class="muted">Staff submissions are applied immediately — this goes straight onto the map.</p>
+  {% endif %}
+
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  <form method="post"
+        action="{% if point %}{{ points_path }}/{{ point.id }}{% else %}{{ points_path }}{% endif %}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+
+    {# A deleted point is shown but not editable: an EDIT_POINT against an inactive target is
+       refused by the write path (only a restore may name one), so an enabled Save button here
+       would promise something the contract does not allow. Restore first, then edit. #}
+    <fieldset class="form-body" {% if point and not point.is_active %}disabled{% endif %}>
+
+    <section class="card">
+      <h2>Details</h2>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" value="{{ values.name }}" required maxlength="200" />
+
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="3" maxlength="2000">{{ values.description }}</textarea>
+
+      <label for="address">Address</label>
+      <input id="address" name="address" value="{{ values.address }}" maxlength="500" />
+
+      <div class="field-row">
+        <div>
+          <label for="lon">Longitude</label>
+          <input id="lon" name="lon" value="{{ values.lon }}" required inputmode="decimal" />
+        </div>
+        <div>
+          <label for="lat">Latitude</label>
+          <input id="lat" name="lat" value="{{ values.lat }}" required inputmode="decimal" />
+        </div>
+      </div>
+
+      <label for="cluster_id">Cluster</label>
+      <select id="cluster_id" name="cluster_id" required>
+        <option value="">Choose a cluster</option>
+        {% for cluster in clusters %}
+          <option value="{{ cluster.id }}"
+                  {% if values.cluster_id == cluster.id %}selected{% endif %}>{{ cluster.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="fees_desc">Fees</label>
+      <textarea id="fees_desc" name="fees_desc" rows="2" maxlength="1000">{{ values.fees_desc }}</textarea>
+
+      <label class="check">
+        <input type="checkbox" name="is_accessible" value="true"
+               {% if values.is_accessible %}checked{% endif %} /> Step-free / accessible
+      </label>
+      <label class="check">
+        <input type="checkbox" name="is_pet_allowed" value="true"
+               {% if values.is_pet_allowed %}checked{% endif %} /> Pets allowed
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Tags</h2>
+      <p class="muted">A note is optional and describes this point's use of the tag.</p>
+      {% for tag in tags %}
+        <div class="tag-row">
+          <input type="hidden" name="tag_name" value="{{ tag.name }}" />
+          <label class="check">
+            <input type="checkbox" name="tags" value="{{ tag.name }}"
+                   {% if tag.name in values.tags %}checked{% endif %} /> {{ tag.display_name }}
+          </label>
+          <input name="tag_note" value="{{ values.tags.get(tag.name, '') }}"
+                 maxlength="200" placeholder="note (optional)" />
+        </div>
+      {% endfor %}
+    </section>
+
+    <section class="card">
+      <h2>Opening hours</h2>
+
+      {# Seasonal availability, above the week because it qualifies it: the rules below only
+         apply while the place is in season. Both "Year-round" is the normal state and what every
+         existing point means; a first month later than the last is a winter season, not a typo. #}
+      <div class="field-row">
+        <div>
+          <label for="season_start_month">Season, first month</label>
+          <select id="season_start_month" name="season_start_month">
+            <option value="">Year-round</option>
+            {% for value, name in months %}
+              <option value="{{ value }}"
+                      {% if values.season_start_month == value %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="season_end_month">Season, last month</label>
+          <select id="season_end_month" name="season_end_month">
+            <option value="">Year-round</option>
+            {% for value, name in months %}
+              <option value="{{ value }}"
+                      {% if values.season_end_month == value %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <p class="muted">Inclusive, and it may wrap the new year (November to March). Out of season
+        the point reads as closed whatever the rules below say.</p>
+
+      <p class="muted">
+        Leave the day blank to drop a rule. Several windows on one day are allowed — a café closing
+        over lunch is two rules. Save to get another week of empty rows.
+      </p>
+      {% for row in hour_rows %}
+        <div class="hour-row">
+          <select name="hour_day" aria-label="Day">
+            <option value="">—</option>
+            {% for value, label in days %}
+              <option value="{{ value }}" {% if row.day == value|string %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <select name="hour_mode" aria-label="Mode">
+            <option value="window" {% if row.mode != '24h' %}selected{% endif %}>Window</option>
+            <option value="24h" {% if row.mode == '24h' %}selected{% endif %}>Open 24h</option>
+          </select>
+          <input name="hour_open" type="time" value="{{ row.open }}" aria-label="Opens" />
+          <input name="hour_close" type="time" value="{{ row.close }}" aria-label="Closes" />
+        </div>
+      {% endfor %}
+    </section>
+
+    <section class="card">
+      <h2>Images</h2>
+      <p class="muted">Up to {{ max_images }}. Unchecking one removes it from the point.</p>
+
+      {% if images %}
+        <div class="thumbs">
+          {% for image in images %}
+            <label class="thumb-pick">
+              <img class="thumb" src="{{ image.url }}" alt="Point image {{ loop.index }}" />
+              <span><input type="checkbox" name="keep_image" value="{{ image.key }}" checked /> keep</span>
+            </label>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {# Keys uploaded during this visit: hidden inputs so a refused save does not lose them. The
+         script appends more of these as uploads finish. #}
+      <div id="new-images" data-new-images>
+        {% for key in new_images %}
+          <input type="hidden" name="new_image" value="{{ key }}" />
+        {% endfor %}
+      </div>
+
+      <label for="image-file">Add an image</label>
+      <input id="image-file" type="file" accept="image/*" multiple
+             data-image-uploader
+             data-upload-url="{{ points_path }}/upload-url"
+             data-max-images="{{ max_images }}"
+             data-csrf="{{ csrf_token }}" />
+      <p class="upload-status muted" data-upload-status></p>
+    </section>
+
+    </fieldset>
+
+    {% if not point or point.is_active %}
+      <div class="actions">
+        <button type="submit">{% if point %}Save changes{% else %}Create point{% endif %}</button>
+      </div>
+    {% endif %}
+  </form>
+
+  {% if point %}
+    <section class="card">
+      <h2>Availability</h2>
+      {% if point.is_active %}
+        <p class="muted">
+          Deleting hides the point from search and detail. The row is kept, so this is reversible
+          from this page.
+        </p>
+        <form method="post" action="{{ points_path }}/{{ point.id }}/delete">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+          <button class="danger" type="submit">Delete point</button>
+        </form>
+      {% else %}
+        <p class="muted">
+          This point is deleted and invisible to the app. Restoring returns it to search.
+        </p>
+        <form method="post" action="{{ points_path }}/{{ point.id }}/restore">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+          <button type="submit">Restore point</button>
+        </form>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endblock %}

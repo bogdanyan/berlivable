@@ -1,0 +1,34 @@
+{
+  "title": "Filter",
+  "flags": {
+    "openNow": {
+      "label": "Jetzt geöffnet",
+      "description": "Zeigt Orte, die gerade geöffnet sind",
+      "short": "Jetzt geöffnet"
+    },
+    "accessible": {
+      "label": "Rollstuhlgerecht",
+      "description": "Zeigt Orte mit stufenlosem Zugang",
+      "short": "Barrierefrei"
+    },
+    "petFriendly": {
+      "label": "Haustiere erlaubt",
+      "description": "Zeigt Orte, an denen Haustiere willkommen sind",
+      "short": "Haustiere"
+    },
+    "ownerSubmitted": {
+      "label": "Vom Betreiber eingetragen",
+      "description": "Zeigt Orte, die von Betreibern eingetragen wurden",
+      "short": "Vom Betreiber"
+    },
+    "trusted": {
+      "label": "Vertrauenswürdige Orte",
+      "description": "Orte, die von der Community bestätigt wurden",
+      "short": "Bestätigt"
+    }
+  },
+  "sort": {
+    "distance": "Entfernung",
+    "rating": "Bewertung"
+  }
+}

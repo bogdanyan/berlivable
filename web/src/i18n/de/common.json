@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "home": "Start",
+    "map": "Karte",
+    "suggest": "Vorschlagen",
+    "settings": "Einstellungen",
+    "label": "Hauptnavigation"
+  },
+  "comingSoon": {
+    "message": "Wird in künftigen Versionen unterstützt",
+    "dismiss": "Hinweis schließen"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "home": "Zur Startseite"
+  },
+  "tags": {
+    "device_charging": {
+      "label": "Laden",
+      "action": "Geräte laden"
+    },
+    "toilet": {
+      "label": "Toilette",
+      "action": "Toilette finden"
+    },
+    "drinking_water": {
+      "label": "Trinkwasser",
+      "action": "Flasche auffüllen"
+    },
+    "wifi": {
+      "label": "WLAN",
+      "action": "WLAN finden"
+    },
+    "baby_changing": {
+      "label": "Wickeltisch",
+      "action": "Baby wickeln"
+    },
+    "cooling": {
+      "label": "Abkühlung",
+      "action": "Der Hitze entkommen"
+    },
+    "dog_bowl": {
+      "label": "Hundenapf",
+      "action": "Hund versorgen"
+    }
+  },
+  "noData": "Noch keine offenen Daten"
+}

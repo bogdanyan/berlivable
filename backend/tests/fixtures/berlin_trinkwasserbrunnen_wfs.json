@@ -1,0 +1,6796 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392244.60437355,
+     5810197.52005159
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 1,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Sangerhauser Weg/ Haselnussweg (am Britzer Garten nahe Rosengarten)",
+    "postleitzahl": 12349,
+    "baujahr": 1985,
+    "einschraenkungen": "zur Zeit wegen Reparatur außer Betrieb",
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392244.60437355,
+    5810197.52005159,
+    392244.60437355,
+    5810197.52005159
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.2",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392244.60437355,
+     5810197.52005159
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 2,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Britzer Garten (nahe Tennishalle)",
+    "postleitzahl": 12349,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392244.60437355,
+    5810197.52005159,
+    392244.60437355,
+    5810197.52005159
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.3",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386493.4022468,
+     5818329.2103496
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 3,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Kurfürstendamm/ Fasanenstr.",
+    "postleitzahl": 10719,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php "
+   },
+   "bbox": [
+    386493.4022468,
+    5818329.2103496,
+    386493.4022468,
+    5818329.2103496
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.4",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393858.6007234,
+     5821060.39184404
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 4,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Am Friedrichshain (Straße, im Volkspark Friedrichshain)",
+    "postleitzahl": 10243,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393858.6007234,
+    5821060.39184404,
+    393858.6007234,
+    5821060.39184404
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.5",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398504.17220828,
+     5825061.67189275
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 5,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Zingster Str. / Ahrenshooper Str.",
+    "postleitzahl": 13051,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    398504.17220828,
+    5825061.67189275,
+    398504.17220828,
+    5825061.67189275
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.6",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392672.20784149,
+     5817667.55365248
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 6,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Kottbusser Str./ Reichenberger Str.",
+    "postleitzahl": 10999,
+    "baujahr": 1985,
+    "einschraenkungen": "zur Zeit wegen Reparatur außer Betrieb",
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392672.20784149,
+    5817667.55365248,
+    392672.20784149,
+    5817667.55365248
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.7",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385635.19108504,
+     5809664.67244226
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 7,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Bogenstr. 9-14",
+    "postleitzahl": 12207,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385635.19108504,
+    5809664.67244226,
+    385635.19108504,
+    5809664.67244226
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.8",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402539.25615321,
+     5823744.83172116
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 8,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Mehrower Allee 28 (Freifläche Ringkolonnaden)",
+    "postleitzahl": 12687,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    402539.25615321,
+    5823744.83172116,
+    402539.25615321,
+    5823744.83172116
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.9",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392159.76661367,
+     5819562.58093111
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 9,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Neue Jüdenstr. 1",
+    "postleitzahl": 10179,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392159.76661367,
+    5819562.58093111,
+    392159.76661367,
+    5819562.58093111
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.10",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397459.60174381,
+     5808847.04113399
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 10,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Alt-Rudow (ggü. Krokusstr.)",
+    "postleitzahl": 12355,
+    "baujahr": 1985,
+    "einschraenkungen": "zur Zeit wegen Reparatur außer Betrieb",
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397459.60174381,
+    5808847.04113399,
+    397459.60174381,
+    5808847.04113399
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.11",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394457.73980256,
+     5814695.84576576
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 11,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Kanner Str./ Richardstr.",
+    "postleitzahl": 12055,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394457.73980256,
+    5814695.84576576,
+    394457.73980256,
+    5814695.84576576
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.12",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     383916.91603229,
+     5828043.13788197
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 12,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Reinickendorf",
+    "standort": "Gorkistr. 9",
+    "postleitzahl": 13507,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php   "
+   },
+   "bbox": [
+    383916.91603229,
+    5828043.13788197,
+    383916.91603229,
+    5828043.13788197
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.13",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378387.94120585,
+     5822019.64045922
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 13,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Obermaierweg/ Stresowplatz",
+    "postleitzahl": 13597,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    378387.94120585,
+    5822019.64045922,
+    378387.94120585,
+    5822019.64045922
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.14",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378350.76789647,
+     5823308.60773217
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 14,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Am Koeltzepark 13",
+    "postleitzahl": 13585,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    378350.76789647,
+    5823308.60773217,
+    378350.76789647,
+    5823308.60773217
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.15",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     382854.64562405,
+     5820293.41655165
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 15,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Spandauer Damm 148",
+    "postleitzahl": 14050,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    382854.64562405,
+    5820293.41655165,
+    382854.64562405,
+    5820293.41655165
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.16",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     377699.34498599,
+     5820963.31371641
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 16,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Metzer Platz/ Pichelsdorfer Str.",
+    "postleitzahl": 13595,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    377699.34498599,
+    5820963.31371641,
+    377699.34498599,
+    5820963.31371641
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.17",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384859.39179292,
+     5813423.3512808
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 17,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Königin-Luise-Str. 6 (Botanischer Garten innen)",
+    "postleitzahl": 14195,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    384859.39179292,
+    5813423.3512808,
+    384859.39179292,
+    5813423.3512808
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.18",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     382488.56477986,
+     5826445.51867099
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 18,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Reinickendorf",
+    "standort": "Bernauer Str. 140",
+    "postleitzahl": 13507,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    382488.56477986,
+    5826445.51867099,
+    382488.56477986,
+    5826445.51867099
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.19",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390252.16469508,
+     5823724.10433604
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 19,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Prinzenallee/ Badstr.",
+    "postleitzahl": 13357,
+    "baujahr": 1985,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390252.16469508,
+    5823724.10433604,
+    390252.16469508,
+    5823724.10433604
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.20",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386307.01846162,
+     5818268.65487619
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 20,
+    "trinkbrunnenart": "Wiener Brunnen ",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Kurfürstendamm/ Grolmannstr.",
+    "postleitzahl": 10623,
+    "baujahr": 1994,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386307.01846162,
+    5818268.65487619,
+    386307.01846162,
+    5818268.65487619
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.21",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378458.42451195,
+     5815684.11035618
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 21,
+    "trinkbrunnenart": "Brunnen für Jogger",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Forsthaus \"Alte Saubucht\"",
+    "postleitzahl": 14193,
+    "baujahr": 2008,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    378458.42451195,
+    5815684.11035618,
+    378458.42451195,
+    5815684.11035618
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.22",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386672.4887614,
+     5818341.6461187
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 22,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Joachimsthaler Platz (nahe U-Bahnhof Kurfürstendamm)",
+    "postleitzahl": 10719,
+    "baujahr": 2010,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386672.4887614,
+    5818341.6461187,
+    386672.4887614,
+    5818341.6461187
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.23",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393195.07630012,
+     5816518.24222029
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 23,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Neukölln",
+    "standort": "Hobrechtstr./ Weserstr.",
+    "postleitzahl": 12047,
+    "baujahr": 2010,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393195.07630012,
+    5816518.24222029,
+    393195.07630012,
+    5816518.24222029
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.24",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389553.6863489,
+     5817827.97058878
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 24,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Dennewitzstr./ Gleisdreieck (Park Gleisdreieck Ostpark)",
+    "postleitzahl": 10963,
+    "baujahr": 2013,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    389553.6863489,
+    5817827.97058878,
+    389553.6863489,
+    5817827.97058878
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.25",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399954.93804449,
+     5815678.77861049
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 25,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Ehrenfelsstr. (nahe Johannes-Fest-Platz)",
+    "postleitzahl": 10318,
+    "baujahr": 2013,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    399954.93804449,
+    5815678.77861049,
+    399954.93804449,
+    5815678.77861049
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.26",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     380234.66671582,
+     5817251.5966664
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 26,
+    "trinkbrunnenart": "Brunnen für Jogger",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Teufelssee (im Ökowerk)",
+    "postleitzahl": 14193,
+    "baujahr": 2014,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    380234.66671582,
+    5817251.5966664,
+    380234.66671582,
+    5817251.5966664
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.27",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387570.10398524,
+     5820783.13238468
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 27,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Mitte",
+    "standort": "Kleiner Tiergarten/ Stromstr.",
+    "postleitzahl": 10555,
+    "baujahr": 2014,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    387570.10398524,
+    5820783.13238468,
+    387570.10398524,
+    5820783.13238468
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.28",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384412.72344447,
+     5820068.10540678
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 28,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Schloß Charlottenburg/Schloßstr.",
+    "postleitzahl": 14059,
+    "baujahr": 2015,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    384412.72344447,
+    5820068.10540678,
+    384412.72344447,
+    5820068.10540678
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.29",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     403591.08606584,
+     5812941.35757914
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 29,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "Elknerplatz/ Bahnhofstr. (S-Bahnhof Köpenick)",
+    "postleitzahl": 12555,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    403591.08606584,
+    5812941.35757914,
+    403591.08606584,
+    5812941.35757914
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.30",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399894.97372415,
+     5813071.97745442
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 30,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "Rathenaustr./ Wilhelminenhofstr. ",
+    "postleitzahl": 12459,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    399894.97372415,
+    5813071.97745442,
+    399894.97372415,
+    5813071.97745442
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.31",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     406581.18268241,
+     5812295.29247283
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 31,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "Bölschestr. (Marktplatz)",
+    "postleitzahl": 12587,
+    "baujahr": 2015,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    406581.18268241,
+    5812295.29247283,
+    406581.18268241,
+    5812295.29247283
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.32",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387813.01526994,
+     5820907.42362024
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 32,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Mitte",
+    "standort": "Turmstr. 21",
+    "postleitzahl": 10559,
+    "baujahr": 2015,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    387813.01526994,
+    5820907.42362024,
+    387813.01526994,
+    5820907.42362024
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.33",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     401355.05898011,
+     5813429.51702545
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 33,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "An der Wuhlheide (Haupteingang zum FEZ)",
+    "postleitzahl": 12459,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    401355.05898011,
+    5813429.51702545,
+    401355.05898011,
+    5813429.51702545
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.34",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398135.77581039,
+     5818847.37515306
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 34,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Lichtenberg",
+    "standort": "S-Bahnhof Lichtenberg/ Weitlingstr.",
+    "postleitzahl": 10317,
+    "baujahr": 2016,
+    "einschraenkungen": "zur Zeit wegen Reparatur außer Betrieb",
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    398135.77581039,
+    5818847.37515306,
+    398135.77581039,
+    5818847.37515306
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.35",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     403388.0188498,
+     5822082.34595064
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 35,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Eisenacherstr. 99/ Blumberger Damm (Gärten der Wel)",
+    "postleitzahl": 12685,
+    "baujahr": 2016,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    403388.0188498,
+    5822082.34595064,
+    403388.0188498,
+    5822082.34595064
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.36",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391541.21929342,
+     5819079.27956842
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 36,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Mitte",
+    "standort": "Seydelstr./ Spittelmarkt",
+    "postleitzahl": 10117,
+    "baujahr": 2016,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391541.21929342,
+    5819079.27956842,
+    391541.21929342,
+    5819079.27956842
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.37",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391878.79666883,
+     5825599.72474304
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 37,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Pankow",
+    "standort": "Berliner Str./ Breite Str. (Marktplatz)",
+    "postleitzahl": 13187,
+    "baujahr": 2016,
+    "einschraenkungen": "zur Zeit wegen Reparatur außer Betrieb",
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391878.79666883,
+    5825599.72474304,
+    391878.79666883,
+    5825599.72474304
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.38",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390648.48156819,
+     5823338.33232668
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 38,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Mitte",
+    "standort": "Behmstr. 4/ Badstr. (S-Bhf Gesundbrunnen)",
+    "postleitzahl": 13357,
+    "baujahr": 2017,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390648.48156819,
+    5823338.33232668,
+    390648.48156819,
+    5823338.33232668
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.39",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     403332.70279616,
+     5821445.54170603
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 39,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Gärten der Welt (ehem. IGA) / Gelände",
+    "postleitzahl": 12683,
+    "baujahr": 2017,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    403332.70279616,
+    5821445.54170603,
+    403332.70279616,
+    5821445.54170603
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.40",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391404.2770952,
+     5822439.18476265
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 40,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Mitte",
+    "standort": "Vinetaplatz/ Swinemünder Str.",
+    "postleitzahl": 13355,
+    "baujahr": 2017,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391404.2770952,
+    5822439.18476265,
+    391404.2770952,
+    5822439.18476265
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.41",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392328.69631533,
+     5825327.29423279
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 41,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Pankow",
+    "standort": "Garbatyplatz/ Ecke Florastr. ",
+    "postleitzahl": 13187,
+    "baujahr": 2017,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392328.69631533,
+    5825327.29423279,
+    392328.69631533,
+    5825327.29423279
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.42",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     383969.76664794,
+     5827514.61988729
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 42,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Reinickendorf",
+    "standort": "Berliner Str. / Veithstr. ",
+    "postleitzahl": 13507,
+    "baujahr": 2017,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    383969.76664794,
+    5827514.61988729,
+    383969.76664794,
+    5827514.61988729
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.43",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     383120.42893281,
+     5827700.56682832
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 43,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Reinickendorf",
+    "standort": "Greenwichpromenade",
+    "postleitzahl": 13507,
+    "baujahr": 2017,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    383120.42893281,
+    5827700.56682832,
+    383120.42893281,
+    5827700.56682832
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.44",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394725.07706612,
+     5819045.88155045
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 44,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Torellstr./ Gubener Str. (Comeniusplatz)",
+    "postleitzahl": 10243,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394725.07706612,
+    5819045.88155045,
+    394725.07706612,
+    5819045.88155045
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.45",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389761.50672278,
+     5817369.50415403
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 45,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Park Gleisdreieck/ Westpark  (nahe Skatepark)",
+    "postleitzahl": 10117,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    389761.50672278,
+    5817369.50415403,
+    389761.50672278,
+    5817369.50415403
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.46",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393493.9384845,
+     5817042.8515319
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 46,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Paul-Linke Ufer/ Forster Str.",
+    "postleitzahl": 10999,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393493.9384845,
+    5817042.8515319,
+    393493.9384845,
+    5817042.8515319
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.47",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397305.63050291,
+     5817873.3894402
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 47,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Fischerstr./ Max-Taut-Schule ",
+    "postleitzahl": 10317,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397305.63050291,
+    5817873.3894402,
+    397305.63050291,
+    5817873.3894402
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.48",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396307.06630946,
+     5821082.4755718
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 48,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Lichtenberg",
+    "standort": "Anton-Saefkow-Platz (nähe Schwimmhalle/ Spielplatz)",
+    "postleitzahl": 10369,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396307.06630946,
+    5821082.4755718,
+    396307.06630946,
+    5821082.4755718
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.49",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397091.64184068,
+     5817982.36179315
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 49,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Nöldnerplatz (Nähe Nöldnerstr./ Skatepark)",
+    "postleitzahl": 10317,
+    "baujahr": 2018,
+    "einschraenkungen": "wegen Baumaßnahme der DB AG außer Betrieb",
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397091.64184068,
+    5817982.36179315,
+    397091.64184068,
+    5817982.36179315
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.50",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399600.6683385,
+     5818109.79690308
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 50,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Am Tierpark 41/ vor Schloß Friedrichsfelde",
+    "postleitzahl": 10319,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    399600.6683385,
+    5818109.79690308,
+    399600.6683385,
+    5818109.79690308
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.51",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402314.84397851,
+     5818296.61608698
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 51,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Elsterwerdaer Platz (nahe Buswendeplatz)",
+    "postleitzahl": 12638,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    402314.84397851,
+    5818296.61608698,
+    402314.84397851,
+    5818296.61608698
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.52",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     400858.92428753,
+     5820763.42251096
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 52,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Helene-Weigel-Platz (Wochenmarktplatz)",
+    "postleitzahl": 12681,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    400858.92428753,
+    5820763.42251096,
+    400858.92428753,
+    5820763.42251096
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.53",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     401230.55404826,
+     5822448.98042587
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 53,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Eastgate",
+    "postleitzahl": 12679,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    401230.55404826,
+    5822448.98042587,
+    401230.55404826,
+    5822448.98042587
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.54",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     405314.42672183,
+     5821702.77731649
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 54,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Rathaus Hellersdorf/ Alice-Salomon-Platz 1",
+    "postleitzahl": 12627,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    405314.42672183,
+    5821702.77731649,
+    405314.42672183,
+    5821702.77731649
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.55",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390128.75515525,
+     5820742.85501449
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 55,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Mitte",
+    "standort": "Luisenstr./ Charité",
+    "postleitzahl": 10117,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390128.75515525,
+    5820742.85501449,
+    390128.75515525,
+    5820742.85501449
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.56",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390016.12033168,
+     5818957.6038318
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 56,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Leipziger Platz (Nähe Leipziger Str.)",
+    "postleitzahl": 10117,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390016.12033168,
+    5818957.6038318,
+    390016.12033168,
+    5818957.6038318
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.57",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390747.8711888,
+     5818755.62245002
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 57,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Friedrichstr./ Mauerstr. (am Checkpoint Charlie)",
+    "postleitzahl": 10117,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390747.8711888,
+    5818755.62245002,
+    390747.8711888,
+    5818755.62245002
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.58",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390484.99992691,
+     5819737.83307436
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 58,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Unter den Linden/ Glinkastr.",
+    "postleitzahl": 10117,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390484.99992691,
+    5819737.83307436,
+    390484.99992691,
+    5819737.83307436
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.59",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389068.37749849,
+     5822777.67466052
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 59,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Mitte",
+    "standort": "Max-Josef-Metzger-Platz (Seite Müllerstr.)",
+    "postleitzahl": 13353,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    389068.37749849,
+    5822777.67466052,
+    389068.37749849,
+    5822777.67466052
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.60",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394634.45827661,
+     5818920.31031487
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 60,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Marchlewskistr. 83",
+    "postleitzahl": 10243,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394634.45827661,
+    5818920.31031487,
+    394634.45827661,
+    5818920.31031487
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.61",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386883.79911899,
+     5812235.78561751
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 61,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Stadtpark / Bismarckstr.",
+    "postleitzahl": 12167,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386883.79911899,
+    5812235.78561751,
+    386883.79911899,
+    5812235.78561751
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.62",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385497.41496917,
+     5816925.43151307
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 62,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Fehrbelliner Platz 5",
+    "postleitzahl": 10707,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385497.41496917,
+    5816925.43151307,
+    385497.41496917,
+    5816925.43151307
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.63",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     382863.92897322,
+     5819018.0009711
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 63,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Masurenallee 8-14",
+    "postleitzahl": 14057,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    382863.92897322,
+    5819018.0009711,
+    382863.92897322,
+    5819018.0009711
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.64",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386144.35311377,
+     5817712.13645636
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 64,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Pfalzburger Str. / Ludwigkirchstr.",
+    "postleitzahl": 10719,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386144.35311377,
+    5817712.13645636,
+    386144.35311377,
+    5817712.13645636
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.65",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393726.11373358,
+     5819092.04123555
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 65,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Herrmann-Stöhr-Platz (hinter Ostbahnhof)",
+    "postleitzahl": 10243,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393726.11373358,
+    5819092.04123555,
+    393726.11373358,
+    5819092.04123555
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.66",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392941.78904024,
+     5816808.07191747
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 66,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Hohenstaufenplatz (nahe Kottbusser Damm/Pflügerstr.)",
+    "postleitzahl": 10967,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392941.78904024,
+    5816808.07191747,
+    392941.78904024,
+    5816808.07191747
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.67",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     403214.78656538,
+     5819079.99237978
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 67,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Bahnhof Wuhletal / Altentreptower Str.",
+    "postleitzahl": 12683,
+    "baujahr": 2018,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    403214.78656538,
+    5819079.99237978,
+    403214.78656538,
+    5819079.99237978
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.68",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385034.17543893,
+     5818976.27541837
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 68,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Wilmersdorfer Str. / Goethestr. 42",
+    "postleitzahl": 10627,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385034.17543893,
+    5818976.27541837,
+    385034.17543893,
+    5818976.27541837
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.69",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385089.14607205,
+     5818642.14407185
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 69,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Wilmersdorfer Str. 108",
+    "postleitzahl": 10627,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385089.14607205,
+    5818642.14407185,
+    385089.14607205,
+    5818642.14407185
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.70",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393072.66343209,
+     5818227.07953508
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 70,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Mariannenplatz (links vor Künstlerhaus Bethanien)",
+    "postleitzahl": 10997,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393072.66343209,
+    5818227.07953508,
+    393072.66343209,
+    5818227.07953508
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.71",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386501.86733853,
+     5827847.63287989
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 71,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Reinickendorf",
+    "standort": "Rathaus Reinickendorf (Vorplatz)",
+    "postleitzahl": 13437,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386501.86733853,
+    5827847.63287989,
+    386501.86733853,
+    5827847.63287989
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.72",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386923.84442391,
+     5814843.78903108
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 72,
+    "trinkbrunnenart": "Botsch",
+    "bezirk": "Tempelhof-Schöneberg",
+    "standort": "Breslauer Platz (vor Lauterstr. 16)",
+    "postleitzahl": 12159,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386923.84442391,
+    5814843.78903108,
+    386923.84442391,
+    5814843.78903108
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.73",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391869.97367987,
+     5819695.2674192
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 73,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Poststr. 11 (Nikolaiviertel)",
+    "postleitzahl": 10178,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391869.97367987,
+    5819695.2674192,
+    391869.97367987,
+    5819695.2674192
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.74",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384774.89721445,
+     5813403.07810067
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 74,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Königin-Luise-Platz/ Eingang Botanischer Garten",
+    "postleitzahl": 14195,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    384774.89721445,
+    5813403.07810067,
+    384774.89721445,
+    5813403.07810067
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.75",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     383814.32941271,
+     5813346.26776624
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 75,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "U-Bhf.  Dahlem / Königin-Luise-Str. 48",
+    "postleitzahl": 14195,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    383814.32941271,
+    5813346.26776624,
+    383814.32941271,
+    5813346.26776624
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.76",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     381639.16466688,
+     5810664.68969587
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 76,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Kirchstr. 2 (Dorfaue Zehlendorf)",
+    "postleitzahl": 14169,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    381639.16466688,
+    5810664.68969587,
+    381639.16466688,
+    5810664.68969587
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.77",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393748.90400427,
+     5815685.34450611
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 77,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Karl-Marx-Str. / Erkstr. (Rathausvorplatz)",
+    "postleitzahl": 12043,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393748.90400427,
+    5815685.34450611,
+    393748.90400427,
+    5815685.34450611
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.78",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385844.29159585,
+     5816127.6992708
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 78,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Mecklenburgische Str. 7 (am Park)",
+    "postleitzahl": 10713,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385844.29159585,
+    5816127.6992708,
+    385844.29159585,
+    5816127.6992708
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.79",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384297.09072895,
+     5832973.79176767
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 79,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Reinickendorf",
+    "standort": "Zeltinger Platz/ Wiltinger Str.",
+    "postleitzahl": 13465,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    384297.09072895,
+    5832973.79176767,
+    384297.09072895,
+    5832973.79176767
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.80",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388965.32484751,
+     5824956.06954487
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 80,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Reinickendorf",
+    "standort": "Am Schäfersee (ggü. Nr. 23)",
+    "postleitzahl": 13407,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388965.32484751,
+    5824956.06954487,
+    388965.32484751,
+    5824956.06954487
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.81",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385589.8504086,
+     5810662.2315442
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 81,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Bäkestr.",
+    "postleitzahl": 12207,
+    "baujahr": 2019,
+    "einschraenkungen": "wegen Baumaßnahme der NBB außer Betrieb",
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385589.8504086,
+    5810662.2315442,
+    385589.8504086,
+    5810662.2315442
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.82",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378698.44214097,
+     5823282.7258313
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 82,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Frieda-Arnheim-Promenade",
+    "postleitzahl": 13585,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    378698.44214097,
+    5823282.7258313,
+    378698.44214097,
+    5823282.7258313
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.83",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     380690.95458674,
+     5820974.74699745
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 83,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "U Bhf. Ruhleben",
+    "postleitzahl": 13597,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    380690.95458674,
+    5820974.74699745,
+    380690.95458674,
+    5820974.74699745
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.84",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     377646.85066867,
+     5819660.77678392
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 84,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Pichelsdorfer Str. / Tharsanderweg",
+    "postleitzahl": 13595,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    377646.85066867,
+    5819660.77678392,
+    377646.85066867,
+    5819660.77678392
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.85",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387086.07565032,
+     5821343.88154932
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 85,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Wiclefstr. 16",
+    "postleitzahl": 10551,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    387086.07565032,
+    5821343.88154932,
+    387086.07565032,
+    5821343.88154932
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.86",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     377842.34017194,
+     5822186.24813174
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 86,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Spandau",
+    "standort": "Altstädter Ring (Rathaus Spandau/ Münsingerpark)",
+    "postleitzahl": 13597,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    377842.34017194,
+    5822186.24813174,
+    377842.34017194,
+    5822186.24813174
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.87",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395574.93269387,
+     5819979.1868186
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 87,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Forckenbeckplatz (nahe Eldenaer Str. 45)",
+    "postleitzahl": 10247,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    395574.93269387,
+    5819979.1868186,
+    395574.93269387,
+    5819979.1868186
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.88",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385103.63059083,
+     5818084.06407477
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 88,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Adenauer Platz / Wilmersdorfer Str. 92",
+    "postleitzahl": 10707,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385103.63059083,
+    5818084.06407477,
+    385103.63059083,
+    5818084.06407477
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.89",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385055.71712273,
+     5818869.9416144
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 89,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Wilmersdorfer Str./ Pestalozzistr. ",
+    "postleitzahl": 10627,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385055.71712273,
+    5818869.9416144,
+    385055.71712273,
+    5818869.9416144
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.90",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394971.45968561,
+     5823196.54930233
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 90,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Antonplatz (Max-Steinke-Str./Kino Toni)",
+    "postleitzahl": 13088,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394971.45968561,
+    5823196.54930233,
+    394971.45968561,
+    5823196.54930233
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.91",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392191.77857513,
+     5823277.37456566
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 91,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Rhinower Str./ Kopenhagener Str.",
+    "postleitzahl": 10437,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392191.77857513,
+    5823277.37456566,
+    392191.77857513,
+    5823277.37456566
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.92",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391081.95016664,
+     5816638.83739016
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 92,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Marheinekeplatz (vor Eingang Markthalle, nahe Springbrunnen)",
+    "postleitzahl": 10961,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391081.95016664,
+    5816638.83739016,
+    391081.95016664,
+    5816638.83739016
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.93",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385323.3884978,
+     5811647.48100867
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 93,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Ludwig-Beck-Platz",
+    "postleitzahl": 12203,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385323.3884978,
+    5811647.48100867,
+    385323.3884978,
+    5811647.48100867
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.94",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     381567.94869412,
+     5810898.76404468
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 94,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Sderotplatz",
+    "postleitzahl": 14163,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    381567.94869412,
+    5810898.76404468,
+    381567.94869412,
+    5810898.76404468
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.95",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385905.87285092,
+     5816794.61354785
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 95,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Leon-Jessel-Platz",
+    "postleitzahl": 10717,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385905.87285092,
+    5816794.61354785,
+    385905.87285092,
+    5816794.61354785
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.96",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     375994.91926255,
+     5820599.31037791
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 96,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Leubnitzer Weg (Pankeingang)",
+    "postleitzahl": 13593,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    375994.91926255,
+    5820599.31037791,
+    375994.91926255,
+    5820599.31037791
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.97",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393911.04436694,
+     5814694.50687758
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 97,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Körnerpark (Jonasstr.)",
+    "postleitzahl": 12053,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393911.04436694,
+    5814694.50687758,
+    393911.04436694,
+    5814694.50687758
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.98",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393867.39813145,
+     5814467.34084766
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 98,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Schierker Platz",
+    "postleitzahl": 12051,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393867.39813145,
+    5814467.34084766,
+    393867.39813145,
+    5814467.34084766
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.99",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393728.22346391,
+     5814445.20560027
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 99,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Ilsestr./ Nougatstr. ",
+    "postleitzahl": 12051,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393728.22346391,
+    5814445.20560027,
+    393728.22346391,
+    5814445.20560027
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385988.5043241,
+     5813164.41968732
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 100,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Herrmann-Ehlers-Platz (Seite Albrechtstr.)",
+    "postleitzahl": 12165,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385988.5043241,
+    5813164.41968732,
+    385988.5043241,
+    5813164.41968732
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386173.00670029,
+     5813668.90602193
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 101,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Franz-Amrehn-Platz",
+    "postleitzahl": 12163,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386173.00670029,
+    5813668.90602193,
+    386173.00670029,
+    5813668.90602193
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396751.44369808,
+     5819860.44097024
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 102,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Stadtpark/ Eingang Kielblockstr.",
+    "postleitzahl": 10367,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396751.44369808,
+    5819860.44097024,
+    396751.44369808,
+    5819860.44097024
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393425.23991514,
+     5819891.63023954
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 103,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "nahe Strausberger Platz 9",
+    "postleitzahl": 10243,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393425.23991514,
+    5819891.63023954,
+    393425.23991514,
+    5819891.63023954
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.104",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394057.14330465,
+     5819776.10526097
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 104,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "nahe Karl-Marx-Allee 73/ 75",
+    "postleitzahl": 10243,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394057.14330465,
+    5819776.10526097,
+    394057.14330465,
+    5819776.10526097
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.105",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394480.15499083,
+     5819702.65764965
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 105,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "nahe Karl-Marx-Allee 105 (U-Weberwiese, Rosengarten)",
+    "postleitzahl": 10243,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394480.15499083,
+    5819702.65764965,
+    394480.15499083,
+    5819702.65764965
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.106",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395981.70943126,
+     5819991.56114977
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 106,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Eldenaer Str./ Samariterstr.",
+    "postleitzahl": 10247,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    395981.70943126,
+    5819991.56114977,
+    395981.70943126,
+    5819991.56114977
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.107",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395960.62820018,
+     5819663.75489473
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 107,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Schreinerstr. 48",
+    "postleitzahl": 10247,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    395960.62820018,
+    5819663.75489473,
+    395960.62820018,
+    5819663.75489473
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.108",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394335.15325215,
+     5819576.48345663
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 108,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Marchlewskistr./ Hildegard-Jadamowitzstr. (Weberwiese)",
+    "postleitzahl": 10243,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394335.15325215,
+    5819576.48345663,
+    394335.15325215,
+    5819576.48345663
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.109",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391895.31390688,
+     5816673.35819736
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 109,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "U-Bhf Südstern/ nahe Körtestr. 38",
+    "postleitzahl": 10961,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391895.31390688,
+    5816673.35819736,
+    391895.31390688,
+    5816673.35819736
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.110",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394025.52863075,
+     5816624.40412398
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 110,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Lohmühlenbrücke/ Maybachufer",
+    "postleitzahl": 12045,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394025.52863075,
+    5816624.40412398,
+    394025.52863075,
+    5816624.40412398
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.111",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392843.06198118,
+     5815220.89859136
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 111,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Herrfurthplatz",
+    "postleitzahl": 12053,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392843.06198118,
+    5815220.89859136,
+    392843.06198118,
+    5815220.89859136
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.112",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390993.22478433,
+     5824032.79781064
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 112,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Grüntaler Str. 34 (nahe Bornholmer Str.)",
+    "postleitzahl": 13359,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390993.22478433,
+    5824032.79781064,
+    390993.22478433,
+    5824032.79781064
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.113",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389319.86138863,
+     5823682.7937981
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 113,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Nauener Platz (nahe Spielplatz)",
+    "postleitzahl": 13347,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    389319.86138863,
+    5823682.7937981,
+    389319.86138863,
+    5823682.7937981
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.114",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389400.90695814,
+     5822845.0376995
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 114,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Nettelbeckplatz",
+    "postleitzahl": 13347,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    389400.90695814,
+    5822845.0376995,
+    389400.90695814,
+    5822845.0376995
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.115",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388791.36107695,
+     5823556.12644453
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 115,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Utrechter Str./ Malplaquetstr.",
+    "postleitzahl": 13347,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388791.36107695,
+    5823556.12644453,
+    388791.36107695,
+    5823556.12644453
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.116",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390420.20925271,
+     5814717.15543372
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 116,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Tempelhof-Schöneberg",
+    "standort": "Tempelhofer Feld (in der Nähe vom Eingang Südwest -Tempelhofer Damm)",
+    "postleitzahl": 12101,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390420.20925271,
+    5814717.15543372,
+    390420.20925271,
+    5814717.15543372
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.117",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391823.77043411,
+     5815878.09513927
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 117,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Neukölln",
+    "standort": "Tempelhofer Feld/ Eingang Columbiadamm",
+    "postleitzahl": 10965,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391823.77043411,
+    5815878.09513927,
+    391823.77043411,
+    5815878.09513927
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.118",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397624.91570101,
+     5813319.97408605
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 118,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "Kiefholzstr. (Friedhof Baumschulenweg)",
+    "postleitzahl": 12437,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397624.91570101,
+    5813319.97408605,
+    397624.91570101,
+    5813319.97408605
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.119",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     413052.57499307,
+     5810641.05227449
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 119,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "S-Bhf. Wilhelmshagen, nahe City Toilette",
+    "postleitzahl": 12589,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    413052.57499307,
+    5810641.05227449,
+    413052.57499307,
+    5810641.05227449
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.120",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392722.65624334,
+     5821910.03473265
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 120,
+    "trinkbrunnenart": "alter Brunnen BA",
+    "bezirk": "Pankow",
+    "standort": "Kollwitzstr. 69/ Kollwitzplatz",
+    "postleitzahl": 10405,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392722.65624334,
+    5821910.03473265,
+    392722.65624334,
+    5821910.03473265
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.121",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393016.33510291,
+     5822754.86289433
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 121,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Stargarder Str. 27",
+    "postleitzahl": 10437,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393016.33510291,
+    5822754.86289433,
+    393016.33510291,
+    5822754.86289433
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.122",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389884.66629563,
+     5817497.59754671
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 122,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Deutsches Technikmuseum / Möckernstr. 26",
+    "postleitzahl": 10963,
+    "baujahr": 2019,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    389884.66629563,
+    5817497.59754671,
+    389884.66629563,
+    5817497.59754671
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.123",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385616.82461628,
+     5817920.60655574
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 123,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Olivaer Platz (ggü. Wielandstr.)",
+    "postleitzahl": 10707,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385616.82461628,
+    5817920.60655574,
+    385616.82461628,
+    5817920.60655574
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.124",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390824.371711,
+     5817977.54252669
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 124,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Mehringplatz/ Friedrichstr.",
+    "postleitzahl": 10969,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390824.371711,
+    5817977.54252669,
+    390824.371711,
+    5817977.54252669
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.125",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378339.8452068,
+     5822468.10057363
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 125,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Havelstr./ Reformationsplatz",
+    "postleitzahl": 13597,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    378339.8452068,
+    5822468.10057363,
+    378339.8452068,
+    5822468.10057363
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.126",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398516.4213547,
+     5807326.87851898
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 126,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Waltersdorfer Chaussee 122-124 (nahe Bushaltestelle Narkauer Weg)",
+    "postleitzahl": 12355,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    398516.4213547,
+    5807326.87851898,
+    398516.4213547,
+    5807326.87851898
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.127",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399218.07254023,
+     5825225.71774358
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 127,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Egon-Erwin-Kisch-Str. 106",
+    "postleitzahl": 13059,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    399218.07254023,
+    5825225.71774358,
+    399218.07254023,
+    5825225.71774358
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.128",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399625.0532828,
+     5825148.24650126
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 128,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Vicent-van-Gogh-Str./ Warnitzer Str.",
+    "postleitzahl": 13057,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    399625.0532828,
+    5825148.24650126,
+    399625.0532828,
+    5825148.24650126
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.129",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396748.08444626,
+     5819868.5233674
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 129,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Park Herzberge (Am Stadtpark/ Kielblockstr.)",
+    "postleitzahl": 10315,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396748.08444626,
+    5819868.5233674,
+    396748.08444626,
+    5819868.5233674
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.130",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392351.17778587,
+     5824771.53028207
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 130,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Heinz-Knobloch-Platz (ggü. Samländische Str. 3)",
+    "postleitzahl": 13189,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392351.17778587,
+    5824771.53028207,
+    392351.17778587,
+    5824771.53028207
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.131",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391297.41978038,
+     5825524.7082126
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 131,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Pankow",
+    "standort": " Bürgerpark (Eingang Wilhelm-Kuhr-Str. ggü. Hausnr.78)",
+    "postleitzahl": 13187,
+    "baujahr": 2020,
+    "einschraenkungen": "zur Zeit wegen Reparatur außer Betrieb",
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391297.41978038,
+    5825524.7082126,
+    391297.41978038,
+    5825524.7082126
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.132",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390810.17331062,
+     5818330.8271597
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 132,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Besselstr./ Friedrichstr. (nahe Besselpark)",
+    "postleitzahl": 10969,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390810.17331062,
+    5818330.8271597,
+    390810.17331062,
+    5818330.8271597
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.133",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384945.69700278,
+     5820871.80580074
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 133,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Mierendorffplatz/ Osnabrücker Str.",
+    "postleitzahl": 10589,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    384945.69700278,
+    5820871.80580074,
+    384945.69700278,
+    5820871.80580074
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.134",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391425.24410955,
+     5825760.44602646
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 134,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Bürgerpark (Eingang Heinrich-Mann-Str.)",
+    "postleitzahl": 13156,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391425.24410955,
+    5825760.44602646,
+    391425.24410955,
+    5825760.44602646
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.135",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393526.1416119,
+     5822523.53017513
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 135,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Ernst-Thälmann-Park (Eingang Diesterwegstr.)",
+    "postleitzahl": 13187,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393526.1416119,
+    5822523.53017513,
+    393526.1416119,
+    5822523.53017513
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.136",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     401672.53807323,
+     5810432.84954884
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 136,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "Arndtplatz",
+    "postleitzahl": 12489,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    401672.53807323,
+    5810432.84954884,
+    401672.53807323,
+    5810432.84954884
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.137",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     404096.81579347,
+     5811008.45554688
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 137,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "Volkspark Köpenick (Eingang Pablo-Neruda-Str. 4)",
+    "postleitzahl": 12559,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    404096.81579347,
+    5811008.45554688,
+    404096.81579347,
+    5811008.45554688
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.138",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394636.90452157,
+     5822459.20745993
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 138,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Thomas-Mann-Str. 37",
+    "postleitzahl": 10409,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394636.90452157,
+    5822459.20745993,
+    394636.90452157,
+    5822459.20745993
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.139",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394211.55659262,
+     5820749.4194802
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 139,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Margarete-Sommer- Str./ Virchowstr. (nahe Volkspark Friedrichshain)",
+    "postleitzahl": 10249,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394211.55659262,
+    5820749.4194802,
+    394211.55659262,
+    5820749.4194802
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.140",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398965.94808853,
+     5825673.33607896
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 140,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Park Rostocker Str. (ggü. Hausnr. 42-46)",
+    "postleitzahl": 13059,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    398965.94808853,
+    5825673.33607896,
+    398965.94808853,
+    5825673.33607896
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.141",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     380392.85316281,
+     5811702.66065522
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 141,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Fischerhüttenstr. 68/ Argentinische Allee",
+    "postleitzahl": 14163,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    380392.85316281,
+    5811702.66065522,
+    380392.85316281,
+    5811702.66065522
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.142",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402821.20709784,
+     5825394.22790066
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 142,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Ahrensfelder Platz/ Havemannstr.",
+    "postleitzahl": 12689,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    402821.20709784,
+    5825394.22790066,
+    402821.20709784,
+    5825394.22790066
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.143",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393129.1763922,
+     5821696.39551702
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 143,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Marienburger Str. 41-46 (Spielplatz)",
+    "postleitzahl": 10405,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393129.1763922,
+    5821696.39551702,
+    393129.1763922,
+    5821696.39551702
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.144",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392892.96389777,
+     5823611.49040402
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 144,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Lewaldstr./ Kuglerstr. ",
+    "postleitzahl": 10439,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392892.96389777,
+    5823611.49040402,
+    392892.96389777,
+    5823611.49040402
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.145",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387376.05494624,
+     5811156.64772944
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 145,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Hanna-Renate-Laurien Platz (neben Wall Toilette)",
+    "postleitzahl": 12247,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    387376.05494624,
+    5811156.64772944,
+    387376.05494624,
+    5811156.64772944
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.146",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388467.81133668,
+     5829058.92898711
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 146,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Reinickendorf",
+    "standort": "Senftenberger Ring/ Packereigraben",
+    "postleitzahl": 13435,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388467.81133668,
+    5829058.92898711,
+    388467.81133668,
+    5829058.92898711
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.147",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388870.04151219,
+     5825949.17546701
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 147,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Reinickendorf",
+    "standort": "U- Bhf. Residenzstr.",
+    "postleitzahl": 13409,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388870.04151219,
+    5825949.17546701,
+    388870.04151219,
+    5825949.17546701
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.148",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392967.89218664,
+     5822031.85355902
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 148,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Sredzkistr./ Rykestr. (vor Spielplatz)",
+    "postleitzahl": 10405,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392967.89218664,
+    5822031.85355902,
+    392967.89218664,
+    5822031.85355902
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.149",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387360.42785369,
+     5821611.19819354
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 149,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Bremer Str./ Birkenstr.",
+    "postleitzahl": 10551,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    387360.42785369,
+    5821611.19819354,
+    387360.42785369,
+    5821611.19819354
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.150",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     403063.69948727,
+     5823046.32963853
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 150,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Schönagelstr. 68",
+    "postleitzahl": 12685,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    403063.69948727,
+    5823046.32963853,
+    403063.69948727,
+    5823046.32963853
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.151",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402138.31194011,
+     5822816.06610854
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 151,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Victor-Klemperer-Platz (nahe Marzahner Promenade)",
+    "postleitzahl": 12679,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    402138.31194011,
+    5822816.06610854,
+    402138.31194011,
+    5822816.06610854
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.152",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     404063.53385707,
+     5820635.82912099
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 152,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Kummerower Ring 42-44",
+    "postleitzahl": 12619,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    404063.53385707,
+    5820635.82912099,
+    404063.53385707,
+    5820635.82912099
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.153",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394503.44692782,
+     5815961.48136303
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 153,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Wildenbruchpark (Eingang Innstr./ Weigandufer)",
+    "postleitzahl": 12045,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394503.44692782,
+    5815961.48136303,
+    394503.44692782,
+    5815961.48136303
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.154",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396988.7869563,
+     5818122.16542183
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 154,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Türrschmidtstr./ Kaskelstr.",
+    "postleitzahl": 10317,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396988.7869563,
+    5818122.16542183,
+    396988.7869563,
+    5818122.16542183
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.155",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397260.94197995,
+     5818990.26599863
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 155,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Harnackstr. (vor Spielplatz)",
+    "postleitzahl": 10365,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397260.94197995,
+    5818990.26599863,
+    397260.94197995,
+    5818990.26599863
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.156",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397942.47804807,
+     5818106.77360045
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 156,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Münsterlandstr./ Wönnichstr. (Münsterlandplatz)",
+    "postleitzahl": 10317,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397942.47804807,
+    5818106.77360045,
+    397942.47804807,
+    5818106.77360045
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.157",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398897.7872741,
+     5816803.69616222
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 157,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Mellenseestr./ Quartierspark",
+    "postleitzahl": 10314,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    398897.7872741,
+    5816803.69616222,
+    398897.7872741,
+    5816803.69616222
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.158",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394637.73552227,
+     5815767.87273342
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 158,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Trusepark (Roseggerstr.)",
+    "postleitzahl": 12059,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394637.73552227,
+    5815767.87273342,
+    394637.73552227,
+    5815767.87273342
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.159",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378505.45411946,
+     5824332.84028496
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 159,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Spandau",
+    "standort": "Streitstr./ Hohenzollernring (Maselakepark)",
+    "postleitzahl": 13587,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    378505.45411946,
+    5824332.84028496,
+    378505.45411946,
+    5824332.84028496
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.160",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378392.58084291,
+     5822919.06282634
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 160,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Wröhmännerpark (ggü. Neuendorfer Str. 99)",
+    "postleitzahl": 13585,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    378392.58084291,
+    5822919.06282634,
+    378392.58084291,
+    5822919.06282634
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.161",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     376481.29442635,
+     5823798.49208448
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 161,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Westerwaldstr. 9a (Am Falkenhagener Feld)",
+    "postleitzahl": 13589,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    376481.29442635,
+    5823798.49208448,
+    376481.29442635,
+    5823798.49208448
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.162",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393692.34317301,
+     5823390.86538763
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 162,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Ostseestr. 8 (Spielplatz)",
+    "postleitzahl": 10409,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393692.34317301,
+    5823390.86538763,
+    393692.34317301,
+    5823390.86538763
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.163",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384704.90240714,
+     5818576.83441738
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 163,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Stuttgarter Platz 15-17 (Grünfläche)",
+    "postleitzahl": 10627,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    384704.90240714,
+    5818576.83441738,
+    384704.90240714,
+    5818576.83441738
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.164",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395169.81849116,
+     5818255.32017255
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 164,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Am Rudolfplatz/ Danneckerstr.",
+    "postleitzahl": 10245,
+    "baujahr": 2020,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    395169.81849116,
+    5818255.32017255,
+    395169.81849116,
+    5818255.32017255
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.165",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388838.04551065,
+     5822547.54731367
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 165,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Sparrplatz",
+    "postleitzahl": 13353,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388838.04551065,
+    5822547.54731367,
+    388838.04551065,
+    5822547.54731367
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.166",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388993.4155823,
+     5823349.01009423
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 166,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Mitte",
+    "standort": "Schulstr./ Prinz-Eugen-Str. (Leopoldplatz)",
+    "postleitzahl": 13347,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388993.4155823,
+    5823349.01009423,
+    388993.4155823,
+    5823349.01009423
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.167",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397957.38831006,
+     5822388.7322884
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 167,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Große-Leege-Str./ Wriezenerstr. (Grünfläche)",
+    "postleitzahl": 13055,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397957.38831006,
+    5822388.7322884,
+    397957.38831006,
+    5822388.7322884
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.168",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397194.2373085,
+     5821681.54768101
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 168,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Altenhoferstr. (ggü. Landsberger Allee 225)",
+    "postleitzahl": 13055,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397194.2373085,
+    5821681.54768101,
+    397194.2373085,
+    5821681.54768101
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.169",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398161.97541213,
+     5821657.20142308
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 169,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Werneuchener str./Genslerstr.",
+    "postleitzahl": 13055,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    398161.97541213,
+    5821657.20142308,
+    398161.97541213,
+    5821657.20142308
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.170",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396575.45665865,
+     5820655.18786215
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 170,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Paul-Junius-Str. (vor Nr. 50)",
+    "postleitzahl": 10369,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396575.45665865,
+    5820655.18786215,
+    396575.45665865,
+    5820655.18786215
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.171",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391806.58361226,
+     5817623.38083742
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 171,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Prinzenstr./ Gitschiner Str. (vor Prinzenbad)",
+    "postleitzahl": 10969,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391806.58361226,
+    5817623.38083742,
+    391806.58361226,
+    5817623.38083742
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.172",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402018.11139258,
+     5824008.04556953
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 172,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Mehrower Allee 2 (Vorplatz S Bhf. Mehrower Allee)",
+    "postleitzahl": 12687,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    402018.11139258,
+    5824008.04556953,
+    402018.11139258,
+    5824008.04556953
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.173",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     400913.47263228,
+     5821654.58539963
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 173,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": "Martha-Arendsee-Str. 15 (hinter Viktor Klemperer Kolleg)",
+    "postleitzahl": 12681,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    400913.47263228,
+    5821654.58539963,
+    400913.47263228,
+    5821654.58539963
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.174",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392589.1146015,
+     5815216.10424842
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 174,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Neukölln",
+    "standort": "Oderstr./ Herfurthstr. (Tempelhofer Feld)",
+    "postleitzahl": 12049,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392589.1146015,
+    5815216.10424842,
+    392589.1146015,
+    5815216.10424842
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.175",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392684.95395591,
+     5814596.54620167
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 175,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Neukölln",
+    "standort": "Oderstr. Süd (Tempelhofer Feld)",
+    "postleitzahl": 12101,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392684.95395591,
+    5814596.54620167,
+    392684.95395591,
+    5814596.54620167
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.176",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     379171.24193744,
+     5824754.15102177
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 176,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Spandau",
+    "standort": "Hugo-Cassirer-Str. (Calisthenics Park)",
+    "postleitzahl": 13587,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    379171.24193744,
+    5824754.15102177,
+    379171.24193744,
+    5824754.15102177
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.177",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     377842.09201743,
+     5824314.86448076
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 177,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Fehrbelliner Tor/ Hohenzollernring",
+    "postleitzahl": 13585,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    377842.09201743,
+    5824314.86448076,
+    377842.09201743,
+    5824314.86448076
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.178",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391131.14841933,
+     5805237.76759008
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 178,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Tempelhof-Schöneberg",
+    "standort": "Bahnhofstr. 44 (nahe Lichtenrader Graben)",
+    "postleitzahl": 12305,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391131.14841933,
+    5805237.76759008,
+    391131.14841933,
+    5805237.76759008
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.179",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396935.68506007,
+     5816539.33426045
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 179,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Tunnelstr.1/ Alt-Stralau",
+    "postleitzahl": 10245,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396935.68506007,
+    5816539.33426045,
+    396935.68506007,
+    5816539.33426045
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.180",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392398.72832285,
+     5817271.51370885
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 180,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Planufer (nahe Admiralbrücke)",
+    "postleitzahl": 10967,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    392398.72832285,
+    5817271.51370885,
+    392398.72832285,
+    5817271.51370885
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.181",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396499.03143726,
+     5820796.1156367
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 181,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Fennpfuhlpark Süd (ggü. Paul-Junius-Str.)",
+    "postleitzahl": 10369,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396499.03143726,
+    5820796.1156367,
+    396499.03143726,
+    5820796.1156367
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.182",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396769.24465914,
+     5819423.21225039
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 182,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Rathauspark (Seite Möllendorfstr.)",
+    "postleitzahl": 10369,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396769.24465914,
+    5819423.21225039,
+    396769.24465914,
+    5819423.21225039
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.183",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     377893.99614159,
+     5821343.39996177
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 183,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Schifffahrtsufer/ Ziegelhof",
+    "postleitzahl": 13581,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    377893.99614159,
+    5821343.39996177,
+    377893.99614159,
+    5821343.39996177
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.184",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385287.83229125,
+     5829326.22657451
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 184,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Reinickendorf",
+    "standort": "Waidmannsluster Damm (Steinbergpark)",
+    "postleitzahl": 13437,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385287.83229125,
+    5829326.22657451,
+    385287.83229125,
+    5829326.22657451
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.185",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388265.07444733,
+     5823073.25961067
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 185,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Mitte",
+    "standort": "Zeppelinplatz (Eingang Ostender Str.)",
+    "postleitzahl": 13353,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388265.07444733,
+    5823073.25961067,
+    388265.07444733,
+    5823073.25961067
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.186",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388295.52165969,
+     5822362.38077563
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 186,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Mitte",
+    "standort": "Pekinger Platz (Nordufer/ Torfstr.)",
+    "postleitzahl": 13353,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388295.52165969,
+    5822362.38077563,
+    388295.52165969,
+    5822362.38077563
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.187",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393532.40892542,
+     5817860.21349357
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 187,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Lausitzer Platz (ggü. Haus Nr. 10/11)",
+    "postleitzahl": 10997,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393532.40892542,
+    5817860.21349357,
+    393532.40892542,
+    5817860.21349357
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.188",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393467.43492719,
+     5817901.46152135
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 188,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Lausitzer Platz (ggü. Haus Nr. 14/15)",
+    "postleitzahl": 10997,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393467.43492719,
+    5817901.46152135,
+    393467.43492719,
+    5817901.46152135
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.189",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391772.63879905,
+     5817494.71697252
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 189,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Böcklerpark (Skaterplatz/ Eingang Prinzenstr.) ",
+    "postleitzahl": 10969,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391772.63879905,
+    5817494.71697252,
+    391772.63879905,
+    5817494.71697252
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.190",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391635.68180068,
+     5822646.70448822
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 190,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Pankow",
+    "standort": "Mauerpark I (neben Skaterpark/ Eingang Bernauer Str.)",
+    "postleitzahl": 10437,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391635.68180068,
+    5822646.70448822,
+    391635.68180068,
+    5822646.70448822
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.191",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397784.69074778,
+     5823081.77587165
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 191,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Weg zum Obersee neben Käthestr. 6 ",
+    "postleitzahl": 13053,
+    "baujahr": 2021,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397784.69074778,
+    5823081.77587165,
+    397784.69074778,
+    5823081.77587165
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.192",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397736.40724226,
+     5822877.93344324
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 192,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Waldowstr./ Lindenweg (Spielplatz)",
+    "postleitzahl": 13053,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397736.40724226,
+    5822877.93344324,
+    397736.40724226,
+    5822877.93344324
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.193",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395162.68051635,
+     5822936.963514
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 193,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Mahlerstr. 30 (Spielplatz)",
+    "postleitzahl": 13088,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    395162.68051635,
+    5822936.963514,
+    395162.68051635,
+    5822936.963514
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.194",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396336.3607969,
+     5819475.08245228
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 194,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Waldeyerstr. (ggü. Haus Nr. 7)",
+    "postleitzahl": 10247,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396336.3607969,
+    5819475.08245228,
+    396336.3607969,
+    5819475.08245228
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.195",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388991.23851334,
+     5816550.08054289
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 195,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Tempelhof-Schöneberg",
+    "standort": "Hohenfriedbergstr. 25 (nahe Spielplatz)",
+    "postleitzahl": 10829,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388991.23851334,
+    5816550.08054289,
+    388991.23851334,
+    5816550.08054289
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.196",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388659.09896991,
+     5816261.50163793
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 196,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Tempelhof-Schöneberg",
+    "standort": "Gotenstr. 83 (Spielplatz)",
+    "postleitzahl": 10829,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388659.09896991,
+    5816261.50163793,
+    388659.09896991,
+    5816261.50163793
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.197",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387835.56538959,
+     5816310.42631993
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 197,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Tempelhof-Schöneberg",
+    "standort": "Heinrich-Lassen-Park Eingang Belziger Str. (ggü. Gothaerstr.)",
+    "postleitzahl": 10823,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    387835.56538959,
+    5816310.42631993,
+    387835.56538959,
+    5816310.42631993
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.199",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     377422.53978795,
+     5820448.18311389
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 199,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Spandau",
+    "standort": "Földerichplatz (vor der Grundschule, nahe Spielplatz)",
+    "postleitzahl": 13595,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    377422.53978795,
+    5820448.18311389,
+    377422.53978795,
+    5820448.18311389
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396929.56282072,
+     5807976.42594659
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 200,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "ggü. Groß-Ziethener-Chaussee 86 (Eingang Spielplatz)",
+    "postleitzahl": 12355,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    396929.56282072,
+    5807976.42594659,
+    396929.56282072,
+    5807976.42594659
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.201",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391784.19043991,
+     5818193.16036727
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 201,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Lobeckstr./ Ritterstr. (Park Eingang Jakobikirchstr.)",
+    "postleitzahl": 10969,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391784.19043991,
+    5818193.16036727,
+    391784.19043991,
+    5818193.16036727
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.202",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389275.69477601,
+     5817078.00198288
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 202,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Tempelhof-Schöneberg",
+    "standort": "Maximilian Kraft Platz (Yorkstr./Katzlerstr.)",
+    "postleitzahl": 10965,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    389275.69477601,
+    5817078.00198288,
+    389275.69477601,
+    5817078.00198288
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.203",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     400457.85834858,
+     5813686.8579675
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 203,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "Volkspark Wuhlheide (verlängerte Rathenaustr./Eichgestell)",
+    "postleitzahl": 12459,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    400457.85834858,
+    5813686.8579675,
+    400457.85834858,
+    5813686.8579675
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.204",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391525.59915538,
+     5822739.72259681
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 204,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Pankow",
+    "standort": "Mauerpark II (Spielplatz)",
+    "postleitzahl": 10437,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391525.59915538,
+    5822739.72259681,
+    391525.59915538,
+    5822739.72259681
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.205",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397468.93740754,
+     5819427.32186619
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 205,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Roedeliusplatz",
+    "postleitzahl": 10365,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397468.93740754,
+    5819427.32186619,
+    397468.93740754,
+    5819427.32186619
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.206",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     383313.53120532,
+     5822141.44464755
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 206,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Halemweg (ggü. Eingang Popitzweg)",
+    "postleitzahl": 13627,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    383313.53120532,
+    5822141.44464755,
+    383313.53120532,
+    5822141.44464755
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.207",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398592.27644548,
+     5817032.87977198
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 207,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Dolgenseestr. vor Nr. 60",
+    "postleitzahl": 10319,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    398592.27644548,
+    5817032.87977198,
+    398592.27644548,
+    5817032.87977198
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.208",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378627.18377508,
+     5811496.36861964
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 208,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Am Schlachtensee/Paul-Ernst-Park (ggü. S-Bhf.)",
+    "postleitzahl": 14129,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    378627.18377508,
+    5811496.36861964,
+    378627.18377508,
+    5811496.36861964
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.209",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399617.05353192,
+     5817417.92172709
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 209,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Heinrich-Dathe-Platz (ggü. Nr.3)",
+    "postleitzahl": 10319,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    399617.05353192,
+    5817417.92172709,
+    399617.05353192,
+    5817417.92172709
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.210",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393004.02295329,
+     5817736.07682274
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 210,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "standort": "Skalitzerstr. 99-116 (Skalitzer Park)",
+    "postleitzahl": 10999,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393004.02295329,
+    5817736.07682274,
+    393004.02295329,
+    5817736.07682274
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.211",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388859.13095708,
+     5823302.53976129
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 211,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Mitte",
+    "standort": "Leopoldplatz (nahe Turinerstr.)",
+    "postleitzahl": 13347,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    388859.13095708,
+    5823302.53976129,
+    388859.13095708,
+    5823302.53976129
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.212",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391872.82662551,
+     5819452.40089087
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 212,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Fischerinsel (Eingang Mühlendamm)",
+    "postleitzahl": 10117,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    391872.82662551,
+    5819452.40089087,
+    391872.82662551,
+    5819452.40089087
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.213",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393860.80497851,
+     5813681.78413188
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 213,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Neukölln",
+    "standort": "Bendastr. 11b (Zugang Carl-Weder-Park)",
+    "postleitzahl": 12051,
+    "baujahr": 2022,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    393860.80497851,
+    5813681.78413188,
+    393860.80497851,
+    5813681.78413188
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.214",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386844.05098029,
+     5817236.90538053
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 214,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Prager Platz (neben Prager Str. 1)",
+    "postleitzahl": 10779,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386844.05098029,
+    5817236.90538053,
+    386844.05098029,
+    5817236.90538053
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.215",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     383647.29774735,
+     5818769.42494137
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 215,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Herbartstr./ Neue Kantstr.",
+    "postleitzahl": 14057,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    383647.29774735,
+    5818769.42494137,
+    383647.29774735,
+    5818769.42494137
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.216",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384024.44982901,
+     5819157.42617945
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 216,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Wundtstr./ Kaiserdamm (Eingang Lietzenseepark)",
+    "postleitzahl": 14057,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    384024.44982901,
+    5819157.42617945,
+    384024.44982901,
+    5819157.42617945
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.217",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     382166.2008124,
+     5822716.45160347
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 217,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Siemenspark (Eingang Rohrdamm)",
+    "postleitzahl": 13629,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    382166.2008124,
+    5822716.45160347,
+    382166.2008124,
+    5822716.45160347
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.218",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     376991.59237655,
+     5820299.17883613
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 218,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Spandau",
+    "standort": "Gatower Str. 19 (Eingang Kombibad)",
+    "postleitzahl": 13595,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    376991.59237655,
+    5820299.17883613,
+    376991.59237655,
+    5820299.17883613
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.219",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389667.31214634,
+     5818826.68376548
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 219,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Alte Potsdamer Str. (ggü. Nr. 9)",
+    "postleitzahl": 10785,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    389667.31214634,
+    5818826.68376548,
+    389667.31214634,
+    5818826.68376548
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.220",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386987.54469105,
+     5819909.08718034
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 220,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Wullenwebersteg/ Wullenweberstr.",
+    "postleitzahl": 10555,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386987.54469105,
+    5819909.08718034,
+    386987.54469105,
+    5819909.08718034
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.221",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385177.63678668,
+     5815022.89244135
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 221,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Eberbacher Str. /Binger Str.",
+    "postleitzahl": 14197,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    385177.63678668,
+    5815022.89244135,
+    385177.63678668,
+    5815022.89244135
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.222",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384582.96768976,
+     5819710.43716023
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 222,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Otto-Grüneberg-Weg/ Hebbelstr.",
+    "postleitzahl": 10585,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    384582.96768976,
+    5819710.43716023,
+    384582.96768976,
+    5819710.43716023
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.223",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387766.38424595,
+     5814331.59112629
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 223,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Tempelhof-Schöneberg",
+    "standort": "Grazer Platz (Grazer Damm ggü. Nr.147)",
+    "postleitzahl": 12157,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    387766.38424595,
+    5814331.59112629,
+    387766.38424595,
+    5814331.59112629
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.224",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387821.15487024,
+     5813121.08218709
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 224,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Munsterdamm 80 (vor dem Sommerbad)",
+    "postleitzahl": 12169,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    387821.15487024,
+    5813121.08218709,
+    387821.15487024,
+    5813121.08218709
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.225",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     404503.25105024,
+     5822011.94617571
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 225,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Marzahn-Hellersdorf",
+    "standort": " Alte Hellersdorfer Str. /Gut Hellersdorf",
+    "postleitzahl": 12629,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    404503.25105024,
+    5822011.94617571,
+    404503.25105024,
+    5822011.94617571
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.226",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397706.29834809,
+     5815745.97160764
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 226,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "Am Eierhäuschen - Spreepark",
+    "postleitzahl": 12437,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397706.29834809,
+    5815745.97160764,
+    397706.29834809,
+    5815745.97160764
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.227",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397580.67407695,
+     5822211.00048034
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 227,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Küstriner Str. 11 (ggü. Ehrenmal)",
+    "postleitzahl": 13055,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397580.67407695,
+    5822211.00048034,
+    397580.67407695,
+    5822211.00048034
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.228",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399720.7328071,
+     5806911.84772288
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 228,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Treptow-Köpenick",
+    "standort": "Quartiersplatz Kosmosviertel (Schönefelder Ch. 215)",
+    "postleitzahl": 12524,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    399720.7328071,
+    5806911.84772288,
+    399720.7328071,
+    5806911.84772288
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.229",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390144.81446761,
+     5813798.38760194
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 229,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Tempelhof-Schöneberg",
+    "standort": "Lehnepark (Parkstr.)",
+    "postleitzahl": 12103,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390144.81446761,
+    5813798.38760194,
+    390144.81446761,
+    5813798.38760194
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.230",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397608.4917796,
+     5830859.30009561
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 230,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Pankow",
+    "standort": "Achillesstr./ Bucher Chaussee",
+    "postleitzahl": 13125,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    397608.4917796,
+    5830859.30009561,
+    397608.4917796,
+    5830859.30009561
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.231",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395746.71483221,
+     5823629.29021403
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 231,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Pankow",
+    "standort": "Park am Weissen See (Eingang Berliner Allee 125)",
+    "postleitzahl": 13086,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    395746.71483221,
+    5823629.29021403,
+    395746.71483221,
+    5823629.29021403
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.232",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387115.66073443,
+     5820554.78187876
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 232,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Mitte",
+    "standort": "Elberfelder Str./Essener Str.",
+    "postleitzahl": 10555,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    387115.66073443,
+    5820554.78187876,
+    387115.66073443,
+    5820554.78187876
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.233",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398589.30255689,
+     5826230.14949254
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 233,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Hagenower Ring (ggü. Nr. 9 Grünfläche)",
+    "postleitzahl": 13059,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    398589.30255689,
+    5826230.14949254,
+    398589.30255689,
+    5826230.14949254
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.234",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398606.95834435,
+     5825689.11402036
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 234,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Lichtenberg",
+    "standort": "Wustrower Str./ Ribnitzer Str. 1",
+    "postleitzahl": 13051,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    398606.95834435,
+    5825689.11402036,
+    398606.95834435,
+    5825689.11402036
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.235",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     380666.87919479,
+     5820131.56919064
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 235,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Hanns-Braun-Str./Gutsmutsweg am (Olympiapark)",
+    "postleitzahl": 14053,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    380666.87919479,
+    5820131.56919064,
+    380666.87919479,
+    5820131.56919064
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.236",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     380818.22587022,
+     5819700.21570799
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 236,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Gutsmuthsweg (Toilettenhaus Block 79)",
+    "postleitzahl": 14053,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    380818.22587022,
+    5819700.21570799,
+    380818.22587022,
+    5819700.21570799
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.237",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     380598.18434989,
+     5819443.94337781
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 237,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Coubertinplatz/ Trakehner Allee (vor Wall-Toilette)",
+    "postleitzahl": 14053,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    380598.18434989,
+    5819443.94337781,
+    380598.18434989,
+    5819443.94337781
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.238",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386065.10128866,
+     5816227.61216854
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 238,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "standort": "Uhlandstr./ Str. am Schoelerpark",
+    "postleitzahl": 10715,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    386065.10128866,
+    5816227.61216854,
+    386065.10128866,
+    5816227.61216854
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.239",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394045.45508768,
+     5822785.54899283
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 239,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Pankow",
+    "standort": "Gertrude-Classen-Platz/ Naugarder Str.",
+    "postleitzahl": 10409,
+    "baujahr": 2023,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    394045.45508768,
+    5822785.54899283,
+    394045.45508768,
+    5822785.54899283
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.240",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     379722.83378832,
+     5812242.28413308
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 240,
+    "trinkbrunnenart": "Bituma",
+    "bezirk": "Steglitz-Zehlendorf",
+    "standort": "Fischerhüttenstr./ Elvirastr.",
+    "postleitzahl": 14163,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    379722.83378832,
+    5812242.28413308,
+    379722.83378832,
+    5812242.28413308
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.241",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390094.1411875,
+     5824663.61127099
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 241,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Soldiner Str./ Holzstr.",
+    "postleitzahl": 13359,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390094.1411875,
+    5824663.61127099,
+    390094.1411875,
+    5824663.61127099
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.242",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390089.53021461,
+     5824373.94688019
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 242,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Koloniestr. 133",
+    "postleitzahl": 13357,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390089.53021461,
+    5824373.94688019,
+    390089.53021461,
+    5824373.94688019
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "trinkwasserbrunnen.243",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390391.92054167,
+     5824500.13747226
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "nummer": 243,
+    "trinkbrunnenart": "Kaiser",
+    "bezirk": "Mitte",
+    "standort": "Soldiner Str. (neben Nr. 76)",
+    "postleitzahl": 13359,
+    "baujahr": 2024,
+    "einschraenkungen": null,
+    "informationen": "Betriebszeit: Mai bis Oktober, Link: https://www.bwb.de/de/trinkbrunnen.php  "
+   },
+   "bbox": [
+    390391.92054167,
+    5824500.13747226,
+    390391.92054167,
+    5824500.13747226
+   ]
+  }
+ ],
+ "totalFeatures": 242,
+ "numberMatched": 242,
+ "numberReturned": 242,
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::25833"
+  }
+ },
+ "bbox": [
+  375994.91926255,
+  5805237.76759008,
+  413052.57499307,
+  5832973.79176767
+ ]
+}

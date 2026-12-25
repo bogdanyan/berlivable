@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+  <section class="card card-narrow">
+    <h1>{{ title }}</h1>
+    {# The message is either ours or the contract's status table — never framework internals or
+       exception text (see `app.core.errors`), so it is safe to show an operator. #}
+    <p>{{ message }}</p>
+    <p class="muted">Status {{ status_code }}.</p>
+    <p><a href="{{ dashboard_path }}">Back to the dashboard</a></p>
+  </section>
+{% endblock %}

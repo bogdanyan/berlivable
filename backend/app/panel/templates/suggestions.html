@@ -1,0 +1,68 @@
+{# The review queue. Read-only: every decision is made on the detail page.
+
+   Every link here is a GET built from server-side literals — the status filter comes from
+   `_STATUS_CHOICES`, the page number from an int — so no user text is ever rendered into an
+   href. Suggestion *names* are user text and appear only as escaped element content. #}
+{% extends "base.html" %}
+{% block title %}Queue{% endblock %}
+{% block main_class %}content-wide{% endblock %}
+
+{% block content %}
+  <h1>Moderation queue</h1>
+  <p class="muted">{{ total }} suggestion{{ '' if total == 1 else 's' }} matching this filter.</p>
+
+  <nav class="filters">
+    {% for choice in status_choices %}
+      {% if choice == status %}
+        <span class="filter is-active">{{ choice }}</span>
+      {% else %}
+        <a class="filter" href="{{ suggestions_path }}?status={{ choice }}">{{ choice }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  {% if rows %}
+    <table class="grid">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Type</th>
+          <th>Name</th>
+          <th>Point</th>
+          <th>Submitter</th>
+          <th>Submitted</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.suggestion_type }}</td>
+            <td>{{ row.name or '—' }}</td>
+            <td>{{ row.target_point_id or '—' }}</td>
+            <td>{{ row.username }}</td>
+            <td class="muted">{{ row.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td><span class="badge badge-{{ row.status|lower }}">{{ row.status }}</span></td>
+            <td>
+              <a href="{{ suggestions_path }}/{{ row.id }}?status={{ status }}">Review</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <nav class="pager">
+      {% if page > 1 %}
+        <a href="{{ suggestions_path }}?status={{ status }}&amp;page={{ page - 1 }}">← Newer</a>
+      {% endif %}
+      <span class="muted">Page {{ page }} of {{ page_count }}</span>
+      {% if page < page_count %}
+        <a href="{{ suggestions_path }}?status={{ status }}&amp;page={{ page + 1 }}">Older →</a>
+      {% endif %}
+    </nav>
+  {% else %}
+    <p class="empty">Nothing to review here.</p>
+  {% endif %}
+{% endblock %}

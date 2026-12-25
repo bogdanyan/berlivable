@@ -1,0 +1,80 @@
+@README.md
+
+# Rules for changing the backend
+
+How the API behaves is in `docs/API.md`. This file holds only what the code must respect. Breaking
+one of these rules usually fails quietly; the reasons are in the module docstrings.
+
+**Search**
+- Both search endpoints filter through `PointQuery`. Add filters only there, or counts and places
+  disagree.
+- `_open_now_expression` checks the season before the hours. Keep that order.
+- The cluster grid is computed from the bbox alone (`core/grid.py`), never from a zoom level.
+
+**Writes**
+- Change places only through `suggestions.submit_suggestion` and `resolve_suggestion`.
+- The one-pending-suggestion rule exists twice: in the submit check and in
+  `_pending_suggestion_expression` (`routers/utilities.py`). Change both.
+- Check the bounding box at submit, never at merge.
+- Never rename or delete a tag.
+- Change roles and active state only through `db/accounts.py`. It revokes tokens and protects the
+  last active admin.
+
+**Uploads**
+- Promote keys to `confirmed/` at submit, and run `validate_upload_keys` at submit and at merge.
+- Delete objects only after the commit, through `discard_released_objects`.
+
+**Security**
+- Sign-in failures must be indistinguishable. Keep the login bounds in the handler, not the schema.
+- API tokens carry no `scope`, console tokens carry `panel`; each side refuses the other. Rolling a
+  console session keeps its `iat`.
+- Console mutations are POSTs behind `csrf_protect`; a sub-router declares it itself. The CSP
+  forbids inline script and style, and HTMX is vendored.
+- Console screens hold no write logic; they call `db/` and `ingest/runner.py`.
+- Rate limits are counted per process: run one uvicorn worker.
+
+**Logging**
+- Emit events with `log_event(...)`. Log a hash before sign-in and the `user_id` after, never an
+  email or IP.
+- Middleware is pure ASGI, and `RequestContextMiddleware` is added last. Mutate `RequestContext`;
+  never `set()` it again.
+
+**Sample data**
+- `seed()` creates no users and never updates a row. Dev and demo accounts are local-only.
+- Tests rely on properties of `POINTS`; read the note there before editing it.
+
+**Import**
+- Adapters declare their CRS and are registered in `sources.py`. An incomplete feed stops the run;
+  one bad feature is skipped.
+- Hours and season parsing is all-or-nothing per value; unreadable text goes to the description.
+- Identity is location plus the source's own text, never our display name or an unstable feed id.
+- The merge compares the last snapshot with the new one. Add new payload fields to
+  `MERGEABLE_FIELDS`.
+- A place and its ledger row commit together, one transaction per record.
+- Never adopt a place the source did not import. Conflicts and removals wait for an admin.
+- `RunState` always covers the whole feed, even when applying in chunks.
+- One active run per source, enforced by a unique index. An ended run stays ended.
+- Run timestamps use `statement_timestamp()`, not `now()`.
+
+**Migrations and tests**
+- `make revision m="…"` autogenerates a migration; review it. Revision ids are at most 32 characters.
+- Upload tests skip silently without MinIO.
+- Use the `log_records` fixture, not `caplog`. Console tests must send an `Origin` header.
+- The import worker's thread is not tested; check it with
+  `uv run python -m app.ingest.runner --source <key>`.
+
+## Task notes
+
+Each task edits only its own section.
+
+### T2 Backend for public hosting
+
+Not started.
+
+### T3 Date and time in search
+
+Not started. `PointQuery` accepts and validates `at` but does not apply it yet.
+
+### T12 Import: new opening-hours formats
+
+Not started. Do not apply a live update to real data before this is done.

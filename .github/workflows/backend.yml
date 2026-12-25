@@ -1,0 +1,69 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+  pull_request:
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: berlivable
+          POSTGRES_PASSWORD: berlivable
+          POSTGRES_DB: berlivable
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U berlivable -d berlivable"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    # The defaults in app/core/config.py already match these services.
+    env:
+      UV_PYTHON: "3.12" # same as the Dockerfile
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      # A step, not a service: the MinIO image needs a `server` argument, which services cannot pass.
+      # Storage tests skip without MinIO, so the job fails here if it does not come up.
+      - name: Start MinIO
+        run: |
+          docker run -d --name minio -p 9000:9000 \
+            -e MINIO_ROOT_USER=minioadmin \
+            -e MINIO_ROOT_PASSWORD=minioadmin \
+            quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z server /data
+          curl -fsS --retry 30 --retry-delay 1 --retry-all-errors \
+            http://localhost:9000/minio/health/live
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.10.11"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run alembic upgrade head
+      - name: Models match migrations
+        run: uv run alembic check
+      - run: uv run pytest

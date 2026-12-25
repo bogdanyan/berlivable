@@ -1,0 +1,84 @@
+{# The account browser — ADMIN-only, deactivated accounts included.
+
+   Emails and usernames are account-holder text, so they appear as escaped element content and
+   never inside an attribute. The filter bar is a GET form; the operator's own input round-trips
+   through the URL and reaches SQL only as a bound parameter, with `%` and `_` quoted in
+   `app.db.accounts.list_users_page`. #}
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block main_class %}content-wide{% endblock %}
+
+{% block content %}
+  <h1>Users</h1>
+  <p class="muted">{{ total }} account{{ '' if total == 1 else 's' }} matching this filter.</p>
+
+  <form class="filterbar" method="get" action="{{ users_path }}">
+    <label for="q">Email or username contains</label>
+    <input id="q" name="q" type="search" value="{{ filters.q }}" maxlength="200" />
+
+    <label for="role">Role</label>
+    <select id="role" name="role">
+      <option value="">Any</option>
+      {% for choice in role_choices %}
+        <option value="{{ choice }}" {% if filters.role == choice %}selected{% endif %}>{{ choice }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="active">State</label>
+    <select id="active" name="active">
+      {% for choice in active_choices %}
+        <option value="{{ choice }}" {% if filters.active == choice %}selected{% endif %}>{{ choice }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Filter</button>
+    <a class="filter" href="{{ users_path }}">Reset</a>
+  </form>
+
+  {% if rows %}
+    <table class="grid">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Name</th>
+          <th>Role</th>
+          <th>State</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr {% if not row.is_active %}class="row-inactive"{% endif %}>
+            <td>{{ row.id }}</td>
+            <td>{{ row.username }}</td>
+            <td class="muted">{{ row.email }}</td>
+            <td class="muted">{{ (row.name ~ ' ' ~ row.surname) if row.name and row.surname else '—' }}</td>
+            <td>{{ row.role.value }}</td>
+            <td>
+              {% if row.is_active %}
+                <span class="badge badge-approved">ACTIVE</span>
+              {% else %}
+                <span class="badge badge-rejected">DEACTIVATED</span>
+              {% endif %}
+            </td>
+            <td><a href="{{ users_path }}/{{ row.id }}">Open</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <nav class="pager">
+      {% if page > 1 %}
+        <a href="{{ users_path }}?{{ query }}&amp;page={{ page - 1 }}">← Previous</a>
+      {% endif %}
+      <span class="muted">Page {{ page }} of {{ page_count }}</span>
+      {% if page < page_count %}
+        <a href="{{ users_path }}?{{ query }}&amp;page={{ page + 1 }}">Next →</a>
+      {% endif %}
+    </nav>
+  {% else %}
+    <p class="empty">No accounts match this filter.</p>
+  {% endif %}
+{% endblock %}

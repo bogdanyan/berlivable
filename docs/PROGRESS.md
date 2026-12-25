@@ -1,0 +1,231 @@
+# Plan and progress
+
+What we are building, why, and who does what. This is the status of record. The working rules are in
+[CLAUDE.md](../CLAUDE.md).
+
+## Goal
+
+Berlivable enters the
+[Open-Data-Ideenwettbewerb Berlin 2026/27](https://www.berlin.de/moderne-verwaltung/e-government/open-data-wettbewerb-1730431.php)
+as a free, non-commercial web app. It turns three separate city datasets into one answer to an
+everyday question: where is the nearest toilet, drinking water or cool room that is open now?
+
+**Our key strength** is the backend: each data source is a plugin, and people's corrections survive
+later updates from the city. The submission texts and the README lead with this. See
+[Data sources as plugins](../backend/README.md#data-sources-as-plugins).
+
+**The entry is finished when** anyone can open a public address on a phone or a desktop, in German or
+English, find a place, see where the information comes from, and look at a summer day in the middle
+of winter.
+
+**Not part of it:** public accounts and contributions, a mobile app, analytics. The backend can do
+the first; the web app only shows them as future features.
+
+## Competition rules that shape the work
+
+| Rule | What it means for us |
+|---|---|
+| Entry by 15 Jan 2027, 23:59, by email | Feature freeze 10 Jan, submit 13 Jan |
+| Reachable at the deadline and for the jury on 15 Feb; award on 26 May | The database must not pause (T9) |
+| At least one dataset from daten.berlin.de, all of them linked | Toilets, drinking fountains, cool rooms |
+| Complete source code, with server and data preparation, under an open licence | EUPL-1.2, and CC BY 4.0 for texts and images |
+| Seasonal entries need screenshots, a video or a selectable date | The date and time picker is a core feature (T3, T5) |
+| Use of AI is named, with the tool, its purpose and how the result was checked | A field in the form (T10) |
+| Sources outside daten.berlin.de are named, with link and licence | The map services, in [THIRD_PARTY.md](../THIRD_PARTY.md) |
+| No personal data of others | No public accounts, no analytics |
+
+**Scoring:** relevance 25, use of data 20, creativity 20, clarity, design and accessibility 20,
+technology and reuse 15. Accessibility, the German interface and careful data handling are therefore
+core work, not polish.
+
+**If time runs short,** cut in this order: onboarding, list beside the map on desktop, dark base map.
+Never cut the date picker, the German interface or accessibility.
+
+## Order of work
+
+One task is one branch and one pull request. Technical decisions and their reasons are in
+[ARCHITECTURE.md](ARCHITECTURE.md), and screen behaviour is in [FUNCTIONAL.md](FUNCTIONAL.md).
+
+| Wave | Tasks | Starts after |
+|---|---|---|
+| 0 | T1 | |
+| 1 | T2, T3, T4, T12 in parallel | T1 |
+| 2 | T5, T6, T7 in parallel | T4 |
+| 3 | T8 | T2, T3, T5, T6, T7, T12 |
+| 4 | T9, T10 in parallel | T8 |
+| 5 | T11 | T9, T10 |
+
+## T1 Repository and contracts
+
+**Status:** built; both workflows still have to pass on GitHub
+
+- **Owns:** root files, `docs/`, the scaffold of `web/`.
+- **Delivers:** backend, licences, CI, API types, design tokens, filter state, `ComingSoon`,
+  translations setup, fixtures, shared docs.
+- **Done when:** both CI workflows pass, no secret is found, and the docs name no file or command
+  that does not exist.
+
+## T2 Backend for public hosting
+
+**Status:** not started
+
+- **Owns:** `backend/app/main.py`, `backend/app/core/`, `backend/app/db/session.py`,
+  `backend/app/db/seed.py`, `backend/alembic/env.py`, and their tests.
+- **Delivers:**
+  - `PUBLIC_READ_ONLY` setting: mounts only `/health`, `GET /tags`, `GET /clusters`, both search
+    routes and `GET /utilities/{id}`.
+  - PostGIS in a schema named `extensions` (`search_path` is `public, extensions`), with
+    autogenerate still clean.
+  - Connections through a transaction pooler: `NullPool` and `prepare_threshold=None`.
+  - Client IP from a trusted forwarded header when configured, so visitors behind a proxy do not
+    share one rate limit.
+  - `--reference-only` seed: cluster and tags, no places.
+- **Done when:** a test walks the routes in read-only mode and finds only the allowed ones; the
+  default mode still serves `/panel`; migrations run with PostGIS in `extensions`; the reference seed
+  creates 0 places.
+
+## T3 Date and time in search
+
+**Status:** not started
+
+- **Owns:** `backend/app/routers/utilities.py`, `backend/app/schemas/search.py`, and their tests.
+- **Delivers:** both search endpoints judge season and hours at `at` instead of now.
+- **Done when:** a fountain is open for a July `at` and closed for a February one; overnight hours
+  work; cluster counts still add up to the search total with `at` set.
+
+## T12 Import: new opening-hours formats
+
+**Status:** not started
+
+- **Owns:** `backend/app/ingest/`, and the import tests and saved feeds in `backend/tests/`.
+- **Why:** the city changed how it writes some opening hours. With the live data of 25 Dec 2026, 25
+  known places would lose their structured hours (17 toilets, 8 cool rooms) and 8 cool rooms their
+  season, so "open now" would be wrong or unknown for them.
+- **Delivers:**
+  - Reading the new texts, for example `Geöffnet: 01.06.-31.08. Mo-Do 09:00-17:00 Fr 09:00-15:00`:
+    a season behind a leading word, and several day groups on one line.
+  - A rule for `24h Winterschließzeit bei Temperaturen unter 4 bis 5 Grad Minus …`. Closing in frost
+    cannot be stored as hours. Proposal: keep the 24 hours and leave the frost note in the
+    description. The project owner decides.
+  - A review of the other hours that still end up as text: 109 of 537 toilets and 36 of 140 cool
+    rooms.
+  - Refreshed saved copies of the feeds, with the old formats still covered by tests.
+- **Done when:** updating from the old saved copies to the live data loses no hours or season that
+  the source still states in a readable form, and unreadable text is still kept as text.
+
+## T4 App shell and design system
+
+**Status:** not started
+
+- **Owns:** `web/src/ui/`, `web/src/app/`, `web/src/theme/`.
+- **Delivers:** navigation for both widths, theme and language switches, buttons, cards, chips, tag
+  icons, loading, error and empty states, and a gallery page.
+- **Done when:** the gallery shows every component in both themes, and axe reports no serious issue.
+
+## T5 Home, filters, date picker
+
+**Status:** not started
+
+- **Owns:** `web/src/features/home/`, `web/src/features/filters/`, `web/src/features/when/`.
+- **Done when:** the list sorts, filters and pages; refusing location leaves the page usable;
+  reloading keeps the whole state from the URL.
+
+## T6 Map
+
+**Status:** not started
+
+- **Owns:** `web/src/features/map/`.
+- **Delivers:** counts and clustered places, preview of the selected place, recenter button, fallback
+  base map. The building rules are in the *T6* notes of `web/CLAUDE.md`.
+- **Base map styles** (free, no key):
+  - light: `https://sgx.geodatenzentrum.de/gdz_basemapde_vektor/styles/bm_web_col.json`
+  - dark (beta): `https://basemap.de/data/produkte/web_vektor/styles/bm_web_drk.json`
+  - fallback: `https://tiles.openfreemap.org/styles/liberty` and `/dark`
+- **Done when:** Playwright covers pan, zoom, a tap on a bubble and on a pin, and the theme switch,
+  in Chromium and WebKit.
+
+## T7 Place, suggest, settings, onboarding
+
+**Status:** not started
+
+- **Owns:** `web/src/features/place/`, `web/src/features/suggest/`, `web/src/features/settings/`,
+  `web/src/features/onboarding/`.
+- **Delivers:** also the data sources page and the imprint and privacy page (the project owner
+  supplies the legal text).
+- **Done when:** every unsupported control shows the badge and sends no request, and each place names
+  its source.
+
+## T8 Local run and integration
+
+**Status:** not started
+
+- **Owns:** a root `Makefile` and a development guide in `docs/`. Fixes go to the package concerned.
+- **Delivers:**
+  - Root commands: `make setup`, `make data` (saved feeds), `make data-live`, `make dev` (both apps),
+    `make dev-readonly` (as in production), `make check` (all checks, including Playwright).
+  - Editor configurations for debugging both apps.
+  - Every screen checked against the real API, in both languages and themes, and with the API stopped.
+  - The console's import and place editing checked by hand.
+  - A pass over all docs.
+- **Done when:** a fresh clone reaches a working app using only the guide, all checks pass in both
+  modes, and the project owner has approved the local app.
+
+## T9 Production deployment
+
+**Status:** not started
+
+- **Owns:** Vercel configuration, a keep-alive workflow, `prod-*` make targets, a deployment guide in
+  `docs/`. The project owner creates the accounts and follows the guide.
+- **Where things run:** see [Hosting](ARCHITECTURE.md#hosting).
+- **Database:** PostGIS in the schema `extensions`. The API uses the transaction pooler (port 6543); migrations, imports and the local console use the session
+  pooler (port 5432).
+- **Data:** cluster and tags from the reference seed, then the three live feeds, planned and reviewed
+  before applying. Never run `make seed`, `seed-users` or `seed-demo` against production.
+- **API:** region Frankfurt if the free plan allows it, with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true` and a random `JWT_SECRET`.
+- **Licences:** the site serves `licenses.md` (made by the web build) and both font licences.
+- **Keep-alive:** a daily workflow sends a few real search requests. GitHub stops scheduled workflows
+  after 60 days without activity in the repository.
+- **Safety:** only `prod-*` commands read the production settings, and each asks before writing.
+- **Done when:** the public address works on a phone and a desktop; about 920 places are live and
+  none of the invented ones; `/panel` and `/api/v1/auth/login` answer 404.
+
+## T10 Submission material
+
+**Status:** not started
+
+- **Owns:** `README.md`, and a data description, form drafts and screenshots in `docs/`.
+- **Delivers:**
+  - The final README, and a description of the datasets, processing steps and known data problems.
+  - Drafts for the form in German: a short description (up to 1,500 characters), the dataset list with
+    links, and feedback on the data (unstable ids, free-text opening hours that change format, two
+    places sharing one location text, missing data, wishes for updates). No ZIP files: the
+    organiser's mail system rejects them.
+  - Screenshots in German, including a summer view.
+- **The project owner** writes the methodology field and the declarations, and makes the repository
+  public.
+
+## T11 Final check
+
+**Status:** not started
+
+- **Owns:** no feature code.
+- **Done when:** Playwright, axe and Lighthouse pass against production in both languages, both
+  themes, at 390 px and 1440 px; about 20 places match the source data; the project owner has approved
+  texts and design and holds the rights to the logo; the release is tagged `v1.0-competition`; the
+  entry is sent and confirmed.
+
+## Risks
+
+| Risk | Response |
+|---|---|
+| The database pauses before the jury meets | Daily keep-alive, and a check by hand on 14 Feb |
+| The base map is slow, or its dark beta style disappears | Fallback style |
+| Supabase's terms require professional, not private, use | The project owner checks this or picks another PostGIS host before T9 |
+| The first request is slow on free hosting | Loading states; measured in T9 |
+| A feed changes or fails | Import before the freeze; every update is reviewed before it is applied |
+| A local command reaches production by mistake | Separate `prod-*` commands that ask first |
+
+## Not planned yet
+
+Public accounts and contributions in the web app, comments, problem reports, more cities, offline
+maps, scheduled imports, map-based editing in the console.

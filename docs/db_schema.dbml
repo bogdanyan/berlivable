@@ -1,0 +1,330 @@
+// Enum Definitions
+Enum user_role {
+  USER
+  MODERATOR
+  ADMIN
+}
+
+Enum vote_type {
+  LIKE
+  DISLIKE
+}
+
+Enum suggestion_status {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+Enum suggestion_type {
+  CREATE_POINT  // New point. target_point_id is NULL, suggested_data holds the full draft.
+  EDIT_POINT    // Edit existing point. target_point_id set, suggested_data holds the delta.
+  DELETE_POINT  // Remove existing point. target_point_id set, suggested_data may be NULL.
+}
+
+Enum import_run_status {
+  RUNNING    // Fetching and planning, in a background thread.
+  PLANNED    // The plan is stored and waiting for an admin's decision.
+  APPLYING   // Writing the approved items, one transaction per record.
+  DONE
+  FAILED     // Including a run whose task died and was recovered by an admin.
+  CANCELLED  // A plan given up on, which is how a PLANNED run releases its source.
+}
+
+Enum import_item_status {
+  PLANNED  // Also: an item that needed a human decision and never got one.
+  APPLIED
+  SKIPPED  // Unchanged upstream — nothing to write.
+  STALE    // The database no longer said what the plan said; never applied.
+  FAILED
+}
+
+Enum import_item_decision {
+  APPROVED
+  REJECTED
+}
+
+// -----------------------------------------------------------------------------
+// Core Tables
+// -----------------------------------------------------------------------------
+
+Table users {
+  id integer [primary key, increment]
+  email varchar [unique, not null, note: 'Identity key. Set via Google OAuth2 or admin provisioning']
+  // Public handle. Supplied at creation or server-generated;
+  // generation derives a deterministic suffix from the unique email (race-proof).
+  username varchar [unique, not null, note: 'Public handle; generated when not supplied']
+  // Optional real-name profile. NULL when the source has none (Google may omit given/family name;
+  // the bootstrap admin). Required by POST /users.
+  name varchar [null]
+  surname varchar [null]
+  // Local email/password login. NULL = Google-only account (no local login).
+  // Admin + pre-registered moderators are provisioned with a hash here.
+  password_hash varchar [null, note: 'Argon2id hash; NULL = Google-only account']
+  role user_role [not null, default: 'USER']
+  // Bumped on role change, logout and deactivation. Embedded in the issued JWT; the auth
+  // middleware rejects any token whose token_version != this value. Gives
+  // revocation + role-change propagation without refresh tokens.
+  token_version integer [not null, default: 1]
+  // Reversible account suspension (admin console). A deactivated account cannot authenticate by
+  // any path, but keeps every contribution it made — it is not erasure. Deactivating always bumps
+  // token_version too, which is what invalidates the tokens already issued.
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null, default: `now()`]
+}
+
+Table clusters {
+  id integer [primary key, increment]
+  name varchar [unique, not null] // e.g., 'Berlin Agglomeration'
+  timezone varchar [not null, default: 'Europe/Berlin', note: 'Critical for Open Now queries']
+  is_active boolean [not null, default: true]
+  min_lon "double precision" [note: 'Bounding box, [W,S,E,N]. All four null = no limit']
+  min_lat "double precision"
+  max_lon "double precision"
+  max_lat "double precision"
+}
+
+Table utility_points {
+  id integer [primary key, increment]
+  name varchar [not null]
+  description text
+  address varchar [note: 'Optional human-readable metadata']
+  geom geometry(Point, 4326) [not null, note: 'PostGIS spatial coordinate']
+  cluster_id integer [not null, ref: > clusters.id]
+  fees_desc text
+
+  // Seasonal availability. Inclusive months, 1-12, and WRAPPING: 11 -> 3 is a
+  // winter season. Both null = year-round. Month granularity because that is what the open-data
+  // sources carry ("May to October"); a date would be false precision.
+  // Both-or-neither, enforced by ck_utility_points_season_months.
+  season_start_month smallint [null]
+  season_end_month smallint [null]
+
+  is_accessible boolean [not null, default: false]
+  is_pet_allowed boolean [not null, default: false]
+  // Single ownership flag. Set true only when a moderator approves a suggestion
+  // carrying an ownership claim (proof_of_ownership_s3_key)
+  is_owner_verified boolean [not null, default: false, note: 'Owner claim confirmed by a moderator']
+
+  // Soft-delete / lifecycle. Approved DELETE_POINT suggestions set this false;
+  // points remain queryable for history but are excluded from live results.
+  is_active boolean [not null, default: true]
+
+  // Denormalized vote counts, maintained on vote so search results avoid
+  // aggregating user_votes per point.
+  like_count integer [not null, default: 0]
+  dislike_count integer [not null, default: 0]
+
+  created_by integer [ref: > users.id, null, note: 'Original submitter, if known']
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`, note: 'Bumped on any approved edit']
+  last_confirmed_at timestamp [null, note: 'Last time a user confirmed the point/description is still accurate']
+
+  Indexes {
+    geom [type: gist, note: 'Required for BBox (ST_MakeEnvelope) and proximity queries']
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Utilities & Tags (Many-to-Many)
+// -----------------------------------------------------------------------------
+// Keeps the system flexible for adding new utilities (cooling zones, dog bowls)
+// without altering the main table schema.
+
+Table tags {
+  id integer [primary key, increment]
+  name varchar [unique, not null]   // machine key, e.g., 'wifi', 'toilet', 'drinking_water'
+  display_name varchar [not null]   // human label, e.g., 'Free WiFi', 'Drinking Water'
+}
+
+Table utility_point_tags {
+  utility_point_id integer [not null, ref: > utility_points.id] // ON DELETE CASCADE
+  tag_id integer [not null, ref: > tags.id]
+  // Short optional note specific to this point's use of this tag (e.g. a device_charging
+  // tag -> 'Outlet only — bring your own charger'). Surfaced in the point-detail response.
+  description varchar [null]
+
+  Indexes {
+    (utility_point_id, tag_id) [pk]
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Utilities Operating Schedules
+// -----------------------------------------------------------------------------
+// One row per opening window, in the cluster's timezone.
+//   - No rows at all: hours unknown. Rows, but none for a day: closed that day.
+//   - is_24h: open all day; open_time and close_time are ignored.
+//   - close_time < open_time: closes the following day.
+// How the open state is derived, including the season: docs/API.md.
+
+Table operating_hours {
+  id integer [primary key, increment]
+  utility_point_id integer [not null, ref: > utility_points.id] // ON DELETE CASCADE
+
+  day_of_week integer [not null, note: '0 = Sunday, 1 = Monday, etc.']
+  is_24h boolean [not null, default: false]
+  open_time time [not null]
+  close_time time [not null]
+
+  Indexes {
+    // Speeds up the "Open Now" filter significantly
+    (utility_point_id, day_of_week)
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Interactions & Media
+// -----------------------------------------------------------------------------
+
+Table user_votes {
+  user_id integer [not null, ref: > users.id]                  // ON DELETE CASCADE
+  utility_point_id integer [not null, ref: > utility_points.id] // ON DELETE CASCADE
+  vote_type vote_type [not null]
+  updated_at timestamp [not null, default: `now()`]
+
+  Indexes {
+    (user_id, utility_point_id) [pk, note: 'Ensures 1 vote per user per point']
+    utility_point_id [note: 'Recounting the votes of a point']
+  }
+}
+
+Table utility_point_images {
+  id integer [primary key, increment]
+  utility_point_id integer [not null, ref: > utility_points.id] // ON DELETE CASCADE
+  s3_key varchar [not null, note: 'S3 object key; read URLs are generated on demand']
+  uploaded_by integer [ref: > users.id, null]
+  created_at timestamp [not null, default: `now()`]
+  // NOTE: the "max 3 images per point" rule is enforced in the
+  // application layer, not by a DB constraint.
+}
+
+// -----------------------------------------------------------------------------
+// Moderation State Machine (Shadow Table)
+// -----------------------------------------------------------------------------
+
+Table utility_point_suggestions {
+  id integer [primary key, increment]
+  user_id integer [not null, ref: > users.id, note: 'Submitter']
+
+  suggestion_type suggestion_type [not null]
+
+  // NULL for CREATE_POINT. Populated for EDIT_POINT / DELETE_POINT.
+  target_point_id integer [ref: > utility_points.id, null]
+
+  // Leveraging JSONB to hold the proposed payload (full draft for CREATE_POINT,
+  // partial delta for EDIT_POINT). NULL is allowed for DELETE_POINT.
+  // Image/document S3 keys embedded here are promoted to utility_point_images
+  // (or is_owner_verified) rows on approval.
+  suggested_data jsonb [null]
+
+  status suggestion_status [not null, default: 'PENDING']
+  proof_of_ownership_s3_key varchar [null, note: 'For business owner claims; S3 object key']
+
+  // The SUBMITTER's own words on why they are proposing this. Optional, and the whole case for a
+  // DELETE_POINT, whose suggested_data must be absent. Not to be confused with resolution_reason
+  // below, which is the MODERATOR's note on the outcome.
+  submitter_reason varchar [null, note: 'Optional; why the submitter is proposing this']
+
+  reviewed_by integer [ref: > users.id, null, note: 'Moderator who resolved this (self, for auto-approved moderator submissions)']
+  resolution_reason varchar [null, note: 'Optional note, primarily for REJECTED']
+  created_at timestamp [not null, default: `now()`]
+  resolved_at timestamp [null]
+
+  Indexes {
+    (user_id, target_point_id, status) [note: 'One pending suggestion per user and point. Not unique: staff are exempt']
+  }
+}
+
+// -----------------------------------------------------------------------------
+// External Data Ingestion
+// -----------------------------------------------------------------------------
+
+// Where an imported point came from, and what we last derived from it. One row per (point, source).
+// `snapshot` is the NORMALIZED PAYLOAD as of the last import — what we would have written, not the
+// raw feed record. It is what makes a refresh a three-way merge instead of an overwrite: the merge
+// compares what we derived then against what we derive now, so an unchanged feed writes nothing and
+// a correction a contributor made to a field the source did not move survives re-importing.
+//
+// TWO IDENTIFIERS, ONE OF THEM UNTRUSTED. `external_id` is the source's own and is nullable:
+// a WFS `fid` is frequently an export ordinal (Berlin's toilets feed numbers 510 features 2..7055)
+// that renumbers on a full reload. `natural_key` is adapter-derived from the source's own location
+// and text and is NOT NULL, because it is what still matches after such a renumbering. Which is why
+// the uniqueness below is PARTIAL — unique where an external id exists, no collision between the
+// rows without one. DBML cannot express a partial index; the migration creates
+// it as `UNIQUE (source, external_id) WHERE external_id IS NOT NULL`.
+//
+// A hand-contributed point simply has no row here: absence is what "not imported" means, so there
+// is no sentinel source and no ledger row per user submission. The row is also read irrespective of
+// utility_points.is_active — a moderator's removal soft-deletes the point and leaves this row,
+// which is what stops the next import re-creating the place as a duplicate.
+Table utility_point_sources {
+  id integer [primary key, increment]
+  utility_point_id integer [not null, ref: > utility_points.id] // ON DELETE CASCADE
+  source varchar [not null, note: 'Adapter registry key, e.g. berlin_toilets']
+  external_id varchar [null, note: 'The source own id; untrusted unless the adapter says otherwise']
+  natural_key varchar [not null, note: 'Adapter-derived from the SOURCE text: geohash cell + slug']
+  content_hash varchar [not null, note: 'Digest of snapshot; equal = nothing to do, no diff']
+  snapshot jsonb [not null, note: 'The normalized payload as of the last import; the merge diffs this']
+  first_seen_at timestamp [not null, default: `now()`]
+  last_seen_at timestamp [not null, default: `now()`, note: 'Stops advancing => proposes a removal']
+
+  Indexes {
+    (utility_point_id, source) [unique, note: 'One snapshot per point per source']
+    (source, natural_key) [note: 'The second matching tier; deliberately NOT unique']
+  }
+}
+
+// One execution of an import, and the plan it produced. Stored so that it can be built in one
+// request, reviewed in another and applied in a third.
+//
+// One active run per source, enforced by a partial unique index that DBML cannot express:
+// UNIQUE (source) WHERE status IN ('RUNNING', 'PLANNED', 'APPLYING'). A plan waiting for approval
+// holds the source too; cancelling it releases the source.
+//
+// heartbeat_at makes a killed run recoverable: once it has been quiet for
+// INGEST_RUN_STALE_SECONDS, an admin may fail the run.
+Table import_runs {
+  id integer [primary key, increment]
+  source varchar [not null, note: 'Adapter registry key, e.g. berlin_toilets']
+  status import_run_status [not null, default: 'RUNNING']
+  cluster_id integer [ref: > clusters.id, null, note: 'Resolved while planning']
+  created_by integer [ref: > users.id, null, note: 'NULL = run from the CLI']
+  counts jsonb [not null, default: `'{}'`, note: 'The plan per action; apply outcomes are a GROUP BY over the items']
+  feed jsonb [not null, default: `'{}'`, note: 'The feed-shape summary: records, refusals, hours and tag spread']
+  error text [null]
+  started_at timestamp [not null, default: `now()`]
+  planned_at timestamp [null]
+  heartbeat_at timestamp [not null, default: `now()`, note: 'Stops advancing => the task died; recoverable to FAILED']
+  finished_at timestamp [null]
+
+  Indexes {
+    (source, started_at) [note: 'Latest run per source, and one source newest-first']
+  }
+}
+
+// One record's decision inside a run. The body is the whole plan item as jsonb; the other columns
+// are only what SQL filters, counts or joins on. A run outlives the rows it names, so
+// target_point_id is ON DELETE SET NULL and ledger_id has no foreign key.
+Table import_run_items {
+  id integer [primary key, increment]
+  run_id integer [not null, ref: > import_runs.id] // ON DELETE CASCADE
+  action varchar [not null, note: 'An ingest ActionKind: create / update / skip / conflict / remove']
+  status import_item_status [not null, default: 'PLANNED']
+  decision import_item_decision [null, note: 'Set on a conflict or a proposed removal a human answered']
+  decided_by integer [ref: > users.id, null]
+  decided_at timestamp [null]
+  // The third answer to a conflict: the point an admin says this record *is*, adopted into
+  // the ledger without editing it. NULL on an approved conflict means "create it as a new place".
+  decision_point_id integer [ref: > utility_points.id, null] // ON DELETE SET NULL
+  natural_key varchar [not null]
+  target_point_id integer [ref: > utility_points.id, null] // ON DELETE SET NULL
+  ledger_id integer [null, note: 'The utility_point_sources row this was matched to; no FK on purpose']
+  item jsonb [not null, note: 'The PlanItem: payload, field changes, candidates, note, hashes']
+  error text [null, note: 'Why this item is STALE or FAILED — one bad record costs only itself']
+
+  Indexes {
+    (run_id, action) [note: 'How the console lists a run']
+    (run_id, status) [note: 'Resuming a chunked apply']
+  }
+}

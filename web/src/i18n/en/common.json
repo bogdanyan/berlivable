@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "home": "Home",
+    "map": "Map",
+    "suggest": "Suggest",
+    "settings": "Settings",
+    "label": "Main navigation"
+  },
+  "comingSoon": {
+    "message": "Will be supported in future versions",
+    "dismiss": "Dismiss message"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "home": "Go to the home page"
+  },
+  "tags": {
+    "device_charging": {
+      "label": "Charging",
+      "action": "Charge devices"
+    },
+    "toilet": {
+      "label": "Toilet",
+      "action": "Find toilets"
+    },
+    "drinking_water": {
+      "label": "Drinking water",
+      "action": "Refill bottle"
+    },
+    "wifi": {
+      "label": "Wi‑Fi",
+      "action": "Find Wi‑Fi"
+    },
+    "baby_changing": {
+      "label": "Baby changing",
+      "action": "Change diapers"
+    },
+    "cooling": {
+      "label": "Cooling",
+      "action": "Beat the heat"
+    },
+    "dog_bowl": {
+      "label": "Dog bowl",
+      "action": "Feed a dog"
+    }
+  },
+  "noData": "No open data yet"
+}

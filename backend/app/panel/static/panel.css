@@ -1,0 +1,495 @@
+/* Console styling. A file, not an inline <style>: the CSP forbids inline CSS.
+   Deliberately small — this is an operator tool, and the queue's tables are what deserve the effort. */
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #d9dde3;
+  --text: #1b1f24;
+  --muted: #5c6672;
+  --accent: #1f6feb;
+  --danger: #b42318;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+}
+
+.nav a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.whoami {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.card-narrow {
+  max-width: 420px;
+  margin: 48px auto;
+}
+
+.error {
+  color: var(--danger);
+  background: #fdf0ef;
+  border: 1px solid #f3c4c0;
+  border-radius: var(--radius);
+  padding: 8px 12px;
+}
+
+/* A live run that has gone quiet. Deliberately not `.error`: nothing is wrong yet and there is
+   nothing to press — it is the early notice that becomes the recovery button if it keeps
+   climbing. */
+.quiet {
+  color: var(--danger);
+}
+
+form label {
+  display: block;
+  margin: 16px 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+form input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+button {
+  margin-top: 20px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.logout button {
+  margin-top: 0;
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.tiles {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.tile {
+  flex: 1 1 200px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.tile:hover {
+  border-color: var(--accent);
+}
+
+.tile-value {
+  display: block;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.tile-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* --- Moderation queue ------------------------------------------------ */
+
+.content-wide {
+  max-width: 1100px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.filter {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.filter.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.grid th,
+.grid td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.grid th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.grid tr:last-child td {
+  border-bottom: none;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #eef1f5;
+  color: var(--muted);
+}
+
+.badge-pending {
+  background: #fff4e5;
+  color: #8a5300;
+}
+
+.badge-approved {
+  background: #e7f6ec;
+  color: #14683a;
+}
+
+.badge-rejected {
+  background: #fdf0ef;
+  color: var(--danger);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 32px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* The submitted payload, rendered by the recursive `field` macro. */
+.payload {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.payload dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.payload dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.payload-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.thumbs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.thumb {
+  width: 160px;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+/* --- Point browser & authoring form ---------------------------------- */
+
+.filterbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.filterbar label {
+  margin: 0 0 4px;
+}
+
+.filterbar input,
+.filterbar select {
+  width: auto;
+  min-width: 140px;
+}
+
+.filterbar button {
+  margin-top: 0;
+}
+
+.filterbar .filter {
+  align-self: center;
+}
+
+/* A deleted point still lists — that is the point of this screen — but it must not read as live. */
+.row-inactive td {
+  opacity: 0.65;
+}
+
+form select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font: inherit;
+}
+
+/* The form body is a <fieldset> so a deleted point can be disabled in one attribute. */
+.form-body {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.field-row {
+  display: flex;
+  gap: 16px;
+}
+
+.field-row > div {
+  flex: 1;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+label.check input {
+  width: auto;
+}
+
+.tag-row,
+.hour-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.tag-row label.check {
+  flex: 0 0 220px;
+}
+
+.hour-row select,
+.hour-row input {
+  width: auto;
+  flex: 1;
+}
+
+.thumb-pick {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.upload-status:empty {
+  display: none;
+}
+
+/* --- Imports --- */
+
+/* Run statuses, reusing the queue's three badge colours: in-flight reads as pending, a finished
+   run as approved, and the three ways a run can end badly as rejected. */
+.badge-running,
+.badge-applying {
+  background: #fff4e5;
+  color: #8a5300;
+}
+
+.badge-planned {
+  background: #eef4ff;
+  color: #1a4b9c;
+}
+
+.badge-done,
+.badge-applied {
+  background: #e7f6ec;
+  color: #14683a;
+}
+
+.badge-failed,
+.badge-cancelled,
+.badge-stale {
+  background: #fdf0ef;
+  color: var(--danger);
+}
+
+.run-progress {
+  width: 100%;
+  height: 10px;
+  margin: 8px 0 16px;
+}
+
+/* The circuit breaker's banner: a warning, not a refusal. */
+.card.warning {
+  border-color: #e6a23c;
+  background: #fffaf3;
+}
+
+.warnings {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.candidates {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* One decision per form, so the buttons of two different items can never be submitted together. */
+.decide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.decide label.check {
+  font-size: 13px;
+}

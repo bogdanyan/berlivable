@@ -1,0 +1,67 @@
+{# The import source list — ADMIN-only.
+
+   One row per registered adapter (`app.ingest.sources.SOURCES`), so a new feed appears here as
+   soon as its adapter registers. Sync starts a background run and never writes: the plan it builds
+   is reviewed on the run page before anything commits. #}
+{% extends "base.html" %}
+{% block title %}Imports{% endblock %}
+{% block main_class %}content-wide{% endblock %}
+
+{% block content %}
+  <h1>Imports</h1>
+  <p class="muted">
+    External feeds, imported by hand. A sync builds a plan and stops — nothing reaches the map
+    until it is reviewed and applied.
+  </p>
+
+  <table class="grid">
+    <thead>
+      <tr>
+        <th>Source</th>
+        <th>Licence</th>
+        <th>Last run</th>
+        <th>Plan</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>
+            <strong>{{ row.source.display_name }}</strong><br />
+            <span class="muted">{{ row.source.key }}</span>
+          </td>
+          <td class="muted">{{ row.source.licence }}</td>
+          <td>
+            {% if row.run %}
+              <a href="{{ imports_path }}/runs/{{ row.run.id }}">
+                <span class="badge badge-{{ row.run.status.value|lower }}">{{ row.run.status.value }}</span>
+              </a>
+              <br />
+              <span class="muted">{{ row.run.started_at.strftime('%Y-%m-%d %H:%M') }}</span>
+            {% else %}
+              <span class="muted">never imported</span>
+            {% endif %}
+          </td>
+          <td class="muted">
+            {% if row.run and row.run.counts %}
+              {% for kind, count in row.run.counts.items() %}{% if count %}{{ count }} {{ kind }}{% if not loop.last %} · {% endif %}{% endif %}{% endfor %}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td>
+            {% if row.in_flight %}
+              <a class="filter" href="{{ imports_path }}/runs/{{ row.run.id }}">In flight — open</a>
+            {% else %}
+              <form method="post" action="{{ imports_path }}/{{ row.source.key }}/sync">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+                <button type="submit">Sync</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

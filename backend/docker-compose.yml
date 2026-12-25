@@ -1,0 +1,56 @@
+# Local development stack: Postgres+PostGIS and MinIO (S3 emulator).
+# Uses ${VAR:-default} substitution so `make up` works with no .env present;
+# copy .env.example to .env to override.
+
+name: berlivable
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-berlivable}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-berlivable}
+      POSTGRES_DB: ${POSTGRES_DB:-berlivable}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-berlivable} -d ${POSTGRES_DB:-berlivable}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: quay.io/minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # One-shot: create the app bucket, then exit.
+  minio-setup:
+    image: quay.io/minio/mc
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${MINIO_ROOT_USER:-minioadmin} ${MINIO_ROOT_PASSWORD:-minioadmin} &&
+      mc mb --ignore-existing local/${S3_BUCKET:-berlivable-local} &&
+      echo 'bucket ready: ${S3_BUCKET:-berlivable-local}'
+      "
+
+volumes:
+  pgdata:
+  miniodata:

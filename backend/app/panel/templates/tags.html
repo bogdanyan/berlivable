@@ -1,0 +1,58 @@
+{# The tag vocabulary and the one way to extend it.
+
+   Append-only: there is no rename and no delete, because `name` is a machine key stored inside
+   suggestion payloads and client-side filters. `display_name` is the field that would be safe to
+   edit if editing is ever needed — nothing references it. #}
+{% extends "base.html" %}
+{% block title %}Tags{% endblock %}
+
+{% block content %}
+  <h1>Tags</h1>
+  <p class="muted">
+    {{ tags | length }} tag{{ '' if tags | length == 1 else 's' }}. A new tag is usable
+    immediately — in a suggestion, and in the app's filters.
+  </p>
+
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+  <section class="card">
+    <h2>Add a tag</h2>
+    <form method="post" action="{{ tags_path }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+      <label for="name">Name</label>
+      <input id="name" name="name" value="{{ values.name }}" maxlength="50"
+             placeholder="drinking_water" />
+      <p class="muted">Lowercase snake_case. This is the key stored on every point using it, and
+        it can never be renamed.</p>
+
+      <label for="display_name">Display name</label>
+      <input id="display_name" name="display_name" value="{{ values.display_name }}"
+             maxlength="100" placeholder="Drinking water" />
+
+      <button type="submit">Add tag</button>
+    </form>
+  </section>
+
+  {% if tags %}
+    <table class="grid">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Display name</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tag in tags %}
+          <tr>
+            <td>{{ tag.id }}</td>
+            <td>{{ tag.name }}</td>
+            <td class="muted">{{ tag.display_name }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="empty">The vocabulary is empty.</p>
+  {% endif %}
+{% endblock %}

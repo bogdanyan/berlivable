@@ -1,0 +1,227 @@
+{# One import run: the summary before anything commits, then the items.
+
+   Three things this page is careful about:
+
+   - **Apply is a plain form POST**, not an HTMX call. The response redirects back here; the run is
+     then `APPLYING`, and the progress fragment's own trigger walks the remaining chunks. So the
+     review, the approval and the resume path all work the same way with one button.
+   - **Conflicts and removals are decided one at a time**, each a form of its own (rule 5). The
+     controls only appear while the run is still a plan, because `runner.decide_item` refuses a
+     decision no apply could carry out.
+   - **Feed text is escaped element content**, never an attribute: a record's name and note come
+     from an external server. #}
+{% extends "base.html" %}
+{% block title %}{{ source.display_name }} — run {{ run.id }}{% endblock %}
+{% block main_class %}content-wide{% endblock %}
+
+{% block content %}
+  <p class="muted"><a href="{{ imports_path }}">← All imports</a></p>
+  <h1>{{ source.display_name }} · run {{ run.id }}</h1>
+
+  {% include "_import_progress.html" %}
+
+  {% if run.status.value == 'PLANNED' %}
+    {% if confirm %}
+      <section class="card">
+        <h2>This run looks unusual</h2>
+        <ul class="warnings">
+          {% for warning in warnings %}<li>{{ warning }}</li>{% endfor %}
+        </ul>
+        <p>
+          Applying writes {{ pending }} item{{ '' if pending == 1 else 's' }} to the live map
+          through the ordinary suggestion path, auto-approved. Check the plan below first.
+        </p>
+        <form method="post" action="{{ imports_path }}/runs/{{ run.id }}/apply" class="actions">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+          <input type="hidden" name="confirm" value="1" />
+          <button type="submit">Yes, apply {{ pending }} item{{ '' if pending == 1 else 's' }}</button>
+          <a class="filter" href="{{ imports_path }}/runs/{{ run.id }}">Cancel</a>
+        </form>
+      </section>
+    {% else %}
+      {% if warnings %}
+        <section class="card warning">
+          <h2>This run looks unusual</h2>
+          <ul class="warnings">
+            {% for warning in warnings %}<li>{{ warning }}</li>{% endfor %}
+          </ul>
+          <p class="muted">Applying will ask you to confirm.</p>
+        </section>
+      {% endif %}
+      <section class="card">
+        <h2>Apply this plan</h2>
+        <p class="muted">
+          {{ pending }} item{{ '' if pending == 1 else 's' }} would be written — the creates and
+          updates below, plus any removal or conflict you have approved. Undecided removals and
+          conflicts are skipped.
+        </p>
+        <div class="actions">
+          <form method="post" action="{{ imports_path }}/runs/{{ run.id }}/apply">
+            <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+            <button type="submit">Apply {{ pending }} item{{ '' if pending == 1 else 's' }}</button>
+          </form>
+          <form method="post" action="{{ imports_path }}/runs/{{ run.id }}/cancel">
+            <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+            <button class="danger" type="submit">Discard this plan</button>
+          </form>
+        </div>
+      </section>
+    {% endif %}
+  {% endif %}
+
+  <section class="card">
+    <h2>The plan</h2>
+    <dl class="payload">
+      <dt>Records in the feed</dt>
+      <dd>{{ feed.get('records', '—') }} ({{ feed.get('usable', '—') }} usable)</dd>
+      <dt>Refused by validation</dt><dd>{{ feed.get('refused', [])|length }}</dd>
+      <dt>Outside the cluster</dt><dd>{{ feed.get('outside_cluster', [])|length }}</dd>
+      <dt>Planned</dt>
+      <dd>
+        {% for kind, count in counts.items() %}{{ count }} {{ kind }}{% if not loop.last %} · {% endif %}{% endfor %}
+      </dd>
+    </dl>
+  </section>
+
+  <form class="filterbar" method="get" action="{{ imports_path }}/runs/{{ run.id }}">
+    <label for="action">Action</label>
+    <select id="action" name="action">
+      {% for choice in action_choices %}
+        <option value="{{ choice }}" {% if filters.action == choice %}selected{% endif %}>{{ choice|lower }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      {% for choice in status_choices %}
+        <option value="{{ choice }}" {% if filters.status == choice %}selected{% endif %}>{{ choice|lower }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Filter</button>
+    <a class="filter" href="{{ imports_path }}/runs/{{ run.id }}">Needs attention</a>
+  </form>
+
+  {% if rows %}
+    <table class="grid">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Record</th>
+          <th>What it would do</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row, item in rows %}
+          <tr>
+            <td>{{ row.action }}</td>
+            <td>
+              <strong>{{ item.name or item.natural_key }}</strong><br />
+              <span class="muted">{{ item.natural_key }}</span>
+              {% if row.target_point_id %}
+                <br /><a href="{{ points_path }}/{{ row.target_point_id }}">point #{{ row.target_point_id }}</a>
+              {% endif %}
+            </td>
+            <td>
+              {% if item.note %}<p class="muted">{{ item.note }}</p>{% endif %}
+              {% if item.changes %}
+                <dl class="payload">
+                  {% for field, change in item.changes.items() %}
+                    <dt>{{ field }}</dt>
+                    <dd><span class="muted">{{ change.before }}</span> → {{ change.after }}</dd>
+                  {% endfor %}
+                </dl>
+              {% endif %}
+              {% if item.candidates %}
+                <p class="muted">Weighed against:</p>
+                <ul class="candidates">
+                  {% for candidate in item.candidates %}
+                    <li>
+                      <a href="{{ points_path }}/{{ candidate.point_id }}">#{{ candidate.point_id }}</a>
+                      {{ candidate.name }} — {{ '%.0f'|format(candidate.distance_m) }} m,
+                      score {{ '%.2f'|format(candidate.score) }},
+                      {{ 'imported before' if candidate.imported_before else 'not imported' }}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if row.error %}<p class="error">{{ row.error }}</p>{% endif %}
+            </td>
+            <td>
+              <span class="badge badge-{{ row.status.value|lower }}">{{ row.status.value }}</span>
+              {% if row.decision %}
+                <br /><span class="muted">{{ row.decision.value|lower }}</span>
+                {% if row.decision_point_id %}
+                  <br /><span class="muted">→ #{{ row.decision_point_id }}</span>
+                {% endif %}
+              {% endif %}
+            </td>
+            <td>
+              {% if run.status.value == 'PLANNED' and row.action in ('conflict', 'remove')
+                    and (row.status.value == 'PLANNED'
+                         or (row.decision and row.decision.value == 'REJECTED')) %}
+                {% if item.candidates %}
+                  {# "This record *is* that point": the radio group is the whole safeguard — the
+                     server accepts a point only if it is one of these candidates, and the first is
+                     pre-selected so this button can never fall through to "create". #}
+                  <form method="post" action="{{ imports_path }}/runs/{{ run.id }}/items/{{ row.id }}/decision" class="decide">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+                    <input type="hidden" name="back" value="{{ query }}" />
+                    <input type="hidden" name="decision" value="APPROVED" />
+                    {% for candidate in item.candidates %}
+                      <label class="check">
+                        <input type="radio" name="point_id" value="{{ candidate.point_id }}"
+                               {% if loop.first %}checked{% endif %} />
+                        #{{ candidate.point_id }} {{ candidate.name }}
+                      </label>
+                    {% endfor %}
+                    <button type="submit">Same place — link it</button>
+                  </form>
+                {% endif %}
+                <form method="post" action="{{ imports_path }}/runs/{{ run.id }}/items/{{ row.id }}/decision" class="decide">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+                  <input type="hidden" name="back" value="{{ query }}" />
+                  {% if row.action == 'remove' %}
+                    <button type="submit" name="decision" value="APPROVED" class="danger">Remove the point</button>
+                  {% elif not item.feed_duplicate and not item.key_taken %}
+                    {# ⚠️ The same question `runner._decision_target` asks, off the same stored
+                       fields — a candidate count would hide this button where the server would
+                       have accepted the press, and show it where the server answers 400. Both
+                       halves: nothing left to create, and a key a second point could never be
+                       told apart under. #}
+                    <button type="submit" name="decision" value="APPROVED">Different place — create it</button>
+                  {% endif %}
+                  <button type="submit" name="decision" value="REJECTED" class="filter">Dismiss</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if page_count > 1 %}
+      <nav class="pager">
+        {% if page > 1 %}
+          <a href="{{ imports_path }}/runs/{{ run.id }}?{{ query }}&amp;page={{ page - 1 }}">← Previous</a>
+        {% endif %}
+        <span class="muted">Page {{ page }} of {{ page_count }} · {{ total }} items</span>
+        {% if page < page_count %}
+          <a href="{{ imports_path }}/runs/{{ run.id }}?{{ query }}&amp;page={{ page + 1 }}">Next →</a>
+        {% endif %}
+      </nav>
+    {% else %}
+      <p class="muted">{{ total }} item{{ '' if total == 1 else 's' }} in this list.</p>
+    {% endif %}
+  {% else %}
+    <p class="empty">
+      {% if filters.action == 'ATTENTION' %}
+        Nothing needs a decision — no conflicts, no proposed removals.
+      {% else %}
+        No items match this filter.
+      {% endif %}
+    </p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,78 @@
+{# A run's live state, and what to ask for next.
+
+   Rendered both inside the run page and on its own as the swap target of the two HTMX loops. The
+   trigger for the next step is **on this fragment**, so a fragment with nothing left to do simply
+   leaves it out — that is how both loops stop, with no script deciding anything.
+
+   ⚠️ No inline `style` either: the CSP allows only `style-src 'self'`, so the progress bar is a
+   real `<progress>` element styled from panel.css rather than a div with a width. #}
+<section
+  id="run-progress"
+  class="card"
+  {% if run.status.value == 'RUNNING' %}
+    hx-get="{{ imports_path }}/runs/{{ run.id }}/progress"
+    hx-trigger="every 2s"
+    hx-target="this"
+    hx-swap="outerHTML"
+  {% elif run.status.value == 'APPLYING' %}
+    hx-post="{{ imports_path }}/runs/{{ run.id }}/apply"
+    hx-trigger="load delay:300ms"
+    hx-target="this"
+    hx-swap="outerHTML"
+  {% endif %}
+>
+  <h2>
+    <span class="badge badge-{{ run.status.value|lower }}">{{ run.status.value }}</span>
+    {% if run.status.value == 'RUNNING' %}
+      Fetching and planning {{ source.display_name }}…
+    {% elif run.status.value == 'APPLYING' %}
+      Applying — {{ pending }} item{{ '' if pending == 1 else 's' }} to go
+    {% elif run.status.value == 'PLANNED' %}
+      Planned, nothing written yet
+    {% else %}
+      Run {{ run.id }}
+    {% endif %}
+  </h2>
+
+  {% if run.status.value in ('APPLYING', 'DONE') and item_total %}
+    <progress class="run-progress" value="{{ item_total - pending }}" max="{{ item_total }}">
+      {{ item_total - pending }} of {{ item_total }}
+    </progress>
+  {% endif %}
+
+  <dl class="payload">
+    <dt>Started</dt><dd>{{ run.started_at.strftime('%Y-%m-%d %H:%M:%S') }}</dd>
+    {% if run.finished_at %}
+      <dt>Finished</dt><dd>{{ run.finished_at.strftime('%Y-%m-%d %H:%M:%S') }}</dd>
+    {% else %}
+      {# ⚠️ The age, not only the timestamp. A worker beats every `INGEST_HEARTBEAT_ITEMS` records,
+         so a healthy run reads seconds old the whole way through — and a reader cannot tell that
+         from a clock time alone without knowing what "now" is on the server. `quiet_for` is
+         measured in the database and is `None` until it is worth remarking on. #}
+      <dt>Last sign of life</dt>
+      <dd>
+        {{ run.heartbeat_at.strftime('%Y-%m-%d %H:%M:%S') }}
+        {% if quiet_for %}<strong class="quiet">— quiet for {{ quiet_for }}s</strong>{% endif %}
+      </dd>
+    {% endif %}
+    {% if outcome %}
+      <dt>Items</dt>
+      <dd>{% for status, count in outcome.items() %}{{ count }} {{ status|lower }}{% if not loop.last %} · {% endif %}{% endfor %}</dd>
+    {% endif %}
+  </dl>
+
+  {% if run.error %}<p class="error" role="alert">{{ run.error }}</p>{% endif %}
+
+  {% if is_stale %}
+    {# The heartbeat has gone quiet: the task running this is almost certainly gone, and its source
+       stays locked until somebody says so. `fail_stale_run` re-checks under a row lock. #}
+    <p class="error" role="alert">
+      This run has not reported progress recently. The task running it may have been stopped —
+      failing it frees {{ source.display_name }} for a new sync.
+    </p>
+    <form method="post" action="{{ imports_path }}/runs/{{ run.id }}/fail-stale" class="actions">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+      <button class="danger" type="submit">Fail this run and free the source</button>
+    </form>
+  {% endif %}
+</section>

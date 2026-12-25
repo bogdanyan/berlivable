@@ -1,0 +1,190 @@
+{# One suggestion in full, plus the decision.
+
+   This is where *user-submitted* content reaches a page, so two rules apply and both are visible
+   in the markup: the payload is rendered by the recursive `field` macro below as escaped element
+   content only, and the single place a URL appears in an attribute (`img src`, the proof link) is
+   fed by `build_read_url` over a server-generated S3 key — never by anything the submitter typed.
+   Autoescaping is pinned in `templating.py` and a test greps this tree for the three ways to turn
+   it off — including inside comments, so none of them is spelled out here. Nesting the macro needs
+   no escape hatch anyway: a macro's own output is already markup. #}
+{% extends "base.html" %}
+{% block title %}Suggestion #{{ item.id }}{% endblock %}
+
+{% macro field(value) %}
+  {%- if value is none -%}
+    <span class="muted">—</span>
+  {%- elif value is mapping -%}
+    <dl class="payload">
+      {% for key, inner in value.items() %}
+        <dt>{{ key }}</dt>
+        <dd>{{ field(inner) }}</dd>
+      {% endfor %}
+    </dl>
+  {%- elif value is string -%}
+    {{ value }}
+  {%- elif value is sequence -%}
+    <ul class="payload-list">
+      {% for inner in value %}<li>{{ field(inner) }}</li>{% endfor %}
+    </ul>
+  {%- else -%}
+    {{ value }}
+  {%- endif -%}
+{% endmacro %}
+
+{% block content %}
+  <p class="muted"><a href="{{ suggestions_path }}?status={{ status }}">← Back to the queue</a></p>
+  <h1>Suggestion #{{ item.id }}</h1>
+  <p class="muted">
+    {{ item.suggestion_type.value }} ·
+    submitted by {{ item.username }} on {{ item.created_at.strftime('%Y-%m-%d %H:%M') }} ·
+    <span class="badge badge-{{ item.status.value|lower }}">{{ item.status.value }}</span>
+    {% if item.target_point_id %} · target point {{ item.target_point_id }}{% endif %}
+  </p>
+
+  {# Outside the `is_pending` guard on purpose: a refusal re-renders this page, and by then the row
+     may have been resolved by someone else — the decision form is gone, but the reason it is gone
+     is exactly what the operator needs to read. #}
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  {# Above the payload, not beside the resolution: this is the submitter's case for the change and
+     it is read *before* deciding. On a DELETE_POINT it is the only content there is — the contract
+     requires an empty payload, so without this the page says a point should go and never why.
+     ⚠️ Not to be confused with `resolution_reason` further down, which is the moderator's own note;
+     the headings say whose words each block holds. #}
+  {% if item.submitter_reason %}
+    <section class="card">
+      <h2>Submitter's reason</h2>
+      <p>{{ item.submitter_reason }}</p>
+    </section>
+  {% endif %}
+
+  {# Which place this is about. Without it an EDIT shows proposed values with nothing to
+     compare them against and a DELETE names nothing at all — its payload is empty by contract.
+     Absent for a CREATE, which has no target. The
+     link is built from an integer id, never from anything the submitter typed. #}
+  {% if target %}
+    <section class="card">
+      <h2>Target point</h2>
+      {% if target.found %}
+        <p>
+          <a href="{{ points_path }}/{{ target.id }}">#{{ target.id }} · {{ target.name }}</a>
+          {% if not target.is_active %}
+            <span class="badge badge-rejected">deleted</span>
+          {% endif %}
+        </p>
+        <dl class="payload">
+          <dt>address</dt><dd>{{ target.address or '—' }}</dd>
+          <dt>coordinates</dt><dd>{{ target.coordinates }}</dd>
+          <dt>season</dt><dd>{{ target.season }}</dd>
+        </dl>
+      {% else %}
+        {# Said, not hidden: the row is still resolvable, and rejecting it is the usual answer.
+           A row with no id at all is the same story one step further along, and both would be a
+           500 if the page insisted on a point. #}
+        {% if target.id %}
+          <p class="muted">Point #{{ target.id }} is no longer in the database.</p>
+        {% else %}
+          <p class="muted">This suggestion records no target point.</p>
+        {% endif %}
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {# The EDIT diff. `changes` is `None` for everything that is not an EDIT_POINT — an empty list
+     means an edit whose delta changes nothing the point does not already say, which is worth
+     stating rather than leaving as a blank space. #}
+  {% if changes is not none %}
+    <section class="card">
+      <h2>Proposed changes</h2>
+      {% if changes %}
+        <table class="grid">
+          <thead>
+            <tr><th>Field</th><th>Current</th><th>Proposed</th></tr>
+          </thead>
+          <tbody>
+            {% for change in changes %}
+              <tr>
+                <td>
+                  {{ change.field }}
+                  {# ⚠️ Stated because approval *replaces* the set: "water" beside "water, wifi"
+                     otherwise reads as an addition when it is a deletion. #}
+                  {% if change.replaces %}<div class="muted">replaces the set</div>{% endif %}
+                </td>
+                {# `or '—'` catches both empty sides a diff can have — a blank scalar and an
+                   emptied collection — which would otherwise render as an empty cell that reads
+                   as "not shown" rather than "nothing there". #}
+                <td>{{ field(change.current or '—') }}</td>
+                <td>{{ field(change.proposed or '—') }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="muted">Nothing in this delta differs from the point as it stands.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>Submitted payload</h2>
+    {# `payload`, not `item.suggested_data`: the same content in the contract's field order rather
+       than jsonb's (keys by length, then bytes) — see `review.ordered_payload`. #}
+    {{ field(payload) }}
+  </section>
+
+  {% if item.image_urls %}
+    <section class="card">
+      <h2>Images</h2>
+      <div class="thumbs">
+        {% for url in item.image_urls %}
+          <a href="{{ url }}" target="_blank" rel="noopener noreferrer">
+            <img class="thumb" src="{{ url }}" alt="Proposed image {{ loop.index }}" />
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if item.proof_of_ownership_url %}
+    <section class="card">
+      <h2>Ownership proof</h2>
+      {# Approving a suggestion that carries a proof flips `is_owner_verified`, so this document is
+         the thing being vouched for — it must be one click away, not a key to paste into MinIO. #}
+      <p>
+        <a href="{{ item.proof_of_ownership_url }}" target="_blank" rel="noopener noreferrer">
+          Open the submitted document
+        </a>
+      </p>
+      <p class="muted">Approving this suggestion marks the point as owner-verified.</p>
+    </section>
+  {% endif %}
+
+  {% if is_pending %}
+    <section class="card">
+      <h2>Decision</h2>
+      <form method="post" action="{{ suggestions_path }}/{{ item.id }}/resolve">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+        <input type="hidden" name="status" value="{{ status }}" />
+        <label for="reason">Reason — required to reject; the submitter sees this text.</label>
+        <textarea id="reason" name="reason" rows="3"
+                  maxlength="{{ max_reason_length }}">{{ reason }}</textarea>
+        <div class="actions">
+          <button type="submit" name="action" value="APPROVE">Approve</button>
+          <button class="danger" type="submit" name="action" value="REJECT">Reject</button>
+        </div>
+      </form>
+    </section>
+  {% else %}
+    <section class="card">
+      <h2>Resolution — the moderator's note</h2>
+      <dl class="payload">
+        <dt>resolved_at</dt>
+        <dd>{{ item.resolved_at.strftime('%Y-%m-%d %H:%M') if item.resolved_at else '—' }}</dd>
+        <dt>reviewed_by</dt>
+        <dd>{{ item.reviewed_by or '—' }}</dd>
+        <dt>reason</dt>
+        <dd>{{ item.resolution_reason or '—' }}</dd>
+      </dl>
+    </section>
+  {% endif %}
+{% endblock %}

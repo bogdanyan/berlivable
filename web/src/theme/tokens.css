@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-high: #eef2f7;
+  --color-border: #dde3ec;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-focus: #3b82f6;
+
+  --color-accent: #2dd4a7;
+  --color-accent-strong: #14b88a;
+  --color-on-accent: #06251d;
+  --color-blue: #3b82f6;
+  --color-brand-red: #e0362b;
+
+  --status-approved: #10b981;
+  --status-in-review: #3b82f6;
+  --status-pending: #f59e0b;
+  --status-error: #ef4444;
+
+  --tag-charging: #f59e0b;
+  --tag-toilet: #ef4444;
+  --tag-water: #38bdf8;
+  --tag-wifi: #3b82f6;
+  --tag-baby: #facc15;
+  --tag-cooling: #22d3ee;
+  --tag-dog: #42de5a;
+  --tag-other: #8a94a6;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --size-tap: 44px;
+  --size-button: 48px;
+  --size-category-tile: 80px;
+  --size-category-icon: 26px;
+  --size-icon: 22px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-tile: 40px;
+  --size-icon-tile-sm: 26px;
+  --size-map-filter-tile: 44px;
+  --nav-height: 58px;
+
+  --shadow-card: 0 6px 16px #00000033;
+
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --type-display-lg: 700 2.125rem/1.1 var(--font-display);
+  --type-display-md: 700 1.75rem/1.15 var(--font-display);
+  --type-headline-lg: 700 1.625rem/1.2 var(--font-display);
+  --type-headline-md: 600 1.5rem/1.2 var(--font-display);
+  --type-title-lg: 600 1.25rem/1.2 var(--font-display);
+  --type-title-md: 600 1rem/1.25 var(--font-display);
+  --type-body-lg: 400 1rem/1.4 var(--font-body);
+  --type-body-md: 400 0.875rem/1.4 var(--font-body);
+  --type-body-sm: 400 0.75rem/1.35 var(--font-body);
+  --type-label-lg: 600 0.875rem/1.4 var(--font-body);
+  --type-label-md: 500 0.75rem/1.35 var(--font-body);
+  --type-label-sm: 500 0.6875rem/1.35 var(--font-body);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #0a0e1a;
+    --color-surface: #141b2d;
+    --color-surface-high: #1c2438;
+    --color-border: #232b3e;
+    --color-text: #f8fafc;
+    --color-text-muted: #8a94a6;
+    --color-focus: #2dd4a7;
+  }
+}
+
+/* A theme chosen in the settings wins over the system's. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-high: #eef2f7;
+  --color-border: #dde3ec;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-focus: #3b82f6;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0a0e1a;
+  --color-surface: #141b2d;
+  --color-surface-high: #1c2438;
+  --color-border: #232b3e;
+  --color-text: #f8fafc;
+  --color-text-muted: #8a94a6;
+  --color-focus: #2dd4a7;
+}

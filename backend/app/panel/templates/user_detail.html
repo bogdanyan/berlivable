@@ -1,0 +1,94 @@
+{# One account, with its two levers.
+
+   The role change is a two-POST flow: submitting the select re-renders this page with the confirm
+   card below, whose form carries the same role plus `confirm`. The CSP forbids inline script, so
+   the confirmation is server-rendered rather than a `confirm()` dialog — which also means it
+   cannot be clicked past by a browser extension or a script-blocked page. #}
+{% extends "base.html" %}
+{% block title %}{{ target.username }}{% endblock %}
+
+{% block content %}
+  <p class="muted"><a href="{{ users_path }}">← All users</a></p>
+  <h1>{{ target.username }}</h1>
+
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+  <section class="card">
+    <dl class="payload">
+      <dt>ID</dt><dd>{{ target.id }}</dd>
+      <dt>Email</dt><dd>{{ target.email }}</dd>
+      <dt>Name</dt>
+      <dd>{{ (target.name ~ ' ' ~ target.surname) if target.name and target.surname else '—' }}</dd>
+      <dt>Role</dt><dd>{{ target.role.value }}</dd>
+      <dt>Sign-in</dt><dd>{{ 'email + password' if target.password_hash else 'Google only' }}</dd>
+      <dt>Registered</dt><dd>{{ target.created_at.strftime('%Y-%m-%d %H:%M') }}</dd>
+      <dt>State</dt>
+      <dd>
+        {% if target.is_active %}
+          <span class="badge badge-approved">ACTIVE</span>
+        {% else %}
+          <span class="badge badge-rejected">DEACTIVATED</span>
+        {% endif %}
+      </dd>
+    </dl>
+  </section>
+
+  {% if pending_role %}
+    <section class="card">
+      <h2>Confirm role change</h2>
+      <p>
+        This changes <strong>{{ target.username }}</strong> from
+        <strong>{{ target.role.value }}</strong> to <strong>{{ pending_role }}</strong>, and signs
+        them out of every device.
+        {% if pending_role != 'USER' %}
+          A {{ pending_role }} can act on other people's contributions.
+        {% endif %}
+      </p>
+      <form method="post" action="{{ users_path }}/{{ target.id }}/role" class="actions">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+        <input type="hidden" name="role" value="{{ pending_role }}" />
+        <input type="hidden" name="confirm" value="1" />
+        <button type="submit">Yes, make them {{ pending_role }}</button>
+        <a class="filter" href="{{ users_path }}/{{ target.id }}">Cancel</a>
+      </form>
+    </section>
+  {% else %}
+    <section class="card">
+      <h2>Role</h2>
+      <form method="post" action="{{ users_path }}/{{ target.id }}/role">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+        <label for="role">New role</label>
+        <select id="role" name="role">
+          {% for choice in role_choices %}
+            <option value="{{ choice }}" {% if target.role.value == choice %}selected{% endif %}>{{ choice }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Change role…</button>
+      </form>
+    </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>Account state</h2>
+    {% if is_self %}
+      <p class="muted">You cannot deactivate your own account.</p>
+    {% elif target.is_active %}
+      <p class="muted">
+        Deactivating signs this account out everywhere and refuses every future sign-in. Their
+        points, suggestions and votes are untouched, and this is reversible.
+      </p>
+      <form method="post" action="{{ users_path }}/{{ target.id }}/active" class="actions">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+        <input type="hidden" name="active" value="false" />
+        <button class="danger" type="submit">Deactivate account</button>
+      </form>
+    {% else %}
+      <p class="muted">This account cannot sign in. Reactivating restores access immediately.</p>
+      <form method="post" action="{{ users_path }}/{{ target.id }}/active" class="actions">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+        <input type="hidden" name="active" value="true" />
+        <button type="submit">Reactivate account</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

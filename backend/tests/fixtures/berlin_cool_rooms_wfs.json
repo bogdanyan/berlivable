@@ -1,0 +1,3548 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385220.67745125,
+     5815172.11367758
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 1,
+    "kuehle_raeume": "Lindenkirche",
+    "adresse": "Homburger Str. 48, 14197 Berlin",
+    "bezirk": "Charlottenburg-Wilmersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/charlottenburg-wilmersdorf/",
+    "oeffnungszeiten": "Mo - So: 10:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    385220.67745125,
+    5815172.11367758,
+    385220.67745125,
+    5815172.11367758
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.2",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390181.86673899,
+     5818618.94248848
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 2,
+    "kuehle_raeume": "Museum - Gropius Bau",
+    "adresse": "Niederkirchnerstraße 7, 10963 Berlin",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/friedrichshain-kreuzberg/",
+    "oeffnungszeiten": "Mo: 12:00 - 20:00 Uhr; \nMi - Fr: 12:00 - 20:00 Uhr; \nSa, So, Feiertage: 10:00 - 20:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es sind barrierefreie/ rollstuhlgerechte Toiletten im Untergeschoss und im ersten Obergeschoss zu finden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    390181.86673899,
+    5818618.94248848,
+    390181.86673899,
+    5818618.94248848
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.3",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391173.04048092,
+     5816690.8947915
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 3,
+    "kuehle_raeume": "Passionskirche am Marheinekeplatz",
+    "adresse": "Marheinekeplatz 1, 10961 Berlin",
+    "bezirk": "Friedrichshain-Kreuzberg",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/friedrichshain-kreuzberg/",
+    "oeffnungszeiten": "Mo - Mi: 14:00 - 18:00 Uhr \nFreitagnachmittag mobil mit Rad für gefährdete Personen im Quartier (aufsuchende Hilfe ca. 2 Std.)",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltung/Spiele und W-LAN, Sonnencreme und Sonnenhüte.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    391173.04048092,
+    5816690.8947915,
+    391173.04048092,
+    5816690.8947915
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.4",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     405483.04225651,
+     5822132.34338086
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 4,
+    "kuehle_raeume": "Quartiersmanagement Hellersdorfer Promenade",
+    "adresse": "Hellersdorfer Promenade 17, 12627 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo - Fr: 10:00 - 15:00 Uhr; \nDo: 10:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    405483.04225651,
+    5822132.34338086,
+    405483.04225651,
+    5822132.34338086
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.5",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     404467.70214939,
+     5822686.13791665
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 5,
+    "kuehle_raeume": "Stadtteilzentrum Hellersdorfer Terrassen",
+    "adresse": "Alte Hellersdorfer Straße 121, 12629 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo - Fr: 10:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Das WC ist nur eingeschränkt mit Rollstühlen nutzbar. \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    404467.70214939,
+    5822686.13791665,
+    404467.70214939,
+    5822686.13791665
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.6",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402036.85467067,
+     5823626.68590147
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 6,
+    "kuehle_raeume": "SOPHIA Berlin GmbH",
+    "adresse": "Walter-Felsenstein-Straße 13, 12687 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo - Fr: 08:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    402036.85467067,
+    5823626.68590147,
+    402036.85467067,
+    5823626.68590147
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.7",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402592.92730593,
+     5822897.90116192
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 7,
+    "kuehle_raeume": "SOPHIA Berlin GmbH",
+    "adresse": "Oppermannstraße 5, 12679 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo - Fr: 08:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    402592.92730593,
+    5822897.90116192,
+    402592.92730593,
+    5822897.90116192
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.8",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     404588.89986692,
+     5819913.90464691
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 8,
+    "kuehle_raeume": "Pflegewohnzentrum Kaulsdorf-Nord - Wohnpark am Cecilienplatz",
+    "adresse": "Lily-Braun-Str. 54, 12619 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo - So: 09:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Sie haben die Möglichkeit sich vor Hitze im Foyer zu schützen. Bitte melden Sie sich an der Rezeption.\nEs gibt Trinkwasser, Sitzgelegenheiten, Toiletten und Unterhaltungsangebote/Spiele.  \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    404588.89986692,
+    5819913.90464691,
+    404588.89986692,
+    5819913.90464691
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.9",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402078.35989247,
+     5822921.7468191
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 9,
+    "kuehle_raeume": "Bezirkszentralbibliothek Mark Twain - Im Freizeitforum",
+    "adresse": "Marzahner Promenade 54/55, 12679 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo, Di, Do, Fr: 10:00 - 19:30 Uhr\nMi: 14:00 - 19:30 Uhr\nSa: 10:00 - 14:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    402078.35989247,
+    5822921.7468191,
+    402078.35989247,
+    5822921.7468191
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.10",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     404535.87643909,
+     5820842.56570775
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 10,
+    "kuehle_raeume": "Stadtteilbibliothek Kaulsdorf-Nord, Im Forum Kienberg",
+    "adresse": "Neue Grottkauer Straße 5, 12619 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo, Di, Do: 12:00 - 19:00 Uhr\nMi, Fr: 09:00 - 13:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    404535.87643909,
+    5820842.56570775,
+    404535.87643909,
+    5820842.56570775
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.11",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     405403.19065905,
+     5820790.90580958
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 11,
+    "kuehle_raeume": "Evangelische Kirche Berlin-Hellersdorf",
+    "adresse": "Glauchauer Str. 7, 12627 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "So: 9:30 - 18:00 Uhr\n",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Um 10:00 Uhr findet normalerweise ein Gottesdienst statt.\nEs gibt Trinkwasser, Kaffee, Sitzgelegenheiten, Toiletten und Unterhaltungsangebote/Spiele und W-LAN. \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    405403.19065905,
+    5820790.90580958,
+    405403.19065905,
+    5820790.90580958
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.12",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     403180.81353768,
+     5822331.89715014
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 12,
+    "kuehle_raeume": "Stadtteilzentrum MOSAIK",
+    "adresse": "Altlandsberger Platz 2, 12685 Berlin\n(Eingang über Pritzhagener Weg)",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo-Fr: 8:30-18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt eine verschattete Terasse, Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltungsmöglichkeiten/Spiele und W-LAN.\nBei Bedarf sind Besuche außerhalb der regulären Öffnungszeiten nach vorheriger Anmeldung möglich. Bitte kontaktieren Sie hierzu das Stadtteilzentrum unter mosaik@wuhletal.de oder 030/54988183.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    403180.81353768,
+    5822331.89715014,
+    403180.81353768,
+    5822331.89715014
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.13",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     401785.98893355,
+     5822643.76010265
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 13,
+    "kuehle_raeume": "Stadtteilzentrum Marzahn-Mitte",
+    "adresse": "Marzahner Promenade 38, 12679 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo - Do: 10:00 - 16:00 Uhr\nFr: 10:00 - 14:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltungsmöglichkeiten/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    401785.98893355,
+    5822643.76010265,
+    401785.98893355,
+    5822643.76010265
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.14",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     405057.56792749,
+     5822007.39295475
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 14,
+    "kuehle_raeume": "AWO Stadtteilzentrum Hellersdorf-Nord",
+    "adresse": "Kastanienallee 53, 12627 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo: 09:00 - 15:30 Uhr\nDi: 09:00 - 15:00 Uhr (jeden 2. und 4. Di von 09:00 - 16:00 Uhr)\nMi: 09:00 - 15:30 Uhr\nDo: 09:00 - 16:00 Uhr\nFr: 09:00 - 13:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten und W-LAN. \nDer Zugang ist über eine Rampe möglich. Bei Bedarf helfen Ihnen die Mitarbeitenden bei der Bedienung der Tür. \nEin rollstuhlgerechtes WC ist vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    405057.56792749,
+    5822007.39295475,
+    405057.56792749,
+    5822007.39295475
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.15",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     404484.1445123,
+     5822082.75095152
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 15,
+    "kuehle_raeume": "SOS Familienzentrum- Stadtteilzentrum Hellersdorf Nord",
+    "adresse": "Alte Hellersdorferstr. 77, 12629 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo- Fr: 9:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten und Unterhaltungsmöglichkeiten/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    404484.1445123,
+    5822082.75095152,
+    404484.1445123,
+    5822082.75095152
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.16",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402024.83980847,
+     5818594.26137169
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 16,
+    "kuehle_raeume": "Stadtteilzentrum Biesdorf",
+    "adresse": "Heino-Schmieden-Weg 3, 12683 Berlin",
+    "bezirk": "Marzahn-Hellersdorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/marzahn-hellersdorf/",
+    "oeffnungszeiten": "Mo- Fr: 08:30 - 19:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten und Unterhaltungsmöglichkeiten/Spiele.\nAn Wochenenden finden regelmäßig Veranstaltungen statt.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    402024.83980847,
+    5818594.26137169,
+    402024.83980847,
+    5818594.26137169
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.17",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386474.61479434,
+     5821519.6021445
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 17,
+    "kuehle_raeume": "Stadtschloss-Treff Moabit",
+    "adresse": "Rostocker Str. 32, 10553 Berlin",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Mo - Fr: 12:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechter Zugang vorhanden.\nEs ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    386474.61479434,
+    5821519.6021445,
+    386474.61479434,
+    5821519.6021445
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.18",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391240.95206564,
+     5822001.71108701
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 18,
+    "kuehle_raeume": "Nachbarschaftszentrum Brunnentreff",
+    "adresse": "Brunnenstraße 145, 10115 Berlin-Mitte",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Mo: 10:00 - 19:00 Uhr; \nDi, Mi, Do: 10:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechter Zugang vorhanden.\nEs ist kein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    391240.95206564,
+    5822001.71108701,
+    391240.95206564,
+    5822001.71108701
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.19",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390977.60233143,
+     5820992.50340638
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 19,
+    "kuehle_raeume": "Begegnungsstätte „Mehr Mitte“",
+    "adresse": "Torstraße 190, 10155 Berlin-Mitte",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Mo - Fr: 09:30 – 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechter Zugang vorhanden.\nEs ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    390977.60233143,
+    5820992.50340638,
+    390977.60233143,
+    5820992.50340638
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.20",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387878.35436507,
+     5823953.87122308
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 20,
+    "kuehle_raeume": "Zukunftshaus Wedding",
+    "adresse": "Müllerstr. 56-58, 13349 Berlin",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Mi: 12:30 - 20:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltung/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    387878.35436507,
+    5823953.87122308,
+    387878.35436507,
+    5823953.87122308
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.21",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387368.71758956,
+     5820841.73136914
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 21,
+    "kuehle_raeume": "Heilandskirche - offene Kirche",
+    "adresse": "Thusneldaallee 1, 10551 Berlin",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Mi: 13:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten und Toiletten. Die Kirche ist frei bestuhlbar. \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    387368.71758956,
+    5820841.73136914,
+    387368.71758956,
+    5820841.73136914
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.22",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388046.43242848,
+     5820694.2118429
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 22,
+    "kuehle_raeume": "St. Johannis - offene Kirche",
+    "adresse": "Alt-Moabit 23-25, 10559 Berlin",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Mo, Mi, Fr: 12:00 bis 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es gibt Sitzgelegenheiten und Toiletten. \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388046.43242848,
+    5820694.2118429,
+    388046.43242848,
+    5820694.2118429
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.23",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     392069.85043632,
+     5819348.35311187
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 23,
+    "kuehle_raeume": "Stadtteilzentrum KREATIVHAUS",
+    "adresse": "Fischerinsel 3, 10179 Berlin",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Mo - Fr: 09:00 – 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltung/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    392069.85043632,
+    5819348.35311187,
+    392069.85043632,
+    5819348.35311187
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.24",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391506.7320139,
+     5819600.48082787
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 24,
+    "kuehle_raeume": "European School of Management and Technology (ESMT) im ehemaligen Staatsratsgebäude der DDR",
+    "adresse": "Schlossplatz 1, 10178 Berlin",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Eingangsbereich und Gartenanlage: \nMo bis Fr: 8:00 - 21:00 Uhr \nSa, So, Feiertage: 10:00 - 21:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Im Foyer im Erdgeschoss der Hochschule gibt es Trinkwasser, Sitzgelegenheiten, Toiletten und W-LAN.\nDort befindet sich außerdem ein Café, welches Mo - Fr: 8:00 - 16:00 Uhr geöffnet ist.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    391506.7320139,
+    5819600.48082787,
+    391506.7320139,
+    5819600.48082787
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.25",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391503.19608926,
+     5819465.35884068
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 25,
+    "kuehle_raeume": "Flussbadgarten",
+    "adresse": "Friedrichsgracht/Sperlingsgasse\n10117 Berlin\n",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Mo - So: 08:00 - 19:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Hinweis: Beim Flussbadgarten handelt es sich ausschließlich um einen Außenbereich! \nZahlreiche Bäume sorgen hier für viel Schatten und es stehen Liegestühle zur Verfügung. \nZudem gibt es Duschen und Wasserbecken zur Abkühlung, sowie Trinkwasser und Toiletten.\nDirekt nebenan befindet sich die ESMT Hochschule, die als Kühler Raum zur Verfügung steht."
+   },
+   "bbox": [
+    391503.19608926,
+    5819465.35884068,
+    391503.19608926,
+    5819465.35884068
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.26",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388082.00611633,
+     5823344.51443951
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 26,
+    "kuehle_raeume": "Ev. Kapernaumkirche",
+    "adresse": "Seestr. 34, 13353, Berlin",
+    "bezirk": "Mitte",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/mitte/",
+    "oeffnungszeiten": "Mi: 16:00 - 18:30 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Im Gemeindehaus in der Nähe (Kladower Damm 369, 14089 Berlin) ist ein Plattformlift vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388082.00611633,
+    5823344.51443951,
+    388082.00611633,
+    5823344.51443951
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.27",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395901.47168402,
+     5809943.54043185
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 27,
+    "kuehle_raeume": "Nachbarschaftstreff Waschhaus-Café",
+    "adresse": "Eugen-Bolz-Kehre 12, 12351 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo, Di, Do: 10:00 - 17:00 Uhr; \nMi, Fr: 10:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    395901.47168402,
+    5809943.54043185,
+    395901.47168402,
+    5809943.54043185
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.28",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393525.23909592,
+     5815415.57187036
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 28,
+    "kuehle_raeume": "Bürgerzentrum Neukölln",
+    "adresse": "Werbellinstraße 42, 12053 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Di, Mi: 09:00 - 15.00 Uhr; \nDo: 09:00 - 17:00 Uhr; \nFr: 09:00 - 14:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    393525.23909592,
+    5815415.57187036,
+    393525.23909592,
+    5815415.57187036
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.29",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394115.83738659,
+     5814590.04836829
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 29,
+    "kuehle_raeume": "Nachbarschaftshaus am Körnerpark",
+    "adresse": "Schierker Str. 53a, 12051 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo - Fr: 9:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    394115.83738659,
+    5814590.04836829,
+    394115.83738659,
+    5814590.04836829
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.30",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395005.35049163,
+     5809815.6176362
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 30,
+    "kuehle_raeume": "Quartiersmanagement Gropiusstadt Nord",
+    "adresse": "Martin-Luther-King-Weg 6, 12353 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo - Do: 09:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    395005.35049163,
+    5809815.6176362,
+    395005.35049163,
+    5809815.6176362
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.31",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397771.14392615,
+     5808449.66356341
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 31,
+    "kuehle_raeume": "Seniorenfreizeitstätte Alt-Rudow 60a",
+    "adresse": "Alt-Rudow 60a, 12355 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo - Do: 09:00 - 16:00 Uhr; \nFr: 09:00 - 12:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    397771.14392615,
+    5808449.66356341,
+    397771.14392615,
+    5808449.66356341
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.32",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395442.91158562,
+     5809448.1061607
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 32,
+    "kuehle_raeume": "Seniorenfreizeitstätte Gemeinschaftshaus Gropiusstadt",
+    "adresse": "Bat-Yam-Platz 1, 12353 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo: 10:00 - 14:00 Uhr; \nDi-Fr: 10:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    395442.91158562,
+    5809448.1061607,
+    395442.91158562,
+    5809448.1061607
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.33",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396254.80183149,
+     5813904.43145881
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 33,
+    "kuehle_raeume": "Stadtteilzentrum Köllnische Heide \"Mittendrin\"",
+    "adresse": "Sonnenallee 319, 12057 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo: 13:00 - 16:00 Uhr;\nDi: 09:30 - 16:30 Uhr; \nMi: 09:30 - 18.00 Uhr; \nDo: 09:00 - 16:30 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es ist kein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    396254.80183149,
+    5813904.43145881,
+    396254.80183149,
+    5813904.43145881
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.34",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393036.09439978,
+     5814918.69404291
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 34,
+    "kuehle_raeume": "Tee- und Wärmestube Neukölln",
+    "adresse": "Weisestraße 34, 12049 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo, Mi, So:  15:00 - 19:00 Uhr; \nDi (Öffnungstag für Frauen): 10:00 - 15:00 Uhr; \nDo: 09:00 – 14:00 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    393036.09439978,
+    5814918.69404291,
+    393036.09439978,
+    5814918.69404291
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.35",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395427.54557212,
+     5809496.39092128
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 35,
+    "kuehle_raeume": "Gertrud-Junge-Bibliothek",
+    "adresse": "Bat-Yam-Platz 1, 12353 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo: 11:00 - 15:00 Uhr; \nDi - Do: 13:00 - 19:00 Uhr; \nFr: 11:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt einen rollstuhlgerechten Zugang zur Erwachsenen - und zur Jugendbibliothek.\nEs gibt kein rollstuhlgerechtes WC in der Erwachsenenbibliothek.\nEs gibt ein rollstuhlgerechtes WC in der Jugendbibliothek.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    395427.54557212,
+    5809496.39092128,
+    395427.54557212,
+    5809496.39092128
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.36",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394855.55097404,
+     5815625.8878229
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 36,
+    "kuehle_raeume": "Quartiersmanagement Harzer Straße",
+    "adresse": "Treptower Straße 23, 12059 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo - Do: 10:00 - 17:00 Uhr;\nFr: 10:00 - 14:00 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    394855.55097404,
+    5815625.8878229,
+    394855.55097404,
+    5815625.8878229
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.37",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393645.60247146,
+     5808690.63165361
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 37,
+    "kuehle_raeume": "Stadtteilzentrum Buckow",
+    "adresse": "Christoph-Ruden-Str. 9, 12349 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo - Fr: 10:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Ein rollstuhlgerechter Zugang ist vorhanden.\nEs ist kein rollstuhlgerechtes WC vorhanden.\nEs gibt WLAN und Beschäftigungsmöglichkeiten. Das Mitbringen von Haustieren ist erlaubt.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    393645.60247146,
+    5808690.63165361,
+    393645.60247146,
+    5808690.63165361
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.38",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393063.89345108,
+     5816888.08395961
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 38,
+    "kuehle_raeume": "elele Nachbarschaftszentrum",
+    "adresse": "Hobrechtstraße 55, 12047 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo - Fr: 15:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es gibt WLAN und Beschäftigungsmöglichkeiten (Spiele und Spielgeräte). Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    393063.89345108,
+    5816888.08395961,
+    393063.89345108,
+    5816888.08395961
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.39",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395468.18053891,
+     5809798.18362365
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 39,
+    "kuehle_raeume": "Frauen-Café Gropiusstadt",
+    "adresse": "Löwensteinring 22 A\n12353 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo - Di: 10:00 -15:00 Uhr (je nach Raumbelegung)\nMi - Do: 10:00 -17:00 Uhr (je nach Raumbelegung)\n",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "FLINTA Cafe (+Kinder): Es gibt WLAN, Spiele und Spielgeräte.\nDas Mitbringen von Hunden ist erlaubt.\nEin rollstuhlgerechter Zugang ist vorhanden.\nEs ist kein rollstuhlgerechtes WC vorhanden.\nDas aktuelle Tagesprogramm ist einsehbar auf der Website https://www.frauencafe-gropiusstadt.de/cafe-kalender\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    395468.18053891,
+    5809798.18362365,
+    395468.18053891,
+    5809798.18362365
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.40",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396350.06282932,
+     5809206.46036757
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 40,
+    "kuehle_raeume": "Kreisler",
+    "adresse": "Joachim-Gottschalk-Weg 21, 12353 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mi - Fr: 14:00 - 19:00 Uhr\nSa: 11:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Ein rollstuhlgerechter Zugang ist vorhanden.\nEs ist kein rollstuhlgerechtes WC vorhanden.\nDie Mitnahme von Haustieren ist erlaubt.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    396350.06282932,
+    5809206.46036757,
+    396350.06282932,
+    5809206.46036757
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.41",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393491.14842875,
+     5816679.93676872
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 41,
+    "kuehle_raeume": "Evangelische Kirchengemeinde *Nikodemus - Kulturkirche* im Reuterkiez",
+    "adresse": "Nansenstraße 12, 12047 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Di-Do: 12:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es gibt Spiele und Spielgeräte, WLAN sowie ein Café mit Snacks und Getränken.\nDie Mitnahme von Hunden ist erlaubt.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    393491.14842875,
+    5816679.93676872,
+    393491.14842875,
+    5816679.93676872
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.42",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394153.97201528,
+     5814694.60101872
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 42,
+    "kuehle_raeume": "Magdalenenkirche - Ev. Kirchengemeinde Rixdorf",
+    "adresse": "Karl-Marx-Str. 201- 203, 12055 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo - Fr: 13:00 - 18:00 Uhr (bis 28.08. geöffnet)",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Bei Bedarf kann eine mobile Rampe zur Verfügung gestellt werden.\nEin rollstuhlgerechtes WC ist nicht vorhanden.\nEs gibt Trinkwasser, Sitzgelegenheiten, Toiletten, sowie Klappliegen. \nDie Mitnahme von Haustieren ist erlaubt.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    394153.97201528,
+    5814694.60101872,
+    394153.97201528,
+    5814694.60101872
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.43",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393434.89220241,
+     5816122.8982052
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 43,
+    "kuehle_raeume": "Quartiersmanagement Donaustraße Nord",
+    "adresse": "Donaustraße 7, 12043 Berlin",
+    "bezirk": "Neukölln",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/neukoelln/",
+    "oeffnungszeiten": "Mo, Di, Do: 10:00 - 13:00 Uhr;  14:00 - 17:00 Uhr\nMi: 10:00 - 13:00 Uhr; 14:00 - 18:00 Uhr\nFr: 10:00 - 14:00 Uhr\n",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Am Eingang befindet sich eine kleine Türschwelle.\nBei geschlossener Eingangstür kann die Klingel betätigt werden.\nEin rollstuhlgerechtes WC ist nicht vorhanden.\nEs gibt Trinkwasser, Sitzgelegenheiten, Toiletten. Unterhaltungsmöglichkeiten/Spiele und W-LAN.  \nDie Mitnahme von Haustieren ist erlaubt.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    393434.89220241,
+    5816122.8982052,
+    393434.89220241,
+    5816122.8982052
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.44",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391712.55657189,
+     5825526.73448323
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 44,
+    "kuehle_raeume": "Rathaus Pankow",
+    "adresse": "Breite Str. 24a-26, 13187 Berlin",
+    "bezirk": "Pankow",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/pankow/",
+    "oeffnungszeiten": "Mo - Fr: 06:00 - 19:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechter Zugang mittels Fahrstuhl über den Seiten- und Nebeneingang möglich.\nEs ist mindestens ein rollstuhlgerechtes WC und Trinkwasserzugang vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    391712.55657189,
+    5825526.73448323,
+    391712.55657189,
+    5825526.73448323
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.45",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     396140.03756866,
+     5824488.40968064
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 45,
+    "kuehle_raeume": "Rathaus Weißensee",
+    "adresse": "Berliner Allee 252-260, 13088 Berlin",
+    "bezirk": "Pankow",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/pankow/",
+    "oeffnungszeiten": "Mo - Fr: 06:00 - 19:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt einen rollstuhlgerechten ebenerdigen Zugang zum Gebäude über einen Nebeneingang.\nEs ist ein Fahrstuhl innerhalb des Gebäudes vorhanden.\nEs ist mindestens ein rollstuhlgerechtes WC und Trinkwasserzugang vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    396140.03756866,
+    5824488.40968064,
+    396140.03756866,
+    5824488.40968064
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.46",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     393345.63009567,
+     5822496.41537501
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 46,
+    "kuehle_raeume": "Campus Fröbelstraße",
+    "adresse": "Fröbelstr. 17 Haus 6, 10405 Berlin",
+    "bezirk": "Pankow",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/pankow/",
+    "oeffnungszeiten": "Mo - Fr: 06:00 - 19:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhgerechter Zugang mittels Fahrstuhl über den Nebeneingang zum Haus 6 möglich.\nEs ist ein rollstuhlgerechtes WC und Trinkwasserzugang vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    393345.63009567,
+    5822496.41537501,
+    393345.63009567,
+    5822496.41537501
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.47",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398084.93195689,
+     5832804.06348882
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 47,
+    "kuehle_raeume": "Stadtteilbibliothek Buch",
+    "adresse": "Wiltbergstraße 19-23, 13125 Berlin",
+    "bezirk": "Pankow",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/pankow/",
+    "oeffnungszeiten": "Mo, Do, Fr: 13:00 - 19:00 Uhr; \nDi: 10:00 - 16:00 Uhr; \nMi: 13:00 - 17:00 Uhr; \nSa: 10:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt einen rollstuhlgerechten Zugang mittels Fahrstuhl bzw. einen ebenerdigen Zugang über das Parkdeck.\nEs ist ein rollstuhlgerechtes WC und Trinkwasserzugang vorhanden. \nDie Bibliothek ist klimatisiert. \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    398084.93195689,
+    5832804.06348882,
+    398084.93195689,
+    5832804.06348882
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.48",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     395082.49073348,
+     5823139.08659565
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 48,
+    "kuehle_raeume": "Familienzentrum Weißensee",
+    "adresse": "Mahlerstr. 4, 13088 Berlin",
+    "bezirk": "Pankow",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/pankow/",
+    "oeffnungszeiten": "Mo, Di, Mi, Do: 10:00 - 17:30 Uhr, \nFr: 10:00 - 16:30 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Das Familienzentrum ist rollstuhlgerecht zugänglich. \nEs ist ein Fahrstuhl vorhanden, um alle Bereiche zu erreichen. \nEin Trinkwasserzugang ist vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    395082.49073348,
+    5823139.08659565,
+    395082.49073348,
+    5823139.08659565
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.49",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     391986.19768296,
+     5821314.10242321
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 49,
+    "kuehle_raeume": "Stadtteilzentrum Prenzlauer Berg",
+    "adresse": "Fehrbelliner Str. 92, 10119 Berlin",
+    "bezirk": "Pankow",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/pankow/",
+    "oeffnungszeiten": "Mo - Do: 09:00 - 18:00 Uhr;\nFr: 09:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Der Zugang ist barrierefrei in Hochparterre (1. Stock) durch einen Aufzug im Hof möglich. Die Türen dorthin können alle mit einem Türöffner geöffnet werden. Es ist ein barrierefreies WC sowie ein Wickeltisch vorhanden. Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltung/Spiele und W-LAN. Die Mitarbeiter*innen können auch vor Ort zur Unterstützung angefragt werden (Tel.: 030-44383 - 713).\nEs erfolgt keine medizinische Betreuung.\n"
+   },
+   "bbox": [
+    391986.19768296,
+    5821314.10242321,
+    391986.19768296,
+    5821314.10242321
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.50",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     394142.82605646,
+     5825813.34285767
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 50,
+    "kuehle_raeume": "Nachbarschaftshaus Heinersdorf Alte Apotheke",
+    "adresse": "Romain-Rolland-Str. 112, 13089 Berlin",
+    "bezirk": "Pankow",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/pankow/",
+    "oeffnungszeiten": "Mo - Fr: 11:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltungsmöglichkeiten/Spiele,  W-LAN, sowie eine Bibliothek.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    394142.82605646,
+    5825813.34285767,
+    394142.82605646,
+    5825813.34285767
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.51",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385742.19491117,
+     5825499.93060281
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 51,
+    "kuehle_raeume": "Büro für Bürgerbeteiligung",
+    "adresse": "Scharnweberstraße 55a, 13405 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Di: 10:00 - 18:00 Uhr; \nMi, Do: 10:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es ist kein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    385742.19491117,
+    5825499.93060281,
+    385742.19491117,
+    5825499.93060281
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.52",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388483.16524735,
+     5828618.57666808
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 52,
+    "kuehle_raeume": "FACE Familienzentrum",
+    "adresse": "Wilhelmsruher Damm 159, 13439 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo, Mi, Fr: 08:00 - 16:00 Uhr; \nDi, Do: 10:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388483.16524735,
+    5828618.57666808,
+    388483.16524735,
+    5828618.57666808
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.53",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388414.06760134,
+     5829630.579768
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 53,
+    "kuehle_raeume": "Stadtteilzentrum Ribbeck-Haus",
+    "adresse": "Senftenberger Ring 54, 13435 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo, Mi, Fr: 09:00 - 16:00 Uhr;\nDi, Do: 10:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388414.06760134,
+    5829630.579768,
+    388414.06760134,
+    5829630.579768
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.54",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384714.24053606,
+     5826260.08672359
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 54,
+    "kuehle_raeume": "Tek Dream Event - Flohr Saal",
+    "adresse": "Flohrstr. 19, 13507 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - Fr: 12:00 - 17:00 Uhr; \nSa, So: 12:00 - 16:30 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Der Raum ist klimatisiert. \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    384714.24053606,
+    5826260.08672359,
+    384714.24053606,
+    5826260.08672359
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.55",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     390165.98935164,
+     5825718.47149683
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 55,
+    "kuehle_raeume": "Begegnungszentrum der Träger gGmbH",
+    "adresse": "Provinzstraße 84, 13409 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - So: 10:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es ist kein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    390165.98935164,
+    5825718.47149683,
+    390165.98935164,
+    5825718.47149683
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.56",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387309.07629398,
+     5827113.40987885
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 56,
+    "kuehle_raeume": "Interkulturelles Zentrum BKK Linde",
+    "adresse": "Wilhelm-Gericke-Str. 42, 13437 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo, Mi, Do, Fr: 10:00 – 19:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es ist kein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    387309.07629398,
+    5827113.40987885,
+    387309.07629398,
+    5827113.40987885
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.57",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384387.79245674,
+     5827950.62286497
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 57,
+    "kuehle_raeume": "Immanuel Stadtteilzentrum Borsigwalde",
+    "adresse": "Ziekowstraße 112/114, 13509 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - Do: 09:00 - 17:00 Uhr;\nFr: 09:00 - 12:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltung/Spiele. Da die Öffnungszeiten  variieren können bitten wir Sie, uns vorab kurz telefonisch zu kontaktieren.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    384387.79245674,
+    5827950.62286497,
+    384387.79245674,
+    5827950.62286497
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.58",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387882.84159965,
+     5830606.66490989
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 58,
+    "kuehle_raeume": "Seniorenfreizeitstätte Lübars",
+    "adresse": "Am Vierrutenberg 2, 13469 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - Fr: 08.00 - 16.00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Sitzgelegeneheiten, Trinkwasser, Toiletten, Unterhaltung, Spiele und WLAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    387882.84159965,
+    5830606.66490989,
+    387882.84159965,
+    5830606.66490989
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.59",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     383200.85205398,
+     5828424.88591449
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 59,
+    "kuehle_raeume": "Seniorenfreizietstätte \"Adele\"",
+    "adresse": "Adelheidallee 5-7 13507 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - Fr: 10:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Sitzgelegenheiten, Trinkwasser und Toiletten. Eine Liegemöglichkeit ist vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    383200.85205398,
+    5828424.88591449,
+    383200.85205398,
+    5828424.88591449
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.60",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     379025.39722639,
+     5830212.31542203
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 60,
+    "kuehle_raeume": "Seniorenfreizeitstätte Heiligensee",
+    "adresse": "Alt-Heiligensee 39, 13503 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - Di: 13:00 - 16:30 Uhr;\nDo - Fr: 12:30 - 16:30 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Toiletten, Sitzgelegenheiten, W-LAN und Spiele.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    379025.39722639,
+    5830212.31542203,
+    379025.39722639,
+    5830212.31542203
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.61",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     383254.4183104,
+     5827779.49108202
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 61,
+    "kuehle_raeume": "Seniorenfreizeitstätte - Freizeitclub Tegel",
+    "adresse": "Alt-Tegel 43, 13507 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo: 12:00 - 16:30 Uhr;\nDo: 11:00 - 16:30 Uhr;\nFr: 11:00 - 16:30 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Sitzgelegenheit und Toiletten.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    383254.4183104,
+    5827779.49108202,
+    383254.4183104,
+    5827779.49108202
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.62",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385802.46361819,
+     5831362.98909105
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 62,
+    "kuehle_raeume": "Hermsdorfer Seniorenfüchse",
+    "adresse": "Berliner Str. 105-107, 13467 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo – Fr: 10:00 – 16:30 Uhr;\nDo: 10:00 - 17:30 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Sitzgelegenheit und Toiletten.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    385802.46361819,
+    5831362.98909105,
+    385802.46361819,
+    5831362.98909105
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.63",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389165.53987643,
+     5829374.1001945
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 63,
+    "kuehle_raeume": "Märkischer Seniorentreff",
+    "adresse": "Senftenberger Ring 34a, 13435 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - Fr:  08:30 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Sitzgelegenheit und Toiletten.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    389165.53987643,
+    5829374.1001945,
+    389165.53987643,
+    5829374.1001945
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.64",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388898.34008027,
+     5825287.97887367
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 64,
+    "kuehle_raeume": "Seniorenfreizeitstätte Am Schäfersee",
+    "adresse": "Stargardtstr. 3, 13407 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - Fr: 10:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Sitzgelegenheit und Toiletten.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388898.34008027,
+    5825287.97887367,
+    388898.34008027,
+    5825287.97887367
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.65",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386162.8485439,
+     5829818.3146118
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 65,
+    "kuehle_raeume": "Tageszentrum Waidmannslust",
+    "adresse": "Waidmannsluster Damm 174, 13469 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - Do: 10:00 - 16:00 Uhr\nFr: 10:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten und Unterhaltungsangebote/Spiele.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    386162.8485439,
+    5829818.3146118,
+    386162.8485439,
+    5829818.3146118
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.66",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386527.88688387,
+     5827926.14976018
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 66,
+    "kuehle_raeume": "Rathaus Reinickendorf - Haupthalle (Foyer)",
+    "adresse": "Eichborndamm 215, 13437 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - Fr: 06:00 - 20:00 Uhr",
+    "rollstuhlgerechter_zugang": "Rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten und Toiletten.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    386527.88688387,
+    5827926.14976018,
+    386527.88688387,
+    5827926.14976018
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.67",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     384412.72672219,
+     5832924.97822038
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 67,
+    "kuehle_raeume": "Johanneskirche",
+    "adresse": "Zeltinger Platz 18, 13465 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - So: 10:00-18:00 Uhr \n(nicht während Veranstaltungen)",
+    "rollstuhlgerechter_zugang": "Rollstuhlgerecht",
+    "hinweis": "Es gibt Sitzgelegenheiten.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    384412.72672219,
+    5832924.97822038,
+    384412.72672219,
+    5832924.97822038
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.68",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     381389.74751128,
+     5830318.99901021
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 68,
+    "kuehle_raeume": "Raum der Stille im Diakoniezentrum Heiligensee",
+    "adresse": "Keilerstr. 21, 13503 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - So: 08:00 - 21:00 Uhr",
+    "rollstuhlgerechter_zugang": "Rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten und Unterhaltungsangebote/Spiele.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    381389.74751128,
+    5830318.99901021,
+    381389.74751128,
+    5830318.99901021
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.69",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388397.63622467,
+     5828615.07758413
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 69,
+    "kuehle_raeume": "Ev. Apostel-Petrus-Kirchengemeinde",
+    "adresse": "Wilhelmsruher Damm 161, 13439 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo-Fr: 9:00-15:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten und Toiletten. Ein Aufzug ist vorhanden und wird von den Mitarbeitenen bedient.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388397.63622467,
+    5828615.07758413,
+    388397.63622467,
+    5828615.07758413
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.70",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     379838.16926525,
+     5827204.17143533
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 70,
+    "kuehle_raeume": "Jesus-Christus-Kirche",
+    "adresse": "Schwarzspechtweg 1-3, 13505 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Fr, Sa: 12:00 - 18:00 Uhr;\nSo: 10:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten und Toiletten.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    379838.16926525,
+    5827204.17143533,
+    379838.16926525,
+    5827204.17143533
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.71",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386380.21192227,
+     5825786.29992303
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 71,
+    "kuehle_raeume": "Segenskirche",
+    "adresse": "Auguste-Viktoria-Allee 16F, 13403 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo: 15:00 - 17:00 Uhr;\nDo: 16:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es gibt Sitzgelegenheiten.\nEine Rampe steht zur Verfügung. Die Nutzung ist möglich, sofern entsprechendes Personal vor Ort ist.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    386380.21192227,
+    5825786.29992303,
+    386380.21192227,
+    5825786.29992303
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.72",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385796.61395777,
+     5825759.83745668
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 72,
+    "kuehle_raeume": "Kapelle St. Rita",
+    "adresse": "General-Woyna-Straße 55, 13403 Berlin",
+    "bezirk": "Reinickendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/reinickendorf/",
+    "oeffnungszeiten": "Mo - So: 8:30 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten und W-LAN. \nAn Tagen mit Hitzewarnstufe bietet das angrenzende Stadtteilzentrum Quäkerkiez eine Betreuung zu folgenden Öffnungszeiten an: \nMo: 8:30 - 15:00 Uhr\nDi-Do: 8:30 - 17:00 Uhr \nFr: 8:30 - 16:00 Uhr\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    385796.61395777,
+    5825759.83745668,
+    385796.61395777,
+    5825759.83745668
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.73",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     382860.55174027,
+     5822707.01441988
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 73,
+    "kuehle_raeume": "Christophoruskirche",
+    "adresse": "Schuckertdamm 336 - 340, 13629 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Offene Sommerkirche\n1. Sonntag im Monat, 16:00 - 18:00 Uhr, 17:00 Uhr - 30 Minuten Konzert (Termine: 05.07., 02.08.)\noffene Kirche jeden Donnerstag von 16:00  -18:00 Uhr vom 07.05. bis 10.09. (ohne Programm mit Kirchwächter:innen)",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    382860.55174027,
+    5822707.01441988,
+    382860.55174027,
+    5822707.01441988
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.74",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     373846.71360736,
+     5821712.45283805
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 74,
+    "kuehle_raeume": "Dorfkirche Alt-Staaken",
+    "adresse": "Nennhauser Damm 72, 13591 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Von April bis September an ausgewählten Samstagen und Sonntagen geöffnet:\n29.08.: 10:00 - 15:00 Uhr \n12.09.: 10:00 - 15:00 Uhr \n26.09.: 10:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechter Zugang vorhanden.\nEs ist keine Toilette vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    373846.71360736,
+    5821712.45283805,
+    373846.71360736,
+    5821712.45283805
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.75",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     373916.20639388,
+     5813171.21636647
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 75,
+    "kuehle_raeume": "Dorfkirche Kladow",
+    "adresse": "Kladower Damm 369, 14089 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Mo - So: 08:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Im Gemeindehaus in der Nähe (Kladower Damm 369, 14089 Berlin) ist ein Plattformlift vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    373916.20639388,
+    5813171.21636647,
+    373916.20639388,
+    5813171.21636647
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.76",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     377125.07573167,
+     5820554.12821726
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 76,
+    "kuehle_raeume": "Melanchthon-Kirche",
+    "adresse": "Melanchthonplatz 1, 13595 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Di: 16:30 - 18:30 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    377125.07573167,
+    5820554.12821726,
+    377125.07573167,
+    5820554.12821726
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.77",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     375079.3205912,
+     5823724.91733141
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 77,
+    "kuehle_raeume": "Paul-Gerhardt-Gemeindezentrum mit Café",
+    "adresse": "Im Spektefeld 26, 13589 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Mo: 10:00 - 18:00 Uhr; \nDi - Do: 10:00 - 20:00 Uhr; \nFr: 13:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    375079.3205912,
+    5823724.91733141,
+    375079.3205912,
+    5823724.91733141
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.78",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378253.78711853,
+     5822440.19313756
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 78,
+    "kuehle_raeume": "St. Nikolai-Kirche",
+    "adresse": "Reformationsplatz 1, 13597 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Mo - Sa: 12:00 -14:00 Uhr; \nSo: Nach dem Gottesdienst bis 14:00 Uhr\n\nAn besonders heißen Tagen erfolgt nach Möglichkeit eine verlängerte Öffnung der St. Nikolai-Kirche. Aktuelle Informationen hierzu werden über die Website sowie den Social-Media-Kanal der Kirchengemeinde bereitgestellt. Interessierte Bürgerinnen und Bürger, die sich an der Umsetzung des Angebotes beteiligen möchten, finden auf der Seite St. Nikolai als Hitzeschutzraum ergänzende Informationen.",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechter Zugang vorhanden.\nDie Toiletten sind nicht rollstuhlgerecht zugänglich.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    378253.78711853,
+    5822440.19313756,
+    378253.78711853,
+    5822440.19313756
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.79",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     372824.9011385,
+     5814398.97461347
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 79,
+    "kuehle_raeume": "Schilfdachkapelle",
+    "adresse": "Gottfried-Arnold-Weg 10, 14089 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Mo - Fr: 08:00 Uhr bis Sonnenuntergang (mind. 18:00 Uhr)",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    372824.9011385,
+    5814398.97461347,
+    372824.9011385,
+    5814398.97461347
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.80",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     377783.63478425,
+     5826027.49944767
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 80,
+    "kuehle_raeume": "Stiftskirche im Johannesstift",
+    "adresse": "Schönwalder Allee 26, 13587 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "So: 13:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    377783.63478425,
+    5826027.49944767,
+    377783.63478425,
+    5826027.49944767
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.81",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378420.93047532,
+     5825685.53266232
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 81,
+    "kuehle_raeume": "Wichernkirche",
+    "adresse": "Wichernstraße 21, 13587 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Mo - So: 08:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechter Zugang vorhanden.\nEs ist ein rollstuhlgerechtes WC im Gemeindehaus nebenan vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    378420.93047532,
+    5825685.53266232,
+    378420.93047532,
+    5825685.53266232
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.82",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     374766.00095848,
+     5824261.89537383
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 82,
+    "kuehle_raeume": "Quartiersmanagement Falkenhagener Feld West - Kiezstube",
+    "adresse": "Kraepelinweg 1, 13589 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Mo, Mi, Do: 11:00 – 15:00 Uhr\n\nBitte beachten Sie, dass es aufgrund terminlicher Verpflichtungen der Mitarbeitenden des Quartiersmanagements zu Abweichungen von den genannten Öffnungszeiten kommen kann. Ziel ist es jedoch, die angegebenen Zeitfenster möglichst verlässlich abzudecken und – sofern die personellen Ressourcen es zulassen – auch zusätzliche Öffnungszeiten anzubieten.",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Der Zugang ist eingeschränkt rollstuhlgerecht (ebenerdig, jedoch ohne elektrische Türen). \nEs ist kein rollstuhlgerechtes WC vorhanden.\nEin Zugang zu kostenlosem Trinkwasser ist vorhanden.\nEine Erste-Hilfe-Kasten ist vorhanden.\nEine Büchertauschregal ist vorhanden.\nDas Mitbringen von Haustieren ist gestattet.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    374766.00095848,
+    5824261.89537383,
+    374766.00095848,
+    5824261.89537383
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.83",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378198.11648242,
+     5823589.29024111
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 83,
+    "kuehle_raeume": "Quartiersmanagement Spandauer Neustadt",
+    "adresse": "Lynarstraße 13, 13585 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Di: 10:00 - 13:00 Uhr\nDo: 14:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es sind Türschwellen vorhanden und eher schmale Türen und Durchgänge.\nEs ist kein rollstuhlgerechtes WC vorhanden.\nEin Zugang zu kostenlosem Trinkwasser und Toiletten ist vorhanden. \nEs ist ein Erste-Hilfe-Kasten vorhanden.\nEs ist ein Büchertauschregal vorhanden.\nDas Mitbringen von Haustieren ist gestattet.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    378198.11648242,
+    5823589.29024111,
+    378198.11648242,
+    5823589.29024111
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.84",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378137.72529212,
+     5823387.24843497
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 84,
+    "kuehle_raeume": "Stadtteilzentrum Paul-Schneider-Haus",
+    "adresse": "Schönwalder Straße 23, 13585 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Mo – So: 11:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten und Toiletten. \nBarrierefreiheit: Die Türen und Durchgänge sind mindestens 90 cm breit, eine Rampe ist vorhanden, jedoch keine Parkplätze. \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    378137.72529212,
+    5823387.24843497,
+    378137.72529212,
+    5823387.24843497
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.85",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     378579.13809757,
+     5825030.23214924
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 85,
+    "kuehle_raeume": "LVM Service-Büro Michael Klages",
+    "adresse": "Streitstr. 28, 13587 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Mo: 10:00 - 18:00 Uhr;\nDi, Mi: 10:00 - 15:00 Uhr;\nDo: 10:00 -17:00 Uhr;\nFr: 10:00 - 15:00 Uhr\n",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten und Toiletten. Der Raum ist klimatisiert.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    378579.13809757,
+    5825030.23214924,
+    378579.13809757,
+    5825030.23214924
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.86",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     376772.3416387,
+     5823825.98534443
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 86,
+    "kuehle_raeume": "Temporäres Stadtteilzentrum Falkenhagener Feld Ost",
+    "adresse": "Elmweg 10, 13589 Bezirk Spandau",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Mo, Di, Do, Fr: 10:00 - 14:00 Uhr\nMi: 10:00 - 18:00 Uhr\n",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Unterhaltungsmöglichkeiten/Spiele und Toiletten.\nDa sich die Angebote ändern können und teilweise unregelmäßig sowie außerhalb der regulären Öffnungszeiten stattfinden, wird gebeten die aktuellen Aushänge am Stadtteilzentrum zu beachten.\nOb das Stadtteilzentrum geöffnet ist, lässt sich am Aufsteller vor dem Eingang erkennen.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    376772.3416387,
+    5823825.98534443,
+    376772.3416387,
+    5823825.98534443
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.87",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     375841.09690945,
+     5820808.31487272
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 87,
+    "kuehle_raeume": "Katholische Kirche St. Maximilian Kolbe",
+    "adresse": "Maulbeerallee 15, 13593 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Fr: 15:00-17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Bitte klingeln Sie im Pfarrbüro.\nEine Anpassung der Öffnungszeiten während einer Hitzewelle kann nicht garantiert werden. Es wird gebeten, außerhalb der angegebenen Öffnungszeiten vorab telefonisch Kontakt aufzunehmen.\nEs gibt Trinkwasser, Toiletten und Sitzegelegenheiten. \nDas Mitbringen von Haustieren ist erlaubt.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    375841.09690945,
+    5820808.31487272,
+    375841.09690945,
+    5820808.31487272
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.88",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     375510.71496645,
+     5823727.05241311
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 88,
+    "kuehle_raeume": "Katholische Kirche St. Markus",
+    "adresse": "Am Kiesteich 50 , 13589 Berlin",
+    "bezirk": "Spandau",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/spandau/",
+    "oeffnungszeiten": "Di - Fr: 10:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Anpassung der Öffnungszeiten während einer Hitzewelle kann nicht garantiert werden. Es wird gebeten, außerhalb der angegebenen Öffnungszeiten vorab telefonisch Kontakt aufzunehmen.\nEs gibt Trinkwasser, Toiletten und Sitzegelegenheiten. \nDas Mitbringen von Haustieren ist erlaubt.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    375510.71496645,
+    5823727.05241311,
+    375510.71496645,
+    5823727.05241311
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.89",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387587.05040616,
+     5810757.33552712
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 89,
+    "kuehle_raeume": "Ev. Dreifaltigkeitskirche Lankwitz",
+    "adresse": "Gallwitzallee 4-6, 12249 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "An Tagen mit Hitzewarnstufe: von 14:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    387587.05040616,
+    5810757.33552712,
+    387587.05040616,
+    5810757.33552712
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.90",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     377866.93569446,
+     5810878.99414669
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 90,
+    "kuehle_raeume": "Johanneskirche Schlachtensee",
+    "adresse": "Matterhornstr. 37/39, 14129",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Juni, September: Mo, Mi: 9:00 - 13:00; Do: 17:00 - 19:00 Uhr; Fr: 10:00 - 12:00 Uhr; \nJuli, August: Mo-Fr: 10:00 - 18:00 Uhr (bei Hitze)",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    377866.93569446,
+    5810878.99414669,
+    377866.93569446,
+    5810878.99414669
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.91",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386122.67617237,
+     5813377.52063984
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 91,
+    "kuehle_raeume": "Rosenkranz-Basilika",
+    "adresse": "Kielerstr. 11, 12163 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mo - Sa: 09:00 - 19:00 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    386122.67617237,
+    5813377.52063984,
+    386122.67617237,
+    5813377.52063984
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.92",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385749.13792957,
+     5813090.86570865
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 92,
+    "kuehle_raeume": "Matthäuskirche",
+    "adresse": "Schloßstr. 44a, 12165 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mi – So: 15:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    385749.13792957,
+    5813090.86570865,
+    385749.13792957,
+    5813090.86570865
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.93",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385184.38363505,
+     5809210.92773877
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 93,
+    "kuehle_raeume": "Dorfkirche Giesensdorf",
+    "adresse": "Ostpreußendamm 131a, 12207 Berlin\n",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Fr: 15:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es gibt eine kleine Schwelle, die durch Unterstützung des Personals überwindbar wäre.\nEine Toilette ist im Gemeindehaus verfügbar. \nTrinkwasser kann vor Ort erfragt werden. \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    385184.38363505,
+    5809210.92773877,
+    385184.38363505,
+    5809210.92773877
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.94",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     381499.71312483,
+     5810900.85489038
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 94,
+    "kuehle_raeume": "Raum für Beteiligung",
+    "adresse": "Potsdamer Str. 50, 14163 Berlin\n",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mo: 14:00 - 17:00 Uhr; \nFr: 10:00 - 13:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es ist kein rollstuhlgerechtes WC vorhanden.\nTrinkwasser ist verfügbar. \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    381499.71312483,
+    5810900.85489038,
+    381499.71312483,
+    5810900.85489038
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.95",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     385561.43874832,
+     5811200.14938236
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 95,
+    "kuehle_raeume": "Gutshaus Lichterfelde Caféraum",
+    "adresse": "Hindenburgdamm 28, 12203 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Di, Mi, Do: 10:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    385561.43874832,
+    5811200.14938236,
+    385561.43874832,
+    5811200.14938236
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.96",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     381561.92671071,
+     5810727.97929899
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 96,
+    "kuehle_raeume": "Pauluskirche",
+    "adresse": "Kirchstraße 6, 14163 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mo, Mi, Fr: 11:00 - 14:00 Uhr; \nDi: 16:00 - 18:00 Uhr; \nDo: 14:00 - 16:00 Uhr; \nSa: 11:00 - 13:00 Uhr; \nSo: 09:30 - 11:30 Uhr; \nsowie an Hitzewarntagen: 14:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    381561.92671071,
+    5810727.97929899,
+    381561.92671071,
+    5810727.97929899
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.97",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387294.77153442,
+     5812323.25819843
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 97,
+    "kuehle_raeume": "Markuskirche",
+    "adresse": "Karl-Stieler-Str. 8a, 12167 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "So: 12:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    387294.77153442,
+    5812323.25819843,
+    387294.77153442,
+    5812323.25819843
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.98",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386313.82939663,
+     5809623.44302895
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 98,
+    "kuehle_raeume": "Petruskirche",
+    "adresse": "Oberhofer Platz 2, 12209 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mi, Sa: 10:00 - 13:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    386313.82939663,
+    5809623.44302895,
+    386313.82939663,
+    5809623.44302895
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.99",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     381127.62292106,
+     5812398.92451005
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 99,
+    "kuehle_raeume": "Ev. Emmaus-Kirchengemeinde",
+    "adresse": "Onkel-Tom-Str. 80, 14169 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Do: 12:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    381127.62292106,
+    5812398.92451005,
+    381127.62292106,
+    5812398.92451005
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388588.29528137,
+     5809776.32299294
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 100,
+    "kuehle_raeume": "Jugendfreizeiteinrichtung Wichura",
+    "adresse": "Wichurastr. 59, 12249 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mo - Do: 12:00 - 20:00 Uhr \nFr: 12:00 - 19:30 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388588.29528137,
+    5809776.32299294,
+    388588.29528137,
+    5809776.32299294
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     373617.04342793,
+     5808491.05429062
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 101,
+    "kuehle_raeume": "Kirche am Stölpchensee",
+    "adresse": "Wilhelmplatz 1, 14109 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Fr: 14:00 - 17:00 Uhr (nicht in den Schulferien)",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Eine Toilette und der Zugang zu Trinkwasser sind vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    373617.04342793,
+    5808491.05429062,
+    373617.04342793,
+    5808491.05429062
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386005.03897126,
+     5812939.69683966
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 102,
+    "kuehle_raeume": "Nachbarschaftsladen Mittelhof",
+    "adresse": "Berlinickestr. 9, 12165 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "ab 01.05: Di: 14:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Der Eingang ist über eine Rampe erreichbar, das WC nicht. Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltung/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    386005.03897126,
+    5812939.69683966,
+    386005.03897126,
+    5812939.69683966
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     386286.90932629,
+     5808300.8565638
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 103,
+    "kuehle_raeume": "Nachbarschaftshaus Lilienthal",
+    "adresse": "Schütte-Lanz-Straße 41, NBH Lilienthal, 12209 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mo - Fr: 10:00 - 17:30 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten und Unterhaltung/Spiele.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    386286.90932629,
+    5808300.8565638,
+    386286.90932629,
+    5808300.8565638
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.104",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388301.80622736,
+     5809918.13930142
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 104,
+    "kuehle_raeume": "Kiezbüro Lankwitz",
+    "adresse": "Emmichstraße 8, 12249 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mo - Do: 10.00 - 16.00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltung/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388301.80622736,
+    5809918.13930142,
+    388301.80622736,
+    5809918.13930142
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.105",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     382076.60595962,
+     5808417.40387205
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 105,
+    "kuehle_raeume": "Phoenix - Jugendfreizeiteinrichtung und Mehrgenerationenhaus (Mittelhof e.V.)",
+    "adresse": "Teltower Damm 228, 14167 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mo - Fr: 10:00 - 14:00 Uhr. Von 13:30 - 18:30 Uhr sind wir eine Jugendfreizeiteinrichtung für alle zwischen 10 - 27 Jahren.",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltung/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung.\n"
+   },
+   "bbox": [
+    382076.60595962,
+    5808417.40387205,
+    382076.60595962,
+    5808417.40387205
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.106",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     381329.34759544,
+     5810726.69266554
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 106,
+    "kuehle_raeume": "Stadtteilzentrum Villa Mittelhof",
+    "adresse": "Königstr. 42-43, 14163 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mo - Do 9:00 - 18:00 Uhr \nFr 9:00 - 15:30 Uhr\nCafébetrieb: \nDi - Do: 10:00 - 18:00 Uhr \nFr: 10:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltungsangebote/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung.\nEin rollstuhlgerechter Zugang ins Café ist nach Absprache möglich."
+   },
+   "bbox": [
+    381329.34759544,
+    5810726.69266554,
+    381329.34759544,
+    5810726.69266554
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.107",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388212.30374166,
+     5809903.81698906
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 107,
+    "kuehle_raeume": "Nachbarschaftstreff Emmi",
+    "adresse": "Emmichstraße 2A, 12249 Berlin",
+    "bezirk": "Steglitz-Zehlendorf",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/steglitz-zehlendorf/",
+    "oeffnungszeiten": "Mo - Do: 10:00 - 16:00 Uhr\nFr: 09:00 - 13:00 Uhr\nÖffnungszeiten können variieren.",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten und W-LAN.\nDas aktuelle Wochenprogramm und weitere Hinweise sind auf der Website zu finden: https://sophia-berlin.de/nachbarschaftstreff-emmi/\nEs erfolgt keine medizinische Betreuung.\n"
+   },
+   "bbox": [
+    388212.30374166,
+    5809903.81698906,
+    388212.30374166,
+    5809903.81698906
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.108",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388155.85314002,
+     5816723.51926191
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 108,
+    "kuehle_raeume": "Apostel-Paulus Kirche",
+    "adresse": "Grunewaldstraße 77 A, 10823 Berlin",
+    "bezirk": "Tempelhof-Schöneberg",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/tempelhof-schoeneberg/",
+    "oeffnungszeiten": "Mo - So: 12:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388155.85314002,
+    5816723.51926191,
+    388155.85314002,
+    5816723.51926191
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.109",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387355.23872473,
+     5814388.75124867
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 109,
+    "kuehle_raeume": "Mobile Stadtteilarbeit des Nachbarschaftsheim Schöneberg",
+    "adresse": "Cranachstraße 7, 12157 Berlin",
+    "bezirk": "Tempelhof-Schöneberg",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/tempelhof-schoeneberg/",
+    "oeffnungszeiten": "Mo: 10:00 - 13:00 Uhr und 15:00 - 18:00 Uhr (an manchen Tagen auch durchgängig bis 18:00 Uhr); \nDi: 10:00 - 17:00 Uhr; \nMi: 10:00 - 15:00 Uhr, \nDo: 10:00 - 18:00 Uhr; \nFr: 10:00 - 14:00 Uhr\nAufgrund von kurzfristigen Ausfällen und Krankheiten kann zu Änderungen der Öffnungszeiten kommen. Erkundigen Sie sich gerne vorab telefonisch unter 030 / 32 50 12 97.",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    387355.23872473,
+    5814388.75124867,
+    387355.23872473,
+    5814388.75124867
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.110",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     388625.57525909,
+     5817763.9571773
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 110,
+    "kuehle_raeume": "Freizeitstätte 60+ HUZUR",
+    "adresse": "Bülowstr. 94, 10783 Berlin",
+    "bezirk": "Tempelhof-Schöneberg",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/tempelhof-schoeneberg/",
+    "oeffnungszeiten": "Mo - Mi: 09:00 - 16:00 Uhr (ausgenommen August 2026)",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltung/Spiele und W-LAN. Bitte am Eingang klingeln.\nIm August steht dieser kühle Raum nicht zur Verfügung.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    388625.57525909,
+    5817763.9571773,
+    388625.57525909,
+    5817763.9571773
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.111",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387998.66251939,
+     5816033.28796112
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 111,
+    "kuehle_raeume": "Stadtteilzentrum Schöneberg",
+    "adresse": "Hauptstraße 121 A, 10827 Berlin",
+    "bezirk": "Tempelhof-Schöneberg",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/tempelhof-schoeneberg/",
+    "oeffnungszeiten": "Mo, Mi, Do: 10:00 - 15:00 Uhr;\nDi: 13:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltungsmöglichkeiten/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    387998.66251939,
+    5816033.28796112,
+    387998.66251939,
+    5816033.28796112
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.112",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     389206.94108404,
+     5809503.61906568
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 112,
+    "kuehle_raeume": "Stadtteilzentrum Marie-Li",
+    "adresse": "Bruno-Möhring-Straße 7-9, 12277 Berlin",
+    "bezirk": "Tempelhof-Schöneberg",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/tempelhof-schoeneberg/",
+    "oeffnungszeiten": "Mo: 13:00 - 16:00 Uhr;\nMi: 11:00 - 14:00 Uhr",
+    "rollstuhlgerechter_zugang": "nicht rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltungsmöglichkeiten/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    389206.94108404,
+    5809503.61906568,
+    389206.94108404,
+    5809503.61906568
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.113",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     387961.69700828,
+     5817082.37369243
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 113,
+    "kuehle_raeume": "VHS Tempelhof-Schöneberg",
+    "adresse": "Barbarossaplatz 5, 10781 Berlin",
+    "bezirk": "Tempelhof-Schöneberg",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/tempelhof-schoeneberg/",
+    "oeffnungszeiten": "Mo - Fr: 10:00-16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten und W-LAN.\nFür aktuelle Informationen zu kurzfristigen Schließzeiten bitten wir Sie, die Website der VHS zu besuchen: https://www.berlin.de/vhs-tempelhof-schoeneberg/ \nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    387961.69700828,
+    5817082.37369243,
+    387961.69700828,
+    5817082.37369243
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.114",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     404397.02053104,
+     5811511.8623752
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 114,
+    "kuehle_raeume": "KIEZKLUB Allende",
+    "adresse": "Salvador-Allende-Straße 89, 12559 Berlin-Allende-Viertel",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "01.06. - 31.08.: \nMo - Do: 09:00 - 17:00 Uhr; \nFr: 09:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    404397.02053104,
+    5811511.8623752,
+    404397.02053104,
+    5811511.8623752
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.115",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     401340.83804394,
+     5810755.8313613
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 115,
+    "kuehle_raeume": "KIEZKLUB Alte Schule",
+    "adresse": "Dörpfeldstraße 54/56, 12489 Berlin-Adlershof",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "01.06. - 31.08.: \nMo - Fr: 09:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    401340.83804394,
+    5810755.8313613,
+    401340.83804394,
+    5810755.8313613
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.116",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     402801.61613171,
+     5806679.5403157
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 116,
+    "kuehle_raeume": "KIEZKLUB Bohnsdorf",
+    "adresse": "Dahmestraße 33, 12526 Berlin-Bohnsdorf",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "01.06. - 31.08.: \nMo - Fr: 09:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    402801.61613171,
+    5806679.5403157,
+    402801.61613171,
+    5806679.5403157
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.117",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399906.49645805,
+     5806913.96104311
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 117,
+    "kuehle_raeume": "KIEZKLUB im Bürgerhaus Altglienicke",
+    "adresse": "Ortolfstraße 182-184, 12524 Berlin-Altglienicke",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "01.06. - 31.08.: \nDi: 12:00 - 16:00 Uhr; \nMi, Do: 09:00 - 17:00 Uhr (wenn keine Veranstaltungen tagen); \nFr: 12:00 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    399906.49645805,
+    5806913.96104311,
+    399906.49645805,
+    5806913.96104311
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.118",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     413732.75736178,
+     5809481.54150518
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 118,
+    "kuehle_raeume": "KIEZKLUB Rahnsdorf",
+    "adresse": "Fürstenwalder Allee 362, 12589 Berlin-Rahnsdorf",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "01.06. - 31.08.: \nMo - Fr: 09:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Ein rollstuhlgerechtes WC ist vorhanden. \nEinige Räume verfügen über eine kleine Schwelle, welche aber\nmit einem Rollstuhl überwindbar sind.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    413732.75736178,
+    5809481.54150518,
+    413732.75736178,
+    5809481.54150518
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.119",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398202.18159145,
+     5811425.84438059
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 119,
+    "kuehle_raeume": "KIEZKLUB Rathaus Johannisthal",
+    "adresse": "Sterndamm 102, 12487 Berlin-Johannisthal",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "01.06. - 31.08.: \nMo - Fr: 09:00 - 17:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    398202.18159145,
+    5811425.84438059,
+    398202.18159145,
+    5811425.84438059
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.120",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397055.11407862,
+     5814303.50707406
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 120,
+    "kuehle_raeume": "KIEZKLUB Treptow Kolleg",
+    "adresse": "Schöntaler Weg 21, 12437 Berlin-Baumschulenweg",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "01.06. - 31.08.: \nMo - Do: 09:00 - 17:00 Uhr; \nFr: 09:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    397055.11407862,
+    5814303.50707406,
+    397055.11407862,
+    5814303.50707406
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.121",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     406429.80303283,
+     5812188.35807041
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 121,
+    "kuehle_raeume": "KIEZKLUB Vital",
+    "adresse": "Myliusgarten 20, 12587 Berlin-Friedrichshagen",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "01.06. - 31.08.: \nMo - Fr: 09:00 - 17:00 Uhr (je nach Raumbelegung)",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Ein rollstuhlgerechtes WC ist vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    406429.80303283,
+    5812188.35807041,
+    406429.80303283,
+    5812188.35807041
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.122",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     397117.17460662,
+     5813743.62699577
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 122,
+    "kuehle_raeume": "Regionales Begegnungszentrum Süd der Volkssolidarität e.V.",
+    "adresse": "Baumschulenstraße 31, 12437 Berlin-Baumschulenweg",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "an Hitzetagen ab 30°C, \nMo - Fr: 09:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Die Räumlichkeiten sind im 2. Stock mit dem Aufzug für Rollstuhlfahrende ohne Barrieren erreichbar. \nEin rollstuhlgerechtes WC ist vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    397117.17460662,
+    5813743.62699577,
+    397117.17460662,
+    5813743.62699577
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.123",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     403467.92534462,
+     5812557.57476564
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 123,
+    "kuehle_raeume": "Stadtteilzentrum Rabenhaus",
+    "adresse": "Puchanstraße 9, 12555 Berlin-Köpenick",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "Mo, Mi: 10:00 - 17:00 Uhr (wenn keine Veranstaltungen tagen); \nDi, Do: 13:00 - 18:00 Uhr (wenn keine Veranstaltungen tagen)",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Der Eingang ist über eine Rampe erreichbar. \nEs ist ein eingeschränkt rollstuhlgerechtes WC vorhanden, welches bei Nutzung ggf. Hilfe bedarf.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    403467.92534462,
+    5812557.57476564,
+    403467.92534462,
+    5812557.57476564
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.124",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     398979.11809938,
+     5812637.65349641
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 124,
+    "kuehle_raeume": "Villa offensiv (offensiv’91 e. V.)",
+    "adresse": "Hasselwerderstr.38-40, 12439 Berlin\n",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "Mo - So: 08:30 - 15:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt einen Plattformlift (bis 275 kg Traglast), zu erreichen über den Weg im Gartenbereich. \nEs ist ein rollstuhlgerechtes WC vorhanden.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    398979.11809938,
+    5812637.65349641,
+    398979.11809938,
+    5812637.65349641
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.125",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399171.01576796,
+     5813805.70399644
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 125,
+    "kuehle_raeume": "Katholische Kirche St. Antonius",
+    "adresse": "Roedernstraße 2, 12459 Berlin",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "Mo - So: 14:00 - 16:00 Uhr",
+    "rollstuhlgerechter_zugang": "eingeschränkt rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten und Toiletten.\nDie Kirche ist täglich über das Angebot \"Offene Kirche\" zugänglich und wird von verschiedenen \"Kirchenhüter:innen\" begleitet, feste Zeiten sind 14:00-16:00 Uhr.\nJeden Donnerstag gibt es das Angebot eines Kirchencafés, welches von der Sozialarbeiterin und Praktikantin in der Pfarrei begleitet wird.\nWeitere Zeiten sind jederzeit spontan möglich und werden dann durch einen Aufsteller vor der Kirchentür sichtbar gemacht. Bei fehlenden Kirchenhüter:innen bleibt die Kirche leider geschlossen.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    399171.01576796,
+    5813805.70399644,
+    399171.01576796,
+    5813805.70399644
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "kuehle_raeume.126",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     399307.69956912,
+     5813266.58158848
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 126,
+    "kuehle_raeume": "Industriesalon Schöneweide",
+    "adresse": "Reinbeckstraße 10, 12459 Berlin",
+    "bezirk": "Treptow-Köpenick",
+    "link": "https://www.berlin.de/hitzeschutz/bezirksaktivitaeten/treptow-koepenick/ \n",
+    "oeffnungszeiten": "Do - So: 14:00 - 18:00 Uhr",
+    "rollstuhlgerechter_zugang": "rollstuhlgerecht",
+    "hinweis": "Es gibt Trinkwasser, Sitzgelegenheiten, Toiletten, Unterhaltungsmöglichkeiten/Spiele und W-LAN.\nEs erfolgt keine medizinische Betreuung."
+   },
+   "bbox": [
+    399307.69956912,
+    5813266.58158848,
+    399307.69956912,
+    5813266.58158848
+   ]
+  }
+ ],
+ "totalFeatures": 126,
+ "numberMatched": 126,
+ "numberReturned": 126,
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::25833"
+  }
+ },
+ "bbox": [
+  372824.9011385,
+  5806679.5403157,
+  413732.75736178,
+  5832924.97822038
+ ]
+}

@@ -1,0 +1,4086 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Berlivable API",
+        "version": "0.1.0"
+    },
+    "paths": {
+        "/health": {
+            "get": {
+                "tags": [
+                    "health"
+                ],
+                "summary": "Health",
+                "description": "Return service liveness and the active environment.",
+                "operationId": "health_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "type": "object",
+                                    "title": "Response Health Health Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/login": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Login",
+                "description": "Exchange email + password for an Application JWT.\n\nA single generic 401 covers a bad password, an unknown email, and a Google-only account\n(no local `password_hash`) alike — no distinction, to avoid user enumeration. The email is\nalready normalized (lower-cased) by `LoginRequest`, matching how accounts are stored.\n\nThe credential check itself — the field bounds, the two rate-limit rules and the\ntiming-equalizing dummy verify — lives in `app.db.accounts.authenticate_password_user`, shared\nwith the web console's login form. Only the *shape of the refusal* differs between the\ntwo callers, and this one has exactly one shape: 401.",
+                "operationId": "login_api_v1_auth_login_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Transient upstream failure; retryable (`SERVICE_UNAVAILABLE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/google": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Google Login",
+                "description": "Exchange a Google IdToken for an Application JWT.\n\nThe token is verified and the account is located-or-created by its verified email — identity\nis the email, so a Google login for an already-provisioned address (e.g. the seeded admin)\nsigns into that same account. New accounts are Google-only (`password_hash` stays NULL) with\nthe default USER role; the token's given/family name seed `name`/`surname` and a username is\ngenerated.",
+                "operationId": "google_login_api_v1_auth_google_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GoogleAuthRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Transient upstream failure; retryable (`SERVICE_UNAVAILABLE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/change-password": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Change Password",
+                "description": "Rotate the caller's password and bump `token_version`, invalidating all other sessions.",
+                "operationId": "change_password_api_v1_auth_change_password_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ChangePasswordRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Transient upstream failure; retryable (`SERVICE_UNAVAILABLE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/auth/logout": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "Logout",
+                "description": "Invalidate all of the caller's existing tokens by bumping `token_version`.",
+                "operationId": "logout_api_v1_auth_logout_post",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Transient upstream failure; retryable (`SERVICE_UNAVAILABLE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/me": {
+            "get": {
+                "tags": [
+                    "users"
+                ],
+                "summary": "Get Me",
+                "description": "Return the current user's profile.",
+                "operationId": "get_me_api_v1_me_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserOut"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Authenticated but the role is insufficient (`FORBIDDEN`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/users": {
+            "get": {
+                "tags": [
+                    "users"
+                ],
+                "summary": "List Users",
+                "description": "List all users (ADMIN). The admin list is small — no pagination.",
+                "operationId": "list_users_api_v1_users_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserListResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Authenticated but the role is insufficient (`FORBIDDEN`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "users"
+                ],
+                "summary": "Create User",
+                "description": "Provision an email/password account (see the module docstring for the authorization rule).",
+                "operationId": "create_user_api_v1_users_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateUserRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserOut"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Authenticated but the role is insufficient (`FORBIDDEN`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/users/{user_id}/role": {
+            "patch": {
+                "tags": [
+                    "users"
+                ],
+                "summary": "Update User Role",
+                "description": "Change a user's role and bump their `token_version` so existing tokens pick up the change.\n\nA wrapper: `app.db.accounts.change_user_role` owns the write, the bump, the audit\nline and the last-admin guard (a 409 — the system cannot be left with no admin who can sign\nin), and the console's user screen is its second caller.",
+                "operationId": "update_user_role_api_v1_users__user_id__role_patch",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "User Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateRoleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Authenticated but the role is insufficient (`FORBIDDEN`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/clusters": {
+            "get": {
+                "tags": [
+                    "metadata"
+                ],
+                "summary": "List Clusters",
+                "description": "List clusters so the client can scope search and resolve the default cluster.",
+                "operationId": "list_clusters_api_v1_clusters_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ClusterListResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/tags": {
+            "get": {
+                "tags": [
+                    "metadata"
+                ],
+                "summary": "List Tags",
+                "description": "List all tags to populate a client's filter UI (ordered by name).",
+                "operationId": "list_tags_api_v1_tags_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TagListResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "metadata"
+                ],
+                "summary": "Create Tag",
+                "description": "Add a tag to the vocabulary. Auth: MODERATOR.\n\nA new name is immediately usable — `GET /tags` feeds the client's filter UI, and\n`POST /utilities/suggest` validates `suggested_data.tags` against this same table. There is\ndeliberately no update or delete: `name` is a machine key that lives in stored suggestion\npayloads and client-side filters, and a delete would strip the tag off every point already\ncarrying it.\n\nA wrapper — `app.db.tags.add_tag` owns the insert, and the console's tag screen is\nits second caller.",
+                "operationId": "create_tag_api_v1_tags_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateTagRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TagOut"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Authenticated but the role is insufficient (`FORBIDDEN`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/utilities/search": {
+            "post": {
+                "tags": [
+                    "utilities"
+                ],
+                "summary": "Search Utilities",
+                "description": "Search over active utility points, returned as a GeoJSON FeatureCollection.\n\n`Auth: Optional` — an authenticated caller sees their own `user_vote` per feature; an\nanonymous one gets `null`.",
+                "operationId": "search_utilities_api_v1_utilities_search_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SearchRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/FeatureCollection"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/utilities/search/clusters": {
+            "post": {
+                "tags": [
+                    "utilities"
+                ],
+                "summary": "Search Clusters",
+                "description": "Aggregate the same search over a fixed grid: one row per occupied cell, plus an exact total.\n\n`Auth: None` — a count carries nothing caller-specific. There is no `user_vote` to report and\nno distance to measure, so unlike `/utilities/search` this route does not resolve a caller at\nall.\n\nOne `GROUP BY` over the cell indexes, with no cap, no pagination and no sort: an aggregate has\nnothing to paginate and no row order to choose, and the grid bounds the row count by\nconstruction (`app.core.grid`). The aggregates are all the client needs to draw a bubble —\nhow many, where they sit, and what to zoom to.",
+                "operationId": "search_clusters_api_v1_utilities_search_clusters_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ClusterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ClusterCollection"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/utilities/{point_id}": {
+            "get": {
+                "tags": [
+                    "utilities"
+                ],
+                "summary": "Get Utility Point",
+                "description": "Return the deep-dive card for a single active point, or a 404 envelope.\n\n`Auth: Optional` — surfaces the caller's own `user_vote` (`null` for anonymous reads) and\ntheir own `has_pending_suggestion`, which is what lets the card refuse an edit or a removal\nup front instead of on the submit.",
+                "operationId": "get_utility_point_api_v1_utilities__point_id__get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "point_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Point Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PointDetail"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/utilities/{point_id}/vote": {
+            "post": {
+                "tags": [
+                    "utilities"
+                ],
+                "summary": "Vote On Point",
+                "description": "Set the caller's vote on a point (LIKE / DISLIKE / NONE), maintaining the denormalized\ncounts. A LIKE also refreshes `last_confirmed_at` (a like re-confirms the point is still\naccurate); voting never touches `updated_at`, which tracks info edits (freshness contract,\nsee `app.db.suggestions`). 404 when the point is absent or inactive.",
+                "operationId": "vote_on_point_api_v1_utilities__point_id__vote_post",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "point_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Point Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VoteRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/uploads/presigned-url": {
+            "post": {
+                "tags": [
+                    "uploads"
+                ],
+                "summary": "Create Presigned Url",
+                "description": "Return a presigned POST + the key it uploads to (Auth: USER).\n\nImages only: a `file_name` that doesn't resolve to an `image/*` type is rejected before any URL\nis signed. The returned policy also caps object size (see `app.core.storage.MAX_UPLOAD_BYTES`).",
+                "operationId": "create_presigned_url_api_v1_uploads_presigned_url_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PresignedUrlRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PresignedUrlResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Transient upstream failure; retryable (`SERVICE_UNAVAILABLE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/utilities/suggest": {
+            "post": {
+                "tags": [
+                    "suggestions"
+                ],
+                "summary": "Suggest",
+                "description": "Submit a create/edit/delete suggestion (202 for users; 201 auto-merge for mods/admins).",
+                "operationId": "suggest_api_v1_utilities_suggest_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SuggestRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SuggestResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Authenticated but the role is insufficient (`FORBIDDEN`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Transient upstream failure; retryable (`SERVICE_UNAVAILABLE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/me/suggestions": {
+            "get": {
+                "tags": [
+                    "suggestions"
+                ],
+                "summary": "List My Suggestions",
+                "description": "List the caller's own suggestions (newest first), optionally filtered by status.",
+                "operationId": "list_my_suggestions_api_v1_me_suggestions_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/components/schemas/SuggestionStatus"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Status"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100,
+                            "minimum": 1,
+                            "default": 50,
+                            "title": "Limit"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 0,
+                            "title": "Offset"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MySuggestionsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Authenticated but the role is insufficient (`FORBIDDEN`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit exceeded (`RATE_LIMITED`); see the `Retry-After` header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Transient upstream failure; retryable (`SERVICE_UNAVAILABLE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/moderation/suggestions": {
+            "get": {
+                "tags": [
+                    "moderation"
+                ],
+                "summary": "List Suggestions",
+                "description": "List suggestions for review (newest first), optionally filtered by status.\n\nUnfiltered by default — the queue view passes `status=PENDING`, while an audit view wants the\nresolved ones too.",
+                "operationId": "list_suggestions_api_v1_moderation_suggestions_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/components/schemas/SuggestionStatus"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Status"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100,
+                            "minimum": 1,
+                            "default": 50,
+                            "title": "Limit"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 0,
+                            "title": "Offset"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ModerationSuggestionsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Authenticated but the role is insufficient (`FORBIDDEN`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Transient upstream failure; retryable (`SERVICE_UNAVAILABLE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/moderation/suggestions/{suggestion_id}/resolve": {
+            "patch": {
+                "tags": [
+                    "moderation"
+                ],
+                "summary": "Resolve",
+                "description": "Approve (and merge) or reject a pending suggestion.\n\nEverything that makes this correct — the row lock, the PENDING-only 409, merging *before* the\nbookkeeping, and the post-commit reference-checked object release — lives in\n`db.suggestions.resolve_suggestion`, which the console calls too. This handler is the JSON\nsurface of it and nothing more. (Hence the name: `resolve_suggestion` belongs to the service.)",
+                "operationId": "resolve_api_v1_moderation_suggestions__suggestion_id__resolve_patch",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "suggestion_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "title": "Suggestion Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ResolveRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Malformed or semantically invalid request (`VALIDATION_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing, expired, or revoked token (`UNAUTHENTICATED`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Authenticated but the role is insufficient (`FORBIDDEN`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource does not exist (`NOT_FOUND`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicts with current state (`CONFLICT`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Request body exceeds the size limit (`PAYLOAD_TOO_LARGE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Unexpected server error (`INTERNAL_ERROR`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Transient upstream failure; retryable (`SERVICE_UNAVAILABLE`).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AttributeFilters": {
+                "properties": {
+                    "cluster_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Cluster Id"
+                    },
+                    "tags": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array",
+                                "maxItems": 20
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Tags"
+                    },
+                    "is_open_now": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Open Now"
+                    },
+                    "is_accessible": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Accessible"
+                    },
+                    "is_pet_allowed": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Pet Allowed"
+                    },
+                    "is_owner_verified": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Owner Verified"
+                    },
+                    "is_trusted": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Trusted"
+                    }
+                },
+                "type": "object",
+                "title": "AttributeFilters"
+            },
+            "ChangePasswordRequest": {
+                "properties": {
+                    "current_password": {
+                        "type": "string",
+                        "maxLength": 1024,
+                        "title": "Current Password"
+                    },
+                    "new_password": {
+                        "type": "string",
+                        "maxLength": 1024,
+                        "title": "New Password"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "current_password",
+                    "new_password"
+                ],
+                "title": "ChangePasswordRequest",
+                "description": "Rotate the current user's password (bumps token_version, ending other sessions)."
+            },
+            "ClusterBounds": {
+                "properties": {
+                    "min_lon": {
+                        "type": "number",
+                        "title": "Min Lon"
+                    },
+                    "min_lat": {
+                        "type": "number",
+                        "title": "Min Lat"
+                    },
+                    "max_lon": {
+                        "type": "number",
+                        "title": "Max Lon"
+                    },
+                    "max_lat": {
+                        "type": "number",
+                        "title": "Max Lat"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "min_lon",
+                    "min_lat",
+                    "max_lon",
+                    "max_lat"
+                ],
+                "title": "ClusterBounds",
+                "description": "The cluster's extent, in the GeoJSON axis order the rest of the contract uses."
+            },
+            "ClusterCell": {
+                "properties": {
+                    "count": {
+                        "type": "integer",
+                        "title": "Count"
+                    },
+                    "centroid": {
+                        "items": {
+                            "type": "number"
+                        },
+                        "type": "array",
+                        "title": "Centroid"
+                    },
+                    "bbox": {
+                        "items": {
+                            "type": "number"
+                        },
+                        "type": "array",
+                        "title": "Bbox"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "count",
+                    "centroid",
+                    "bbox"
+                ],
+                "title": "ClusterCell"
+            },
+            "ClusterCollection": {
+                "properties": {
+                    "cells": {
+                        "items": {
+                            "$ref": "#/components/schemas/ClusterCell"
+                        },
+                        "type": "array",
+                        "title": "Cells"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "cells",
+                    "total"
+                ],
+                "title": "ClusterCollection"
+            },
+            "ClusterListResponse": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/ClusterOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items"
+                ],
+                "title": "ClusterListResponse"
+            },
+            "ClusterOut": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "title": "Timezone"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Is Active"
+                    },
+                    "bounds": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ClusterBounds"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "timezone",
+                    "is_active"
+                ],
+                "title": "ClusterOut"
+            },
+            "ClusterRequest": {
+                "properties": {
+                    "user_location": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/UserLocation"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "spatial_filter": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/SpatialFilter"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "attribute_filters": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/AttributeFilters"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "At",
+                        "description": "Local wall-clock time without offset, e.g. `2027-07-15T14:00`. Default: now."
+                    }
+                },
+                "type": "object",
+                "title": "ClusterRequest",
+                "description": "The same filters, answered as counts over a grid. No cap, no pagination, no sort.\n\nAn aggregate has nothing to paginate and no row order to choose, and a few dozen cells are\n*cheaper* than the hundreds of features they replace — so the fields are deliberately absent\nrather than ignored.\n\n⚠️ **Absent means refused, not dropped.** The model keeps `extra=\"ignore\"` for the same\nforward-compatibility reason `SearchRequest` does — a client sending a filter key a later\nversion adds must not 400 — but `sort` and `pagination` are not future keys, they are the\nsibling endpoint's present-tense ones, and a caller sending `limit: 50` here believes it is\ngetting a page of 50. Silently ignoring them contradicts the contract and hides the mistake, so\nthey are named explicitly and rejected."
+            },
+            "CreateTagRequest": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+                        "title": "Name"
+                    },
+                    "display_name": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "title": "Display Name"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "name",
+                    "display_name"
+                ],
+                "title": "CreateTagRequest",
+                "description": "`POST /tags` body. `extra=\"forbid\"` per the write-payload convention: a typo must 400."
+            },
+            "CreateUserRequest": {
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "maxLength": 254,
+                        "format": "email",
+                        "title": "Email"
+                    },
+                    "password": {
+                        "type": "string",
+                        "maxLength": 1024,
+                        "title": "Password"
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/UserRole",
+                        "default": "USER"
+                    },
+                    "username": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 50
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Username"
+                    },
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 100
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "surname": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 100
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Surname"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "title": "CreateUserRequest",
+                "description": "Provision an account. Public for `role=USER` (self-registration); ADMIN for higher roles.\n\n`email` is validated as an address here — unlike `LoginRequest`, which keeps a plain `str` so a\nmalformed address can't be distinguished from a wrong password. This is the only place an email\nis *created*, so it is the only place worth rejecting garbage: `email` is the account's identity\nkey, and a future password-reset flow has to be able to deliver to it."
+            },
+            "ErrorBody": {
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "title": "Code",
+                        "description": "Stable machine-readable code, e.g. VALIDATION_ERROR."
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message",
+                        "description": "Human-readable explanation. Not intended for parsing."
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "code",
+                    "message"
+                ],
+                "title": "ErrorBody",
+                "description": "The `error` member of the envelope."
+            },
+            "ErrorEnvelope": {
+                "properties": {
+                    "error": {
+                        "$ref": "#/components/schemas/ErrorBody"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "error"
+                ],
+                "title": "ErrorEnvelope",
+                "description": "The body of *every* non-2xx response (API contract \"Error format\")."
+            },
+            "FeatureCollection": {
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "const": "FeatureCollection",
+                        "title": "Type",
+                        "default": "FeatureCollection"
+                    },
+                    "features": {
+                        "items": {
+                            "$ref": "#/components/schemas/PointFeature"
+                        },
+                        "type": "array",
+                        "title": "Features"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "title": "Limit"
+                    },
+                    "offset": {
+                        "type": "integer",
+                        "title": "Offset"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "features",
+                    "total",
+                    "limit",
+                    "offset"
+                ],
+                "title": "FeatureCollection"
+            },
+            "GoogleAuthRequest": {
+                "properties": {
+                    "id_token": {
+                        "type": "string",
+                        "maxLength": 8192,
+                        "title": "Id Token"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id_token"
+                ],
+                "title": "GoogleAuthRequest",
+                "description": "A Google IdToken exchanged for an Application JWT (shared `TokenResponse` shape)."
+            },
+            "LoginRequest": {
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "title": "Email"
+                    },
+                    "password": {
+                        "type": "string",
+                        "title": "Password"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "title": "LoginRequest",
+                "description": "Email + password exchanged for an Application JWT.\n\nBoth fields are plain unbounded `str` — the one place in the API where a write payload carries\nno schema constraint at all, and deliberately so. `/auth/login` answers **only** 401\n(API contract §1): every rejection, including a malformed or absurdly long input, must look\nidentical, so nothing here may fail schema validation into a 400 that tells a prober their\ninput never reached the credential check. That is also why `email` is not the `EmailStr` used\non registration.\n\nThe bounds still exist — `MAX_EMAIL_LENGTH` / `MAX_PASSWORD_LENGTH` are enforced by the\nhandler, which answers the same generic 401 — and the 64 KiB body cap\n(`app.core.limits`) is what bounds the body before it is parsed at all."
+            },
+            "MessageResponse": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "title": "Message"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "message"
+                ],
+                "title": "MessageResponse",
+                "description": "A simple `{ \"message\": ... }` acknowledgement, shared across write endpoints."
+            },
+            "ModerationSuggestionItem": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "suggestion_type": {
+                        "$ref": "#/components/schemas/SuggestionType"
+                    },
+                    "target_point_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Target Point Id"
+                    },
+                    "suggested_data": {
+                        "anyOf": [
+                            {
+                                "additionalProperties": true,
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Suggested Data"
+                    },
+                    "proof_of_ownership_s3_key": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Proof Of Ownership S3 Key"
+                    },
+                    "image_urls": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Image Urls"
+                    },
+                    "proof_of_ownership_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Proof Of Ownership Url"
+                    },
+                    "submitter_reason": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Submitter Reason"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/SuggestionStatus"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "title": "Created At"
+                    },
+                    "user_id": {
+                        "type": "integer",
+                        "title": "User Id"
+                    },
+                    "username": {
+                        "type": "string",
+                        "title": "Username"
+                    },
+                    "reviewed_by": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reviewed By"
+                    },
+                    "resolution_reason": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Resolution Reason"
+                    },
+                    "resolved_at": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Resolved At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "suggestion_type",
+                    "target_point_id",
+                    "suggested_data",
+                    "proof_of_ownership_s3_key",
+                    "image_urls",
+                    "proof_of_ownership_url",
+                    "submitter_reason",
+                    "status",
+                    "created_at",
+                    "user_id",
+                    "username",
+                    "reviewed_by",
+                    "resolution_reason",
+                    "resolved_at"
+                ],
+                "title": "ModerationSuggestionItem",
+                "description": "One queue entry: everything a moderator needs to judge the submission without a second call.\n\nBeyond the submitted payload this carries the **submitter** (`user_id`/`username`), signed\n**read URLs** for the proposed images and the ownership proof, and — for already-resolved\nentries — how it was resolved (`reviewed_by`/`resolution_reason`/`resolved_at`).\n\nThe URLs matter for correctness, not convenience: approving a suggestion that carries a proof\nkey flips `is_owner_verified`, so the moderator must be able to *see* the document they are\nvouching for. The stored keys are the *promoted* ones, so a pending entry's URLs point\nat objects no lifecycle rule can expire from under the queue; a resolved entry may still 404\n(a REJECT reclaims its objects)."
+            },
+            "ModerationSuggestionsResponse": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/ModerationSuggestionItem"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "title": "ModerationSuggestionsResponse"
+            },
+            "MySuggestionItem": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "suggestion_type": {
+                        "$ref": "#/components/schemas/SuggestionType"
+                    },
+                    "target_point_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Target Point Id"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/SuggestionStatus"
+                    },
+                    "point_name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Point Name"
+                    },
+                    "submitter_reason": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Submitter Reason"
+                    },
+                    "resolution_reason": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Resolution Reason"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "title": "Created At"
+                    },
+                    "resolved_at": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Resolved At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "suggestion_type",
+                    "target_point_id",
+                    "status",
+                    "point_name",
+                    "submitter_reason",
+                    "resolution_reason",
+                    "created_at",
+                    "resolved_at"
+                ],
+                "title": "MySuggestionItem"
+            },
+            "MySuggestionsResponse": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/MySuggestionItem"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "title": "MySuggestionsResponse"
+            },
+            "Pagination": {
+                "properties": {
+                    "limit": {
+                        "type": "integer",
+                        "maximum": 2000.0,
+                        "minimum": 1.0,
+                        "title": "Limit",
+                        "default": 50
+                    },
+                    "offset": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Offset",
+                        "default": 0
+                    }
+                },
+                "type": "object",
+                "title": "Pagination"
+            },
+            "PointDetail": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "description": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Description"
+                    },
+                    "address": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Address"
+                    },
+                    "coordinates": {
+                        "items": {
+                            "type": "number"
+                        },
+                        "type": "array",
+                        "title": "Coordinates"
+                    },
+                    "cluster_id": {
+                        "type": "integer",
+                        "title": "Cluster Id"
+                    },
+                    "is_accessible": {
+                        "type": "boolean",
+                        "title": "Is Accessible"
+                    },
+                    "is_pet_allowed": {
+                        "type": "boolean",
+                        "title": "Is Pet Allowed"
+                    },
+                    "is_owner_verified": {
+                        "type": "boolean",
+                        "title": "Is Owner Verified"
+                    },
+                    "fees_desc": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Fees Desc"
+                    },
+                    "season_start_month": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Season Start Month"
+                    },
+                    "season_end_month": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Season End Month"
+                    },
+                    "tags": {
+                        "items": {
+                            "$ref": "#/components/schemas/TagWithNote"
+                        },
+                        "type": "array",
+                        "title": "Tags"
+                    },
+                    "images_urls": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Images Urls"
+                    },
+                    "schedule": {
+                        "items": {
+                            "$ref": "#/components/schemas/ScheduleEntry"
+                        },
+                        "type": "array",
+                        "title": "Schedule"
+                    },
+                    "likes": {
+                        "type": "integer",
+                        "title": "Likes"
+                    },
+                    "dislikes": {
+                        "type": "integer",
+                        "title": "Dislikes"
+                    },
+                    "user_vote": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Vote"
+                    },
+                    "has_pending_suggestion": {
+                        "type": "boolean",
+                        "title": "Has Pending Suggestion",
+                        "default": false
+                    },
+                    "source": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/PointSourceCredit"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "title": "Updated At"
+                    },
+                    "last_confirmed_at": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Last Confirmed At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "description",
+                    "address",
+                    "coordinates",
+                    "cluster_id",
+                    "is_accessible",
+                    "is_pet_allowed",
+                    "is_owner_verified",
+                    "fees_desc",
+                    "season_start_month",
+                    "season_end_month",
+                    "tags",
+                    "images_urls",
+                    "schedule",
+                    "likes",
+                    "dislikes",
+                    "updated_at",
+                    "last_confirmed_at"
+                ],
+                "title": "PointDetail"
+            },
+            "PointFeature": {
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "const": "Feature",
+                        "title": "Type",
+                        "default": "Feature"
+                    },
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "geometry": {
+                        "$ref": "#/components/schemas/PointGeometry"
+                    },
+                    "properties": {
+                        "$ref": "#/components/schemas/PointProperties"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "geometry",
+                    "properties"
+                ],
+                "title": "PointFeature"
+            },
+            "PointGeometry": {
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "const": "Point",
+                        "title": "Type",
+                        "default": "Point"
+                    },
+                    "coordinates": {
+                        "items": {
+                            "type": "number"
+                        },
+                        "type": "array",
+                        "title": "Coordinates"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "coordinates"
+                ],
+                "title": "PointGeometry"
+            },
+            "PointProperties": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "tags": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Tags"
+                    },
+                    "likes": {
+                        "type": "integer",
+                        "title": "Likes"
+                    },
+                    "dislikes": {
+                        "type": "integer",
+                        "title": "Dislikes"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "title": "Updated At"
+                    },
+                    "is_open_now": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Open Now"
+                    },
+                    "distance_meters": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Distance Meters"
+                    },
+                    "user_vote": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Vote"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "tags",
+                    "likes",
+                    "dislikes",
+                    "updated_at"
+                ],
+                "title": "PointProperties"
+            },
+            "PointSourceCredit": {
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "title": "Key"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "licence": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Licence"
+                    },
+                    "attribution": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Attribution"
+                    },
+                    "has_community_edits": {
+                        "type": "boolean",
+                        "title": "Has Community Edits"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "key",
+                    "name",
+                    "licence",
+                    "attribution",
+                    "has_community_edits"
+                ],
+                "title": "PointSourceCredit",
+                "description": "Where an imported point's data came from.\n\nRendered from the ingest adapter registry, joined through the `utility_point_sources` ledger\nrow — there is no `sources` table, so `key` is a machine name into that registry exactly as\n`TagWithNote.name` is one into the tag vocabulary."
+            },
+            "PresignedUrlRequest": {
+                "properties": {
+                    "file_type": {
+                        "$ref": "#/components/schemas/UploadFileType"
+                    },
+                    "file_name": {
+                        "type": "string",
+                        "maxLength": 255,
+                        "minLength": 1,
+                        "title": "File Name"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "file_type",
+                    "file_name"
+                ],
+                "title": "PresignedUrlRequest"
+            },
+            "PresignedUrlResponse": {
+                "properties": {
+                    "upload_url": {
+                        "type": "string",
+                        "title": "Upload Url"
+                    },
+                    "upload_fields": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object",
+                        "title": "Upload Fields"
+                    },
+                    "s3_key": {
+                        "type": "string",
+                        "title": "S3 Key"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "upload_url",
+                    "upload_fields",
+                    "s3_key"
+                ],
+                "title": "PresignedUrlResponse"
+            },
+            "ResolveAction": {
+                "type": "string",
+                "enum": [
+                    "APPROVE",
+                    "REJECT"
+                ],
+                "title": "ResolveAction",
+                "description": "A moderator's decision. APPROVE merges the suggestion into the live map; REJECT does not."
+            },
+            "ResolveRequest": {
+                "properties": {
+                    "action": {
+                        "$ref": "#/components/schemas/ResolveAction"
+                    },
+                    "reason": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 1000
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reason"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "action"
+                ],
+                "title": "ResolveRequest",
+                "description": "`reason` is persisted to `utility_point_suggestions.resolution_reason` — optional, but\nprimarily meant for REJECT, where it is what the submitter sees in `GET /me/suggestions`."
+            },
+            "ScheduleEntry": {
+                "properties": {
+                    "day_of_week": {
+                        "type": "integer",
+                        "title": "Day Of Week"
+                    },
+                    "is_24h": {
+                        "type": "boolean",
+                        "title": "Is 24H"
+                    },
+                    "open_time": {
+                        "type": "string",
+                        "title": "Open Time"
+                    },
+                    "close_time": {
+                        "type": "string",
+                        "title": "Close Time"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "day_of_week",
+                    "is_24h",
+                    "open_time",
+                    "close_time"
+                ],
+                "title": "ScheduleEntry",
+                "description": "One operating-hours row, times rendered as `HH:MM` per the contract examples."
+            },
+            "SearchRequest": {
+                "properties": {
+                    "user_location": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/UserLocation"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "spatial_filter": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/SpatialFilter"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "attribute_filters": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/AttributeFilters"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "At",
+                        "description": "Local wall-clock time without offset, e.g. `2027-07-15T14:00`. Default: now."
+                    },
+                    "sort": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Sort"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "pagination": {
+                        "$ref": "#/components/schemas/Pagination"
+                    }
+                },
+                "type": "object",
+                "title": "SearchRequest"
+            },
+            "Sort": {
+                "properties": {
+                    "field": {
+                        "$ref": "#/components/schemas/SortField"
+                    },
+                    "order": {
+                        "$ref": "#/components/schemas/SortOrder",
+                        "default": "ASC"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "field"
+                ],
+                "title": "Sort"
+            },
+            "SortField": {
+                "type": "string",
+                "enum": [
+                    "DISTANCE",
+                    "LIKES",
+                    "CREATED_AT"
+                ],
+                "title": "SortField"
+            },
+            "SortOrder": {
+                "type": "string",
+                "enum": [
+                    "ASC",
+                    "DESC"
+                ],
+                "title": "SortOrder"
+            },
+            "SpatialFilter": {
+                "properties": {
+                    "bbox": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "number"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Bbox"
+                    },
+                    "radius_meters": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 200000.0,
+                                "exclusiveMinimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Radius Meters"
+                    }
+                },
+                "type": "object",
+                "title": "SpatialFilter"
+            },
+            "SuggestRequest": {
+                "properties": {
+                    "suggestion_type": {
+                        "$ref": "#/components/schemas/SuggestionType"
+                    },
+                    "target_point_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "exclusiveMinimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Target Point Id"
+                    },
+                    "suggested_data": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/SuggestedData"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "proof_of_ownership_s3_key": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 512,
+                                "minLength": 1
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Proof Of Ownership S3 Key"
+                    },
+                    "reason": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 1000
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reason"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "suggestion_type"
+                ],
+                "title": "SuggestRequest",
+                "description": "A create/edit/delete suggestion.\n\nThe per-type rules are enforced here rather than in the router because they need no database:\na payload that could never merge should never become a PENDING row a moderator has to triage."
+            },
+            "SuggestResponse": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "point_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Point Id"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "message"
+                ],
+                "title": "SuggestResponse",
+                "description": "Acknowledgement. `point_id` is present only on the moderator/admin immediate-merge (201);\nthe route sets `response_model_exclude_none=True` so the user 202 body is just `{message}`."
+            },
+            "SuggestedData": {
+                "properties": {
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 200,
+                                "minLength": 1
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "description": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 2000
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Description"
+                    },
+                    "address": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 500
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Address"
+                    },
+                    "coordinates": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "number"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Coordinates"
+                    },
+                    "cluster_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "exclusiveMinimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Cluster Id"
+                    },
+                    "fees_desc": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 1000
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Fees Desc"
+                    },
+                    "is_accessible": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Accessible"
+                    },
+                    "is_pet_allowed": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Pet Allowed"
+                    },
+                    "is_active": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is Active"
+                    },
+                    "tags": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "$ref": "#/components/schemas/SuggestedTag"
+                                },
+                                "type": "array",
+                                "maxItems": 20
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Tags"
+                    },
+                    "image_s3_keys": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string",
+                                    "maxLength": 512,
+                                    "minLength": 1
+                                },
+                                "type": "array",
+                                "maxItems": 3
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Image S3 Keys"
+                    },
+                    "season": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "integer"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Season"
+                    },
+                    "operating_hours": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "$ref": "#/components/schemas/SuggestedHours"
+                                },
+                                "type": "array",
+                                "maxItems": 21
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Operating Hours"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "title": "SuggestedData",
+                "description": "The proposed point payload: a full draft for CREATE, a partial delta for EDIT.\n\nEvery field is optional so an EDIT can carry only what changes. Collections\n(`tags`/`operating_hours`/`image_s3_keys`), when present, **replace** the point's existing\nset on merge; when absent they are left unchanged."
+            },
+            "SuggestedHours": {
+                "properties": {
+                    "day_of_week": {
+                        "type": "integer",
+                        "maximum": 6.0,
+                        "minimum": 0.0,
+                        "title": "Day Of Week"
+                    },
+                    "is_24h": {
+                        "type": "boolean",
+                        "title": "Is 24H",
+                        "default": false
+                    },
+                    "open_time": {
+                        "type": "string",
+                        "format": "time",
+                        "title": "Open Time",
+                        "default": "00:00:00"
+                    },
+                    "close_time": {
+                        "type": "string",
+                        "format": "time",
+                        "title": "Close Time",
+                        "default": "00:00:00"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "day_of_week"
+                ],
+                "title": "SuggestedHours",
+                "description": "One operating-hours rule. `day_of_week` is 0=Sunday..6=Saturday (db_schema.dbml);\nan overnight span is `close_time < open_time`. Times parse from `\"HH:MM\"` / `\"HH:MM:SS\"`."
+            },
+            "SuggestedTag": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 1,
+                        "title": "Name"
+                    },
+                    "description": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 200
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Description"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "name"
+                ],
+                "title": "SuggestedTag",
+                "description": "A tag assignment on a point, with an optional note specific to this point's use of it."
+            },
+            "SuggestionStatus": {
+                "type": "string",
+                "enum": [
+                    "PENDING",
+                    "APPROVED",
+                    "REJECTED"
+                ],
+                "title": "SuggestionStatus"
+            },
+            "SuggestionType": {
+                "type": "string",
+                "enum": [
+                    "CREATE_POINT",
+                    "EDIT_POINT",
+                    "DELETE_POINT"
+                ],
+                "title": "SuggestionType"
+            },
+            "TagListResponse": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/TagOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items"
+                ],
+                "title": "TagListResponse"
+            },
+            "TagOut": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "display_name": {
+                        "type": "string",
+                        "title": "Display Name"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "display_name"
+                ],
+                "title": "TagOut"
+            },
+            "TagWithNote": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "display_name": {
+                        "type": "string",
+                        "title": "Display Name"
+                    },
+                    "description": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Description"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "display_name",
+                    "description"
+                ],
+                "title": "TagWithNote",
+                "description": "A tag assigned to this point, with the optional per-point note (charger types, etc.).\n\n`description` is the note specific to *this* point's use of the tag; `None` when the\ncontributor left it blank. `name` is the machine key, `display_name` the human label."
+            },
+            "TokenResponse": {
+                "properties": {
+                    "access_token": {
+                        "type": "string",
+                        "title": "Access Token"
+                    },
+                    "token_type": {
+                        "type": "string",
+                        "title": "Token Type",
+                        "default": "bearer"
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/UserRole"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "access_token",
+                    "role"
+                ],
+                "title": "TokenResponse",
+                "description": "The issued Application JWT (shared shape with `/auth/google`)."
+            },
+            "UpdateRoleRequest": {
+                "properties": {
+                    "role": {
+                        "$ref": "#/components/schemas/UserRole"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "role"
+                ],
+                "title": "UpdateRoleRequest",
+                "description": "Change a user's role (`PATCH /users/{id}/role`)."
+            },
+            "UploadFileType": {
+                "type": "string",
+                "enum": [
+                    "IMAGE",
+                    "PROOF"
+                ],
+                "title": "UploadFileType"
+            },
+            "UserListResponse": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/UserOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "title": "UserListResponse",
+                "description": "The `{ items: [...], total }` envelope for `GET /users`."
+            },
+            "UserLocation": {
+                "properties": {
+                    "lat": {
+                        "type": "number",
+                        "maximum": 90.0,
+                        "minimum": -90.0,
+                        "title": "Lat"
+                    },
+                    "lon": {
+                        "type": "number",
+                        "maximum": 180.0,
+                        "minimum": -180.0,
+                        "title": "Lon"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "lat",
+                    "lon"
+                ],
+                "title": "UserLocation"
+            },
+            "UserOut": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "email": {
+                        "type": "string",
+                        "title": "Email"
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/UserRole"
+                    },
+                    "username": {
+                        "type": "string",
+                        "title": "Username"
+                    },
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "surname": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Surname"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Is Active"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "email",
+                    "role",
+                    "username",
+                    "name",
+                    "surname",
+                    "is_active"
+                ],
+                "title": "UserOut",
+                "description": "A user profile as returned by `GET /me`, `POST /users`, and `GET /users` items."
+            },
+            "UserRole": {
+                "type": "string",
+                "enum": [
+                    "USER",
+                    "MODERATOR",
+                    "ADMIN"
+                ],
+                "title": "UserRole"
+            },
+            "VoteAction": {
+                "type": "string",
+                "enum": [
+                    "LIKE",
+                    "DISLIKE",
+                    "NONE"
+                ],
+                "title": "VoteAction"
+            },
+            "VoteRequest": {
+                "properties": {
+                    "vote_type": {
+                        "$ref": "#/components/schemas/VoteAction"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "vote_type"
+                ],
+                "title": "VoteRequest"
+            }
+        },
+        "securitySchemes": {
+            "HTTPBearer": {
+                "type": "http",
+                "scheme": "bearer"
+            }
+        }
+    }
+}

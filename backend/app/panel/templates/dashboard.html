@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+  <h1>Dashboard</h1>
+  <p class="muted">Signed in as {{ user.email }}.</p>
+
+  <div class="tiles">
+    <a class="tile" href="{{ suggestions_path }}">
+      <span class="tile-value">{{ pending_count }}</span>
+      <span class="tile-label">suggestions awaiting review</span>
+    </a>
+    <a class="tile" href="{{ points_path }}?active=ACTIVE">
+      <span class="tile-value">{{ active_point_count }}</span>
+      <span class="tile-label">active utility points</span>
+    </a>
+  </div>
+{% endblock %}

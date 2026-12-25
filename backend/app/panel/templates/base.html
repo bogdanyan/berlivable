@@ -1,0 +1,43 @@
+{# Shell for every panel page.
+
+   Two constraints come from the CSP (`app.panel.middleware`) and are not stylistic:
+   no inline <style> and no inline <script> — every asset is a vendored file under /panel/static.
+   The CSRF token is rendered into `hx-headers` here so HTMX carries it on every request without
+   any script reading the (HttpOnly) cookie. #}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Console{% endblock %} · Berlivable</title>
+    <link rel="stylesheet" href="{{ static_path }}/panel.css" />
+    <script src="{{ static_path }}/htmx.min.js" defer></script>
+    <script src="{{ static_path }}/panel.js" defer></script>
+  </head>
+  <body hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'>
+    {% if user %}
+      <header class="topbar">
+        <a class="brand" href="{{ dashboard_path }}">Berlivable console</a>
+        <nav class="nav">
+          <a href="{{ dashboard_path }}">Dashboard</a>
+          <a href="{{ suggestions_path }}">Queue</a>
+          <a href="{{ points_path }}">Points</a>
+          <a href="{{ tags_path }}">Tags</a>
+          {# Hidden from a moderator, but the control is `require_panel_role(ADMIN)` on the routes
+             themselves — this only keeps the console from advertising a 403. #}
+          {% if is_admin %}
+            <a href="{{ imports_path }}">Imports</a>
+            <a href="{{ users_path }}">Users</a>
+          {% endif %}
+        </nav>
+        <form class="logout" method="post" action="{{ dashboard_path }}logout">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+          <span class="whoami">{{ user.username }} · {{ user.role.value }}</span>
+          <button type="submit">Sign out</button>
+        </form>
+      </header>
+    {% endif %}
+    {# `main_class` lets a table-heavy screen (the queue) opt out of the reading-width column. #}
+    <main class="content {% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
+  </body>
+</html>

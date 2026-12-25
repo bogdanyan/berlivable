@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+
+{% block content %}
+  <section class="card card-narrow">
+    <h1>Console sign-in</h1>
+    <p class="muted">Moderator or administrator accounts only.</p>
+
+    {% if error %}
+      {# One message for every failure — wrong password, unknown account, insufficient role.
+         Distinguishing them here would be the account enumeration the API avoids. #}
+      <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ login_path }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required autofocus />
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        required
+      />
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+{% endblock %}

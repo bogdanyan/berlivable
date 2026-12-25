@@ -1,0 +1,34 @@
+{
+  "title": "Filters",
+  "flags": {
+    "openNow": {
+      "label": "Open now",
+      "description": "Show places that are open right now",
+      "short": "Open now"
+    },
+    "accessible": {
+      "label": "Wheelchair accessible",
+      "description": "Show places with step-free access",
+      "short": "Accessible"
+    },
+    "petFriendly": {
+      "label": "Pet-friendly",
+      "description": "Show places that welcome pets",
+      "short": "Pet-friendly"
+    },
+    "ownerSubmitted": {
+      "label": "Submitted by owner",
+      "description": "Show places submitted by owners",
+      "short": "Owner-submitted"
+    },
+    "trusted": {
+      "label": "Trusted places",
+      "description": "Places with positive community confirmation",
+      "short": "Trusted"
+    }
+  },
+  "sort": {
+    "distance": "Distance",
+    "rating": "Rating"
+  }
+}
