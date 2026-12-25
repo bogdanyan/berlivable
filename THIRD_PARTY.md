@@ -18,12 +18,12 @@ The datasets are provided by the Senatsverwaltung für Stadtentwicklung, Bauen u
 
 ## Map services
 
-Planned for the map (task T6). The browser loads them at run time; nothing is included here.
+The map uses them. The browser loads them at run time; nothing is included here.
 
 | Service | Licence | Credit to show on the map |
 |---|---|---|
 | [basemap.de Web Vektor](https://basemap.de/web-vektor/) | CC BY 4.0 | © GeoBasis-DE / [BKG](https://www.bkg.bund.de) (year) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [OpenFreeMap](https://openfreemap.org) (fallback) | Data: ODbL 1.0 | OpenFreeMap © OpenMapTiles, data from OpenStreetMap |
+| [OpenFreeMap](https://openfreemap.org) (fallback) | Data: ODbL 1.0 | [OpenFreeMap](https://openfreemap.org) [© OpenMapTiles](https://www.openmaptiles.org/), data from [OpenStreetMap](https://www.openstreetmap.org/copyright) |
 
 ## Code and fonts included in this repository
 

@@ -121,24 +121,47 @@ Each task edits only its own section. Facts and rules, no history.
 
 ### T6 Map
 
-Not started. Rules to build to:
+**Structure** (`src/features/map/`)
+- `MapPage` holds the filters and, from 1024 px, the list. It loads `MapSurface` and MapLibre lazily;
+  nothing outside that chunk may import `maplibre-gl`, except types.
+- `mapController.ts` is the only file that touches MapLibre. `requests.ts` holds the search logic as
+  plain functions.
 
+**Search**
 - **Zoom 10 and below: server counts** (`/utilities/search/clusters`). **Above 10: real places**
   (`/utilities/search`, limit 2000) in a clustered GeoJSON source. Only one source holds data at a
   time.
 - The camera triggers the search; a search never moves the camera.
 - Request a padded box and skip a pan inside it, but only if the last answer was complete, the mode
   is the same and, for counts, the zoom is the same.
-- Ignore answers that arrive after a newer request.
+- The query key ties an answer to its request, so late answers are ignored. After a failure the map
+  keeps the older places and a notice says so.
 - If the limit was hit, say that counts are approximate.
-- Clustering: radius 26, max zoom 14, at least 2 points. A tap on a bubble zooms in by at least one
-  level. Opening a place from its card uses zoom 16.
+
+**Camera and selection**
+- Opens on, in this order: the same view after *Back*, `place` in the address at zoom 16, the last
+  view of this visit, the person's location, the whole city. A location far from Berlin is not used.
+- `place=<id>` is the selected place. Selecting replaces the history entry. The place shows even if
+  the filters hide it.
+- A tap on a bubble zooms in by at least one level. For a cell, the extent chooses the zoom and the
+  centroid the target.
+- Enter on the map opens what is nearest to the middle.
+
+**Drawing**
+- Clustering: radius 26, max zoom 14, at least 2 points.
 - Counts and clusters share the same size and colour rules. All pins have one colour; selection
   changes size and brightness.
-- Use a cell's extent to choose the zoom and its centroid to choose the target.
-- A style change removes sources and layers, so add them again after a theme switch.
+- Markers are images drawn in `markers.ts` from the colour tokens, so they need no font server. Use
+  symbol layers: the buildings of the base map cover circle layers.
+- A style change removes sources, layers and images. `addContent` adds them again.
+
+**Base map**
+- `baseMap.ts` tries the main style, then the fallback, then a plain background. The fallback is also
+  used when the main style loads but its tiles do not.
 - Attribution stays visible, with the wording and links from `THIRD_PARTY.md`. The credit built into
-  the basemap.de styles lacks the licence, so set our own. If the base map fails to load, switch to the fallback style.
+  the basemap.de styles lacks the licence, so `Attribution.tsx` sets our own.
+- A content security policy must allow `connect-src` for `sgx.geodatenzentrum.de`, `basemap.de` and
+  `tiles.openfreemap.org`, and `worker-src 'self'`.
 
 ### T7 Place, suggest, settings, onboarding
 

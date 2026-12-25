@@ -20,6 +20,8 @@ export const test = base.extend<{ firstVisit: boolean }>({
   firstVisit: [false, { option: true }],
   page: async ({ page, firstVisit }, use) => {
     if (!firstVisit) await page.addInitScript(() => localStorage.setItem('onboarded', 'yes'));
+    // The base maps. No test may depend on the internet.
+    await page.route(/^https:/, (route) => route.abort());
     await page.route('**/api/v1/**', (route) => {
       const path = new URL(route.request().url()).pathname;
       // The last match wins, because `/search/clusters` also ends in `/clusters`.

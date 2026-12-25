@@ -1,3 +1,45 @@
 {
-  "title": "Karte"
+  "title": "Karte",
+  "canvas": "Karte. Mit den Pfeiltasten verschieben, mit Plus und Minus zoomen, mit der Eingabetaste öffnen, was in der Mitte liegt.",
+  "list": "Liste der Orte",
+  "filters": {
+    "tags": "Angebote",
+    "more": "Weitere Filter"
+  },
+  "flags": {
+    "openNow": "Jetzt geöffnet",
+    "openThen": "Dann geöffnet",
+    "accessible": "Rollstuhlgerecht",
+    "petFriendly": "Haustiere erlaubt",
+    "ownerSubmitted": "Vom Betreiber eingetragen",
+    "trusted": "Vertrauenswürdige Orte"
+  },
+  "zoomIn": "Vergrößern",
+  "zoomOut": "Verkleinern",
+  "recenter": "Meinen Standort zeigen",
+  "location": {
+    "denied": "Der Browser blockiert den Standort. Er lässt sich in den Browser-Einstellungen freigeben.",
+    "unavailable": "Der Standort konnte nicht ermittelt werden."
+  },
+  "failed": "Die Orte konnten nicht aktualisiert werden. Die Karte zeigt möglicherweise einen älteren Stand.",
+  "partial": "Zu viele Orte für diesen Ausschnitt, daher sind die Zahlen ungefähr. Beim Vergrößern erscheinen alle.",
+  "noBaseMap": "Der Kartenhintergrund konnte nicht geladen werden. Die Orte werden trotzdem angezeigt.",
+  "unavailable": "Die Karte konnte nicht geladen werden.",
+  "toList": "Zur Liste",
+  "empty": {
+    "plain": "Keine Orte in diesem Ausschnitt.",
+    "filtered": "Keine Orte in diesem Ausschnitt für: {{filters}}.",
+    "closed": "Zur gewählten Zeit geschlossen, teils wegen der Saison: {{number}}. Oben lässt sich eine andere Zeit wählen.",
+    "showClosed": "Auch geschlossene zeigen",
+    "reset": "Filter entfernen"
+  },
+  "selected": {
+    "label": "Ausgewählter Ort",
+    "close": "Vorschau schließen",
+    "gone": "Diesen Ort gibt es nicht mehr.",
+    "failed": "Der Ort konnte nicht geladen werden."
+  },
+  "inView": "Orte in diesem Ausschnitt: {{number}}",
+  "inViewAbout": "Orte in diesem Ausschnitt: ungefähr {{number}}",
+  "dataFrom": "Daten von"
 }

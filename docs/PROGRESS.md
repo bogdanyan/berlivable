@@ -132,7 +132,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T6 Map
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `web/src/features/map/`.
 - **Delivers:** counts and clustered places, preview of the selected place, recenter button, fallback
