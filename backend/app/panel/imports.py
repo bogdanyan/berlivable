@@ -43,13 +43,14 @@ from app.db.models import (
     ImportItemDecision,
     ImportItemStatus,
     ImportRun,
+    ImportRunItem,
     ImportRunStatus,
     User,
     UserRole,
 )
 from app.db.session import get_db
 from app.ingest import runner
-from app.ingest.merge import ActionKind
+from app.ingest.merge import ActionKind, adoption_refusal
 from app.ingest.models import IngestError
 from app.ingest.plan import PlanItem, anomalies
 from app.ingest.run import resolve_cluster
@@ -385,7 +386,25 @@ def _items(
             limit=_PAGE_SIZE,
             offset=(page - 1) * _PAGE_SIZE,
         )
-    return [(row, PlanItem.model_validate(row.item)) for row in rows], total
+    items = [(row, PlanItem.model_validate(row.item)) for row in rows]
+    return [(row, item, _link_refusals(db, run, row, item)) for row, item in items], total
+
+
+def _link_refusals(db: Session, run: ImportRun, row: ImportRunItem, item: PlanItem) -> dict:
+    """Why a candidate may not be linked, by point id. The same rule that judges the decision.
+
+    Asked now and not stored in the plan, because the map moves while a plan waits.
+    """
+    if run.status is not ImportRunStatus.PLANNED or row.action != ActionKind.CONFLICT.value:
+        return {}
+    source = _source(run.source)
+    refusals = {
+        candidate.point_id: adoption_refusal(
+            db, source, point_id=candidate.point_id, natural_key=row.natural_key
+        )
+        for candidate in item.candidates
+    }
+    return {point_id: reason for point_id, reason in refusals.items() if reason}
 
 
 def _status(status: str) -> ImportItemStatus | None:

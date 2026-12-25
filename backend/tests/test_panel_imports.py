@@ -604,6 +604,39 @@ class TestConflicts:
         assert (point.name, point.updated_at) == before  # identified, not merged
         assert len(imported_points(seeded_db)) == 1  # no second point was created
 
+    def test_a_place_of_another_dataset_cannot_be_linked(
+        self, client: TestClient, seeded_db: Session, signed_in: str, conflict_run
+    ):
+        """Linking copies nothing, so the second dataset's details would be lost."""
+        item = items_by_action(seeded_db, conflict_run, ActionKind.CONFLICT)[0]
+        point_id = PlanItem.model_validate(item.item).candidates[0].point_id
+        # The other dataset brings the place in while this plan waits for its review.
+        seeded_db.add(
+            UtilityPointSource(
+                utility_point_id=point_id,
+                source="berlin_cool_rooms",
+                external_id="1",
+                natural_key="other",
+                content_hash="other",
+                snapshot={},
+            )
+        )
+        seeded_db.commit()
+
+        page = client.get(f"{IMPORTS_PATH}/runs/{conflict_run.id}").text
+        assert "Same place — link it" not in page
+        assert "Different place — create it" in page
+        assert "imported from another dataset (berlin_cool_rooms)" in page
+
+        refused = _decide(client, signed_in, conflict_run, item, "APPROVED", point_id=str(point_id))
+        assert refused.status_code == 400
+
+        assert _decide(client, signed_in, conflict_run, item, "APPROVED").status_code == 303
+        apply_all(client, signed_in, seeded_db, conflict_run)
+        seeded_db.expire_all()
+        rows = seeded_db.scalars(select(UtilityPointSource)).all()
+        assert len({row.utility_point_id for row in rows}) == len(rows) == 2
+
     def test_a_conflict_approved_as_a_new_place_is_created(
         self, client: TestClient, seeded_db: Session, signed_in: str, conflict_run
     ):

@@ -111,6 +111,9 @@ photos; a moderator decides. When the city's data is updated later, a correction
 city changed that same detail. If a dataset seems to list a place that somebody already added, a
 person decides whether it is the same one, so nobody's work is overwritten by accident.
 
+Places from two datasets always stay separate, even at the same address, because each has its own
+hours and details.
+
 User contributions work in the backend today. The public web app will offer them in a future version.
 
 ## Admin console
