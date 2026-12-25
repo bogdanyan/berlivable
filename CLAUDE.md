@@ -23,6 +23,7 @@ Each fact has one home. Link to it instead of repeating it.
 | `docs/ARCHITECTURE.md` | How the parts fit together, hosting, decisions |
 | `docs/PROGRESS.md` | Goal, tasks and status |
 | `docs/db_schema.dbml` | Tables and columns |
+| `docs/OPEN_DATA_FEEDBACK.md` | Problems in the city's datasets, in German for the data provider |
 
 Write facts and rules, not the story behind them, and keep it short.
 

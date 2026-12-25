@@ -72,6 +72,7 @@ This starts with 24 invented sample places.
 - [Architecture and hosting](docs/ARCHITECTURE.md)
 - [API](docs/API.md) and [database schema](docs/db_schema.dbml)
 - [Goal, plan and status](docs/PROGRESS.md)
+- [Feedback on the open data](docs/OPEN_DATA_FEEDBACK.md), in German for the data provider
 
 ## Licence
 

@@ -180,8 +180,11 @@ One task is one branch and one pull request. Technical decisions and their reaso
 - **Database:** PostGIS in the schema `extensions`. The API uses the transaction pooler (port 6543); migrations, imports and the local console use the session
   pooler (port 5432).
 - **Data:** cluster and tags from the reference seed, then the three live feeds, planned and reviewed
-  before applying. The toilets' identity depends on the city's `symbol` wording, so renamed ones
-  arrive as new places; decide on this before the first import. Never run `make seed`, `seed-users` or `seed-demo` against production.
+  before applying. Never run `make seed`, `seed-users` or `seed-demo` against production.
+- **Before the first import:** fix how the importer recognises toilets. The key holds the city's
+  `symbol` and location text, so a renamed toilet can arrive as a new place beside the old one. The
+  `fid` is a better key: all 509 toilets in both saved copies kept theirs. Existing records must keep
+  their place, and a test updates from the old wording to the new without duplicates.
 - **API:** region Frankfurt if the free plan allows it, with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true`,
   `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
   and hop count carry the visitor's IP, and that `SHOW search_path` on port 6543 includes `extensions`.
@@ -200,8 +203,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
 - **Delivers:**
   - The final README, and a description of the datasets, processing steps and known data problems.
   - Drafts for the form in German: a short description (up to 1,500 characters), the dataset list with
-    links, and feedback on the data (unstable ids, free-text opening hours that change format, two
-    places sharing one location text, missing data, wishes for updates). No ZIP files: the
+    links, and feedback on the data, taken from
+    [OPEN_DATA_FEEDBACK.md](OPEN_DATA_FEEDBACK.md). No ZIP files: the
     organiser's mail system rejects them.
   - Screenshots in German, including a summer view.
 - **The project owner** writes the methodology field and the declarations.
