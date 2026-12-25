@@ -434,6 +434,11 @@ def adoption_refusal(
     would rewrite that row — silently re-identifying the place and stranding whichever record used
     to own it. Berlin's Olympiastadion twins reach this every run: the second listing resolves to
     the point the first already owns, and "same place" there is a decision to undo, not to make.
+
+    ⚠️ **A point another feed imported is refused too.** Adoption copies nothing, so this record's
+    tags, hours and flags would never reach the map, the card would credit only the other feed, and
+    a removal approved for one feed would hide the place of both. Linking is for a place a person
+    added. Two feeds need a merge field by field, which does not exist yet.
     """
     row = _ledger_row_of(session, source, point_id)
     if row is not None and row.natural_key != natural_key:
@@ -441,6 +446,19 @@ def adoption_refusal(
             f"Point {point_id} is already imported from {source.key} as {row.natural_key!r}. "
             "Dismiss this item instead, or resolve that record first."
         )
+    if row is None:
+        other = session.scalar(
+            select(UtilityPointSource.source)
+            .where(UtilityPointSource.utility_point_id == point_id)
+            .order_by(UtilityPointSource.id)
+            .limit(1)
+        )
+        if other is not None:
+            return (
+                f"Point {point_id} was imported from another dataset ({other}). Places from two "
+                "datasets cannot be merged yet, and linking them would lose this record's details. "
+                "Create it as a different place instead."
+            )
     point = session.get(UtilityPoint, point_id)
     if point is None or not point.is_active:
         return f"Point {point_id} no longer exists or has been removed."

@@ -52,6 +52,8 @@ one of these rules usually fails quietly; the reasons are in the module docstrin
   `MERGEABLE_FIELDS`.
 - A place and its ledger row commit together, one transaction per record.
 - Never adopt a place the source did not import. Conflicts and removals wait for an admin.
+- An admin can link a record only to a place a person added, never to one from another dataset
+  (`adoption_refusal`). Linking copies nothing, so the second dataset's details would be lost.
 - `RunState` always covers the whole feed, even when applying in chunks.
 - One active run per source, enforced by a unique index. An ended run stays ended.
 - Run timestamps use `statement_timestamp()`, not `now()`.

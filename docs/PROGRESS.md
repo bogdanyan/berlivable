@@ -157,7 +157,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T8 Local run and integration
 
-**Status:** built. Open: the approval of the project owner
+**Status:** done
 
 - **Owns:** a root `Makefile`, a development guide in `docs/`, and `.github/workflows/web.yml`. Fixes go
   to the package concerned.
@@ -254,3 +254,15 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 Public accounts and contributions in the web app, comments, problem reports, more cities, offline
 maps, scheduled imports, map-based editing in the console.
+
+### To do: merge places from several datasets
+
+One location can be in two datasets, such as the toilet and the cool room in Rathaus Pankow. They
+stay two places, and the import refuses to link them. A merge needs:
+
+- **Control by hand:** an admin compares both records in the console and chooses the value for each
+  field.
+- **Hours per service,** because the toilet and the cool room open at different times.
+- **All sources** named on the place.
+- **Later updates** that respect the choices, and a removal from one dataset that keeps what the other
+  still lists.

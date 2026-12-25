@@ -114,7 +114,7 @@
         </tr>
       </thead>
       <tbody>
-        {% for row, item in rows %}
+        {% for row, item, refusals in rows %}
           <tr>
             <td>{{ row.action }}</td>
             <td>
@@ -142,7 +142,10 @@
                       <a href="{{ points_path }}/{{ candidate.point_id }}">#{{ candidate.point_id }}</a>
                       {{ candidate.name }} — {{ '%.0f'|format(candidate.distance_m) }} m,
                       score {{ '%.2f'|format(candidate.score) }},
-                      {{ 'imported before' if candidate.imported_before else 'not imported' }}
+                      {{ 'imported before' if candidate.imported_before else 'not imported from this dataset' }}
+                      {% if candidate.point_id in refusals %}
+                        <br /><span class="muted">Cannot be linked: {{ refusals[candidate.point_id] }}</span>
+                      {% endif %}
                     </li>
                   {% endfor %}
                 </ul>
@@ -162,7 +165,8 @@
               {% if run.status.value == 'PLANNED' and row.action in ('conflict', 'remove')
                     and (row.status.value == 'PLANNED'
                          or (row.decision and row.decision.value == 'REJECTED')) %}
-                {% if item.candidates %}
+                {% set linkable = item.candidates|rejectattr('point_id', 'in', refusals)|list %}
+                {% if linkable %}
                   {# "This record *is* that point": the radio group is the whole safeguard — the
                      server accepts a point only if it is one of these candidates, and the first is
                      pre-selected so this button can never fall through to "create". #}
@@ -170,7 +174,7 @@
                     <input type="hidden" name="_csrf" value="{{ csrf_token }}" />
                     <input type="hidden" name="back" value="{{ query }}" />
                     <input type="hidden" name="decision" value="APPROVED" />
-                    {% for candidate in item.candidates %}
+                    {% for candidate in linkable %}
                       <label class="check">
                         <input type="radio" name="point_id" value="{{ candidate.point_id }}"
                                {% if loop.first %}checked{% endif %} />
@@ -178,6 +182,9 @@
                       </label>
                     {% endfor %}
                     <button type="submit">Same place — link it</button>
+                    <p class="muted">
+                      The place keeps everything it says now. Nothing is copied from this record.
+                    </p>
                   </form>
                 {% endif %}
                 <form method="post" action="{{ imports_path }}/runs/{{ run.id }}/items/{{ row.id }}/decision" class="decide">

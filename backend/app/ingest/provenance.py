@@ -61,12 +61,12 @@ def point_credit(session: Session, point_id: int) -> PointCredit | None:
     rest.
 
     ⚠️ **A point may carry rows from more than one feed, and the *first* one is the credit.** Only
-    `(point, source)` is unique, and an ADMIN resolving a cross-feed conflict onto a point another
-    source imported (adoption) is how a second row is added. One card line cannot name two
-    feeds, so it names the one that brought the place here; a later feed identified a place that
-    already existed. The order is explicit because the answer must not move: `mark_seen` rewrites
-    `last_seen_at` on every run, so an unordered read could credit a different feed between two
-    views of the same card. `first_seen_at` is written once and never touched, and `id` settles
+    `(point, source)` is unique in the database; `merge.adoption_refusal` is what keeps a second
+    feed off an imported point, and it does not touch rows that already exist. One card line cannot
+    name two feeds, so it names the one that brought the place here; a later feed identified a place
+    that already existed. The order is explicit because the answer must not move: `mark_seen`
+    rewrites `last_seen_at` on every run, so an unordered read could credit a different feed between
+    two views of the same card. `first_seen_at` is written once and never touched, and `id` settles
     two rows written in the same run.
     """
     row = session.scalar(
