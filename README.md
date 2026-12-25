@@ -78,6 +78,6 @@ This starts with 24 invented sample places.
 © 2026 Bogdan Vasilenko. Licensed under the EUPL, version 1.2.
 
 - **Code**, including configuration, tests and interface texts: [EUPL-1.2](LICENSE)
-- **Documentation and images:** [CC BY 4.0](LICENSE-content). The icons were drawn with Claude Code,
-  an AI tool.
+- **Documentation and images:** [CC BY 4.0](LICENSE-content). The logo and the icons were made with
+  Claude Code, an AI tool.
 - **Data, map services, libraries and fonts:** [THIRD_PARTY.md](THIRD_PARTY.md)

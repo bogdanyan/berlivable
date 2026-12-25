@@ -10,8 +10,9 @@ Reference data (`seed`) creates no users: accounts are their own layer, `seed_ac
 touch logins, and provisioning the first admin must not depend on wanting 24 demo points. Nothing
 about accounts runs unless `--users` is passed.
 
-The four CLI shapes, which compose as layers:
+The CLI shapes. `--reference-only` stands alone; the others compose as layers:
 
+    python -m app.db.seed --reference-only  # cluster and tags, no places
     python -m app.db.seed                 # reference data only        (make seed)
     python -m app.db.seed --users         # accounts only              (make seed-users)
     python -m app.db.seed --demo          # reference data + demo activity  (make seed-demo)
@@ -523,6 +524,21 @@ def _build_point(spec: PointSpec, cluster: Cluster, tags: dict[str, Tag]) -> Uti
             for day in rule.days
         ],
     )
+
+
+def seed_reference(session: Session) -> SeedSummary:
+    """Insert the Berlin cluster and the tag set, and no places. Idempotent; does not commit.
+
+    For a database whose places all come from the open data, such as production.
+    """
+    _, cluster_created = _get_or_create_cluster(session)
+    _, tags_created = _get_or_create_tags(session)
+    logger.info(
+        "reference seed complete: cluster_created=%s tags_created=%d",
+        cluster_created,
+        tags_created,
+    )
+    return SeedSummary(cluster_created, tags_created, points_created=0, points_skipped=0)
 
 
 def seed(session: Session) -> SeedSummary:
@@ -1043,6 +1059,11 @@ def seed_demo_activity(session: Session) -> DemoActivitySummary:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Seed the database with demo data.")
     parser.add_argument(
+        "--reference-only",
+        action="store_true",
+        help="seed only the cluster and the tags, no places",
+    )
+    parser.add_argument(
         "--users",
         action="store_true",
         help="seed accounts instead: the initial ADMIN plus the fixed dev logins (local only)",
@@ -1053,6 +1074,8 @@ def main() -> None:
         help="also seed demo accounts, votes and a pending moderation queue (local only)",
     )
     args = parser.parse_args()
+    if args.reference_only and (args.users or args.demo):
+        parser.error("--reference-only cannot be combined with --users or --demo")
 
     settings = get_settings()
     configure_logging(
@@ -1063,6 +1086,9 @@ def main() -> None:
         release=settings.release,
     )
     with session_scope() as session:
+        if args.reference_only:
+            seed_reference(session)
+            return
         # `--users` alone is the accounts-only mode; `--demo` needs the points it votes on, so it
         # brings the reference data back whichever other flags are set.
         if args.demo or not args.users:

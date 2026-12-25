@@ -1,7 +1,7 @@
 """Test fixtures.
 
 The `db_connection` fixture provisions an **ephemeral test database**: it creates a
-fresh `<db>_test` database, runs Alembic migrations against it (which enables PostGIS),
+fresh `<db>_test` database, runs Alembic migrations against it (which enable PostGIS),
 yields a connection wrapped in a rolled-back transaction, and drops the database on
 teardown. Requires a running Postgres (locally: `make up`; in CI: the service container).
 """
@@ -9,6 +9,7 @@ teardown. Requires a running Postgres (locally: `make up`; in CI: the service co
 import logging
 import os
 from collections.abc import Iterator
+from contextlib import contextmanager
 from urllib.parse import urlsplit, urlunsplit
 
 import psycopg
@@ -32,38 +33,48 @@ def _psycopg_dsn(sqlalchemy_url: str) -> str:
     return sqlalchemy_url.replace("postgresql+psycopg://", "postgresql://")
 
 
-@pytest.fixture(scope="session")
-def test_database_url() -> Iterator[str]:
-    settings = get_settings()
-    base_url = settings.database_url
-    base_db = urlsplit(base_url).path.lstrip("/")
-    test_db = f"{base_db}_test"
-    test_url = _swap_database(base_url, test_db)
+@contextmanager
+def migrated_database(suffix: str, *, preinstall_postgis: bool = False) -> Iterator[str]:
+    """A fresh, migrated `<db>_<suffix>` database that the settings point at, dropped on exit.
+
+    The migrations put PostGIS into the schema `extensions`. `preinstall_postgis` installs it in
+    `public` first, as the postgis image does in the database it creates.
+    """
+    base_url = get_settings().database_url
+    name = f"{urlsplit(base_url).path.lstrip('/')}_{suffix}"
+    url = _swap_database(base_url, name)
     admin_dsn = _psycopg_dsn(_swap_database(base_url, "postgres"))
 
     # (Re)create a clean test database from the maintenance connection.
     with psycopg.connect(admin_dsn, autocommit=True) as conn:
-        conn.execute(f'DROP DATABASE IF EXISTS "{test_db}" WITH (FORCE)')
-        conn.execute(f'CREATE DATABASE "{test_db}"')
+        conn.execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
+        conn.execute(f'CREATE DATABASE "{name}"')
+    if preinstall_postgis:
+        with psycopg.connect(_psycopg_dsn(url), autocommit=True) as conn:
+            conn.execute("CREATE EXTENSION postgis SCHEMA public")
 
     # Point application settings + Alembic at the test database, then migrate.
     original_db_url = os.environ.get("DATABASE_URL")
-    os.environ["DATABASE_URL"] = test_url
+    os.environ["DATABASE_URL"] = url
     get_settings.cache_clear()
-    alembic_cfg = Config("alembic.ini")
-    command.upgrade(alembic_cfg, "head")
-
     try:
-        yield test_url
+        command.upgrade(Config("alembic.ini"), "head")
+        yield url
     finally:
         with psycopg.connect(admin_dsn, autocommit=True) as conn:
-            conn.execute(f'DROP DATABASE IF EXISTS "{test_db}" WITH (FORCE)')
+            conn.execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
         # Restore the original value rather than unconditionally deleting it.
         if original_db_url is None:
             os.environ.pop("DATABASE_URL", None)
         else:
             os.environ["DATABASE_URL"] = original_db_url
         get_settings.cache_clear()
+
+
+@pytest.fixture(scope="session")
+def test_database_url() -> Iterator[str]:
+    with migrated_database("test") as url:
+        yield url
 
 
 @pytest.fixture

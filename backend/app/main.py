@@ -7,13 +7,15 @@ instance used by `uvicorn app.main:app`.
 import logging
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI, Request
+from fastapi.responses import JSONResponse
+from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.engine import make_url
 
 from app.core.compression import ScopedGZipMiddleware
 from app.core.config import Settings, get_settings
-from app.core.errors import customize_openapi, register_error_handlers
+from app.core.errors import customize_openapi, error_response, register_error_handlers
 from app.core.limits import BodySizeLimitMiddleware
 from app.core.logging import configure_logging
 from app.core.requestlog import RequestContextMiddleware
@@ -34,9 +36,33 @@ from app.routers import (
 
 _PANEL_STATIC_DIR = Path(__file__).parent / "panel" / "static"
 
+# Mounted under `api_v1_prefix`, in this order.
+_API_ROUTERS = (
+    auth.router,
+    users.router,
+    metadata.router,
+    utilities.router,
+    uploads.router,
+    suggestions.router,
+    moderation.router,
+)
 
-def create_app() -> FastAPI:
-    settings = get_settings()
+# Everything `PUBLIC_READ_ONLY` serves besides `/health`, relative to `api_v1_prefix`. An allowlist,
+# so a new route stays private until it is named here.
+PUBLIC_ROUTES = frozenset(
+    {
+        ("GET", "/tags"),
+        ("GET", "/clusters"),
+        ("POST", "/utilities/search"),
+        ("POST", "/utilities/search/clusters"),
+        ("GET", "/utilities/{point_id}"),
+    }
+)
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    """Build the application. `settings` decides what is mounted; requests read `get_settings()`."""
+    settings = settings or get_settings()
     configure_logging(
         settings.log_level,
         log_sql=settings.log_sql,
@@ -45,16 +71,25 @@ def create_app() -> FastAPI:
         release=settings.release,
     )
 
-    app = FastAPI(title=settings.app_name)
+    # Without a schema URL FastAPI serves neither the schema nor `/docs` and `/redoc`.
+    app = FastAPI(
+        title=settings.app_name,
+        openapi_url=None if settings.public_read_only else "/openapi.json",
+    )
     register_error_handlers(app)
-    # Wraps the four handlers above so `/panel` gets HTML instead of the JSON envelope. Must come
-    # after them, and before the middleware stack is built.
-    register_panel_error_handlers(app)
+    if settings.public_read_only:
+        # `POST /tags` would answer 405 because `GET /tags` exists; here it does not exist at all.
+        app.add_exception_handler(405, _not_found_handler)
+    else:
+        # Wraps the four handlers above so `/panel` gets HTML instead of the JSON envelope. Must
+        # come after them, and before the middleware stack is built.
+        register_panel_error_handlers(app)
     # An oversized body is refused before any route or dependency runs.
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_bytes)
     # Panel-only hardening headers + the rolled session cookie. Inside the request-context
     # middleware (added before it), so a panel request still gets a correlation id.
-    app.add_middleware(PanelSecurityMiddleware)
+    if not settings.public_read_only:
+        app.add_middleware(PanelSecurityMiddleware)
     # Compression, added *before* the request-context middleware so it stays inside it and
     # the correlation id still wraps everything. Earns its place on the search path, where a
     # 2000-point FeatureCollection is mostly repeated JSON keys.
@@ -73,13 +108,24 @@ def create_app() -> FastAPI:
     # the `X-Request-ID` response header, and an access line.
     app.add_middleware(RequestContextMiddleware)
     app.include_router(health.router)
-    app.include_router(auth.router, prefix=settings.api_v1_prefix)
-    app.include_router(users.router, prefix=settings.api_v1_prefix)
-    app.include_router(metadata.router, prefix=settings.api_v1_prefix)
-    app.include_router(utilities.router, prefix=settings.api_v1_prefix)
-    app.include_router(uploads.router, prefix=settings.api_v1_prefix)
-    app.include_router(suggestions.router, prefix=settings.api_v1_prefix)
-    app.include_router(moderation.router, prefix=settings.api_v1_prefix)
+    if settings.public_read_only:
+        app.include_router(_public_router(), prefix=settings.api_v1_prefix)
+    else:
+        _mount_everything(app, settings)
+
+    logging.getLogger(__name__).info(
+        "application started: environment=%s log_level=%s",
+        settings.environment,
+        settings.log_level,
+        extra=_effective_config(settings),
+    )
+    return app
+
+
+def _mount_everything(app: FastAPI, settings: Settings) -> None:
+    """The whole API and the web console."""
+    for router in _API_ROUTERS:
+        app.include_router(router, prefix=settings.api_v1_prefix)
 
     # The web console: outside `api_v1_prefix` — it is not part of the versioned
     # contract — and cookie-authenticated by `app.panel.session` alone.
@@ -93,13 +139,29 @@ def create_app() -> FastAPI:
     # After the routers are mounted: the schema is generated from `app.routes`.
     customize_openapi(app)
 
-    logging.getLogger(__name__).info(
-        "application started: environment=%s log_level=%s",
-        settings.environment,
-        settings.log_level,
-        extra=_effective_config(settings),
-    )
-    return app
+
+def _public_router() -> APIRouter:
+    """The `PUBLIC_ROUTES`, picked out of routers that also hold private ones.
+
+    Raises when one is missing, so a renamed route stops the start instead of vanishing.
+    """
+    public = APIRouter()
+    found: set[tuple[str, str]] = set()
+    for router in _API_ROUTERS:
+        for route in router.routes:
+            if not isinstance(route, APIRoute):
+                continue
+            keys = {(method, route.path) for method in route.methods}
+            if keys <= PUBLIC_ROUTES:
+                public.routes.append(route)
+                found |= keys
+    if missing := PUBLIC_ROUTES - found:
+        raise RuntimeError(f"public routes not found: {sorted(missing)}")
+    return public
+
+
+def _not_found_handler(_request: Request, _exc: Exception) -> JSONResponse:
+    return error_response(404, "NOT_FOUND", "Resource not found.")
 
 
 def _effective_config(settings: Settings) -> dict[str, object]:
@@ -114,11 +176,15 @@ def _effective_config(settings: Settings) -> dict[str, object]:
         "log_level": settings.log_level,
         "log_sql": settings.log_sql,
         "api_prefix": settings.api_v1_prefix,
+        "public_read_only": settings.public_read_only,
         "db_host": url.host,
         "db_name": url.database,
+        "db_transaction_pooler": settings.database_transaction_pooler,
         "s3_bucket": settings.s3_bucket,
         "s3_endpoint": settings.s3_endpoint_url or "aws",
         "rate_limit_enabled": settings.rate_limit_enabled,
+        "client_ip_header": settings.client_ip_header,
+        "client_ip_trusted_hops": settings.client_ip_trusted_hops,
         "max_request_bytes": settings.max_request_bytes,
         "google_sign_in": settings.google_client_id is not None,
         "panel_idle_minutes": settings.panel_session_idle_minutes,

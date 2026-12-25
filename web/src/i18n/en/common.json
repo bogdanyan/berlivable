@@ -44,5 +44,38 @@
       "action": "Feed a dog"
     }
   },
-  "noData": "No open data yet"
+  "noData": "No open data yet",
+  "skipToContent": "Skip to content",
+  "back": "Back",
+  "loading": "Loading …",
+  "retry": "Try again",
+  "dismiss": "Dismiss",
+  "city": "Berlin",
+  "open": {
+    "yes": "Open now",
+    "no": "Closed",
+    "unknown": "Hours unknown"
+  },
+  "updated": "Updated: {{date}}",
+  "moreTags": "{{number}} more",
+  "status": {
+    "approved": "Approved",
+    "inReview": "In review",
+    "pending": "Pending review",
+    "rejected": "Rejected"
+  },
+  "rating": {
+    "like": "Thumbs up: {{number}}",
+    "dislike": "Thumbs down: {{number}}"
+  },
+  "pageOf": "Page {{current}} of {{total}}",
+  "theme": {
+    "label": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "label": "Language"
+  }
 }

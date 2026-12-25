@@ -1,0 +1,45 @@
+/* The button is taller than the pill it shows, to give a full-size target. */
+.target {
+  display: inline-grid;
+  flex: none;
+  align-items: center;
+  min-height: var(--size-tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.target:focus-visible {
+  outline: none;
+}
+
+.target:focus-visible .pill {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.pill {
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font: var(--type-label-lg);
+  letter-spacing: 0;
+}
+
+.target[aria-pressed='true'] {
+  color: var(--color-text-accent);
+}
+
+.target[aria-pressed='true'] .pill {
+  border-color: currentColor;
+  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+@media (hover: hover) {
+  .target:hover .pill {
+    background-image: linear-gradient(var(--color-hover), var(--color-hover));
+  }
+}

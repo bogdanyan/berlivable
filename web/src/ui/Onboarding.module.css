@@ -1,0 +1,80 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding-inline: var(--space-2xl);
+}
+
+.art {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 12rem;
+  margin-bottom: var(--space-lg);
+}
+
+.title,
+.subtitle {
+  text-align: center;
+}
+
+.title {
+  font: var(--type-display-md);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.subtitle {
+  margin-top: var(--space-md);
+  color: var(--color-text-muted);
+  font: var(--type-body-lg);
+  letter-spacing: 0.03em;
+}
+
+.features {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.featureTitle {
+  margin-bottom: var(--space-xs);
+  font: var(--type-title-md);
+  letter-spacing: 0;
+}
+
+.featureText {
+  color: var(--color-text-muted);
+}
+
+.actions {
+  margin-top: var(--space-2xl);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-control);
+  transition: width 200ms;
+}
+
+.dots .current {
+  width: 22px;
+  background: var(--color-text-accent);
+}

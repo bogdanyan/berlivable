@@ -58,14 +58,39 @@ Each task edits only its own section. Facts and rules, no history.
 
 ### T4 App shell and design system
 
-Not started.
+`/gallery` shows every component in all its states. Add new shared components there.
 
-- Layout changes at 1024 px: bottom navigation below, side navigation from there up.
-- `data-theme="light|dark"` on `<html>` overrides the system theme. The switch and its stored choice
-  are still to be built.
-- Text colours below WCAG AA (4.5:1) to fix. Light: muted text (4.2 to 4.8, depending on the
-  surface), and all status colours. Dark: brand red, and blue and red on the raised surface.
-- Fonts are TTF (about 1 MB). Convert them to WOFF2.
+**Pages**
+- The shell brings the navigation, `<main>` and the brand header, and moves the focus to the `<h1>`
+  after navigation. Pages render no `<main>`.
+- `Page` is for the four main destinations; `width="full"` and `titleStyle="hidden"` suit the map.
+  `DetailScaffold` is for pages opened from them: back link, title and `actions` that stay in view.
+  Its route needs `handle: { detail: true }`, which hides the bottom bar below 1024 px.
+- *Back* and the navigation read the filters from the address, so links to `/filters` and
+  `/places/:id` must carry them too.
+- A main destination keeps its scroll position while its filters change.
+
+**Which component** (all in `src/ui/`)
+- Action: `PrimaryButton`, `SecondaryButton`, `TextButton`, `IconButton`. `to` or `href` makes a real
+  link. `ButtonRow` puts buttons side by side.
+- Place: `PlaceListTile`; `InfoChips` for facts, `TagDetailRow` for its tags, `RatingButtons`.
+- Tag filter: `CategoryTile` in a `CategoryGrid` on Home, `TagToggle` above the map. `TagIconTile`
+  only shows a tag.
+- Flags: `ToggleSettingRow` on Filters, `FilterPill` above the map. Sort and the link to Filters:
+  `RowSelect` and `RowButton` in `RowControls`.
+- Settings: `ThemeSwitch`, `LanguageSwitch`, `ActionSettingRow`. Date and time: `TextField` with a
+  native type.
+- Feedback: `LoadingState`, `ErrorState`, `EmptyState`. `Notice` for a chosen date, or for an error
+  above older results. `useToast()` for a short confirmation, never as the only place for an action.
+- `StatusBadge` is for the review of a suggestion, not for facts about a place.
+
+**Styles**
+- `--color-text-accent` for text, icons and frames; `--color-accent` only as a fill, with
+  `--color-on-accent` on it. `--color-border-control` where the border alone shows the control.
+- `tokens.css` holds each theme twice. `tokens.test.ts` compares the copies and checks the contrast.
+- `useTheme()` returns the theme on screen, for code that cannot use tokens, such as the map.
+- The script in `index.html` applies the stored theme. A content security policy must allow it.
+- `Icon` holds the interface icons, drawn for this project. Add new ones on the same 24 px grid.
 
 ### T5 Home, filters, date picker
 

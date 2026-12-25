@@ -67,7 +67,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T2 Backend for public hosting
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `backend/app/main.py`, `backend/app/core/`, `backend/app/db/session.py`,
   `backend/app/db/seed.py`, `backend/alembic/env.py`, and their tests.
@@ -115,7 +115,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T4 App shell and design system
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `web/src/ui/`, `web/src/app/`, `web/src/theme/`.
 - **Delivers:** navigation for both widths, theme and language switches, buttons, cards, chips, tag
@@ -181,7 +181,9 @@ One task is one branch and one pull request. Technical decisions and their reaso
   pooler (port 5432).
 - **Data:** cluster and tags from the reference seed, then the three live feeds, planned and reviewed
   before applying. Never run `make seed`, `seed-users` or `seed-demo` against production.
-- **API:** region Frankfurt if the free plan allows it, with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true` and a random `JWT_SECRET`.
+- **API:** region Frankfurt if the free plan allows it, with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true`,
+  `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
+  and hop count carry the visitor's IP, and that `SHOW search_path` on port 6543 includes `extensions`.
 - **Licences:** the site serves `licenses.md` (made by the web build) and both font licences.
 - **Keep-alive:** a daily workflow sends a few real search requests. GitHub stops scheduled workflows
   after 60 days without activity in the repository.

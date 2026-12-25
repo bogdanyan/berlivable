@@ -1,3 +1,4 @@
+/* The light and the dark values each appear twice. A test keeps the copies equal. */
 :root {
   color-scheme: light;
   --color-bg: #f6f8fb;
@@ -5,28 +6,30 @@
   --color-surface-high: #eef2f7;
   --color-border: #dde3ec;
   --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-focus: #3b82f6;
-
-  --color-accent: #2dd4a7;
-  --color-accent-strong: #14b88a;
-  --color-on-accent: #06251d;
-  --color-blue: #3b82f6;
+  --color-text-muted: #526075;
+  --color-focus: #2563eb;
+  --color-text-accent: #0a6e54;
+  --color-border-control: #7c8aa0;
+  --color-accent: #14b88a;
   --color-brand-red: #e0362b;
 
-  --status-approved: #10b981;
-  --status-in-review: #3b82f6;
-  --status-pending: #f59e0b;
-  --status-error: #ef4444;
+  --status-approved: #046c4e;
+  --status-in-review: #1d4ed8;
+  --status-pending: #8f4a08;
+  --status-error: #b01919;
 
-  --tag-charging: #f59e0b;
-  --tag-toilet: #ef4444;
-  --tag-water: #38bdf8;
-  --tag-wifi: #3b82f6;
-  --tag-baby: #facc15;
-  --tag-cooling: #22d3ee;
-  --tag-dog: #42de5a;
-  --tag-other: #8a94a6;
+  --tag-charging: #b56b00;
+  --tag-toilet: #dc2626;
+  --tag-water: #0b84c4;
+  --tag-wifi: #2f74ea;
+  --tag-baby: #8f7200;
+  --tag-cooling: #0a889e;
+  --tag-dog: #1c8a35;
+  --tag-other: #6b7689;
+
+  --color-on-accent: #06251d;
+  --color-blue: #3b82f6;
+  --color-hover: color-mix(in srgb, var(--color-text) 5%, transparent);
 
   --space-xs: 4px;
   --space-sm: 8px;
@@ -51,12 +54,18 @@
   --size-icon-tile: 40px;
   --size-icon-tile-sm: 26px;
   --size-map-filter-tile: 44px;
+  --size-side-nav: 240px;
+  /* Height that fixed messages keep free above the bottom edge. */
   --nav-height: 58px;
 
   --shadow-card: 0 6px 16px #00000033;
 
   --font-display: 'Fredoka', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
+
+  --tracking-body: 0.018em;
+  --tracking-label: 0.04em;
+  --tracking-caps: 0.1em;
 
   --type-display-lg: 700 2.125rem/1.1 var(--font-display);
   --type-display-md: 700 1.75rem/1.15 var(--font-display);
@@ -82,6 +91,24 @@
     --color-text: #f8fafc;
     --color-text-muted: #8a94a6;
     --color-focus: #2dd4a7;
+    --color-text-accent: #2dd4a7;
+    --color-border-control: #6a768f;
+    --color-accent: #2dd4a7;
+    --color-brand-red: #f0645a;
+
+    --status-approved: #10b981;
+    --status-in-review: #6ba6ff;
+    --status-pending: #f59e0b;
+    --status-error: #fa7a7a;
+
+    --tag-charging: #f59e0b;
+    --tag-toilet: #ef4444;
+    --tag-water: #38bdf8;
+    --tag-wifi: #3b82f6;
+    --tag-baby: #facc15;
+    --tag-cooling: #22d3ee;
+    --tag-dog: #42de5a;
+    --tag-other: #8a94a6;
   }
 }
 
@@ -93,8 +120,26 @@
   --color-surface-high: #eef2f7;
   --color-border: #dde3ec;
   --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-focus: #3b82f6;
+  --color-text-muted: #526075;
+  --color-focus: #2563eb;
+  --color-text-accent: #0a6e54;
+  --color-border-control: #7c8aa0;
+  --color-accent: #14b88a;
+  --color-brand-red: #e0362b;
+
+  --status-approved: #046c4e;
+  --status-in-review: #1d4ed8;
+  --status-pending: #8f4a08;
+  --status-error: #b01919;
+
+  --tag-charging: #b56b00;
+  --tag-toilet: #dc2626;
+  --tag-water: #0b84c4;
+  --tag-wifi: #2f74ea;
+  --tag-baby: #8f7200;
+  --tag-cooling: #0a889e;
+  --tag-dog: #1c8a35;
+  --tag-other: #6b7689;
 }
 
 :root[data-theme='dark'] {
@@ -106,4 +151,22 @@
   --color-text: #f8fafc;
   --color-text-muted: #8a94a6;
   --color-focus: #2dd4a7;
+  --color-text-accent: #2dd4a7;
+  --color-border-control: #6a768f;
+  --color-accent: #2dd4a7;
+  --color-brand-red: #f0645a;
+
+  --status-approved: #10b981;
+  --status-in-review: #6ba6ff;
+  --status-pending: #f59e0b;
+  --status-error: #fa7a7a;
+
+  --tag-charging: #f59e0b;
+  --tag-toilet: #ef4444;
+  --tag-water: #38bdf8;
+  --tag-wifi: #3b82f6;
+  --tag-baby: #facc15;
+  --tag-cooling: #22d3ee;
+  --tag-dog: #42de5a;
+  --tag-other: #8a94a6;
 }

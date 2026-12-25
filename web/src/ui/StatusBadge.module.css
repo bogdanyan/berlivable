@@ -1,0 +1,25 @@
+.badge {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  font: var(--type-label-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+}
+
+.approved {
+  color: var(--status-approved);
+}
+
+.inReview {
+  color: var(--status-in-review);
+}
+
+.pending {
+  color: var(--status-pending);
+}
+
+.rejected {
+  color: var(--status-error);
+}

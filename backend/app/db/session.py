@@ -1,8 +1,8 @@
 """Database engine & session factory.
 
-A single Engine (cached **per database URL**) plus a sessionmaker bound to it. Nothing is
-built at import time, and the cache key is the URL itself, so `get_engine()` always follows
-the current `get_settings().database_url`: the ephemeral-test-DB harness — which swaps
+A single Engine (cached **per database URL** and pooler mode) plus a sessionmaker bound to it.
+Nothing is built at import time, and the cache key holds the URL itself, so `get_engine()` always
+follows the current `get_settings().database_url`: the ephemeral-test-DB harness — which swaps
 `DATABASE_URL` and clears the settings cache before migrating (see `tests/conftest.py`) —
 transparently gets its own engine, with no risk of a stale engine pinned to the dev DB.
 
@@ -14,14 +14,22 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from functools import lru_cache
 
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine, NullPool, create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import get_settings
 
 
 @lru_cache
-def _build_engine(database_url: str) -> Engine:
+def _build_engine(database_url: str, transaction_pooler: bool = False) -> Engine:
+    if transaction_pooler:
+        # The pooler keeps the connections, and gives each transaction any of them. So hold none
+        # here, and prepare no statements: the next transaction may land on a server connection
+        # that never saw them. `search_path` is a database setting (`alembic/env.py`) for the same
+        # reason; nothing may rely on a session-level SET.
+        return create_engine(
+            database_url, poolclass=NullPool, connect_args={"prepare_threshold": None}
+        )
     # pool_pre_ping validates a pooled connection before use, so connections reaped by an
     # idle timeout (e.g. a managed database or a load balancer) reconnect transparently instead of
     # surfacing a stale-socket OperationalError on the first request after an idle period.
@@ -34,8 +42,9 @@ def _build_sessionmaker(engine: Engine) -> sessionmaker[Session]:
 
 
 def get_engine() -> Engine:
-    """Return the Engine for the current settings' database URL (cached per URL)."""
-    return _build_engine(get_settings().database_url)
+    """Return the Engine for the current settings' database (cached per URL and pooler mode)."""
+    settings = get_settings()
+    return _build_engine(settings.database_url, settings.database_transaction_pooler)
 
 
 def get_sessionmaker() -> sessionmaker[Session]:

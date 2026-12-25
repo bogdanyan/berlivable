@@ -37,12 +37,45 @@
     },
     "cooling": {
       "label": "Abkühlung",
-      "action": "Der Hitze entkommen"
+      "action": "Kühl bleiben"
     },
     "dog_bowl": {
       "label": "Hundenapf",
       "action": "Hund versorgen"
     }
   },
-  "noData": "Noch keine offenen Daten"
+  "noData": "Noch keine offenen Daten",
+  "skipToContent": "Zum Inhalt springen",
+  "back": "Zurück",
+  "loading": "Wird geladen …",
+  "retry": "Erneut versuchen",
+  "dismiss": "Schließen",
+  "city": "Berlin",
+  "open": {
+    "yes": "Jetzt geöffnet",
+    "no": "Geschlossen",
+    "unknown": "Öffnungszeiten unbekannt"
+  },
+  "updated": "Aktualisiert: {{date}}",
+  "moreTags": "{{number}} weitere",
+  "status": {
+    "approved": "Angenommen",
+    "inReview": "In Prüfung",
+    "pending": "Wartet auf Prüfung",
+    "rejected": "Abgelehnt"
+  },
+  "rating": {
+    "like": "Daumen hoch: {{number}}",
+    "dislike": "Daumen runter: {{number}}"
+  },
+  "pageOf": "Seite {{current}} von {{total}}",
+  "theme": {
+    "label": "Darstellung",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "language": {
+    "label": "Sprache"
+  }
 }

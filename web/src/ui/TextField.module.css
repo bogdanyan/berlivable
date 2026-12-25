@@ -1,0 +1,52 @@
+.field {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font: var(--type-label-md);
+  letter-spacing: var(--tracking-label);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--size-tap);
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-high);
+  color: var(--color-text);
+}
+
+/* iOS zooms into a focused field with smaller text. */
+@media (pointer: coarse) {
+  .input {
+    font-size: max(16px, 1rem);
+  }
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--status-error);
+}
+
+.input:disabled {
+  opacity: 0.5;
+}
+
+.hint,
+.error {
+  color: var(--color-text-muted);
+  font: var(--type-body-sm);
+}
+
+.error {
+  color: var(--status-error);
+}

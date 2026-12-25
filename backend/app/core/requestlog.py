@@ -21,6 +21,7 @@ import uuid
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.core.clientip import client_address
 from app.core.logging import EventCategory, bind_request_context, clear_request_context
 from app.core.ratelimit import hash_identity
 
@@ -110,7 +111,7 @@ def _log_request(scope: Scope, *, status: int, duration_ms: float, user_id: int 
     # `/api/v1/utilities/{point_id}`. That is unambiguous here (one versioned prefix, distinct leaf
     # templates) and `path` alongside it always carries the full concrete path.
     route = getattr(scope.get("route"), "path", None)
-    client = scope.get("client")
+    client = client_address(scope)
     query = scope.get("query_string", b"").decode("latin-1")[:_MAX_QUERY_LENGTH]
 
     extra = {
@@ -124,7 +125,7 @@ def _log_request(scope: Scope, *, status: int, duration_ms: float, user_id: int 
         "duration_ms": round(duration_ms, 2),
         # Hashed, like every other address in these logs — see `app.core.ratelimit.enforce`. It
         # still joins an access line to the rate-limit warning for the same host.
-        "client_ip_hash": hash_identity(client[0]) if client else None,
+        "client_ip_hash": hash_identity(client) if client else None,
     }
     if route is not None:
         extra["route"] = route

@@ -1,8 +1,9 @@
 """Alembic migration environment.
 
 - Pulls the database URL from `app.core.config` (not `alembic.ini`).
-- Enables the PostGIS extension before running migrations, so spatial types are
-  available.
+- Enables the PostGIS extension before running migrations, in the schema `extensions`. A
+  database that already has PostGIS keeps it where it is.
+- Needs a direct connection or a session pooler: it sets `search_path` for its session.
 - Ignores PostGIS-managed tables during autogenerate to keep diffs clean.
 """
 
@@ -28,10 +29,44 @@ config.set_main_option("sqlalchemy.url", get_settings().database_url)
 
 target_metadata = Base.metadata
 
-# Autogenerate runs with search_path pinned to `public` (see run_migrations_online), so
-# the postgis image's tiger/topology system tables — which live in their own schemas —
-# are never visible to reflection. The only extension-owned table in public is
-# spatial_ref_sys, which we exclude by name so it doesn't surface as a spurious drop.
+# Enables PostGIS and points two search paths at it:
+#
+# - The database's, for the application. A transaction pooler does not keep a session-level SET and
+#   may refuse startup options; a database setting is applied by the server itself. It reaches new
+#   connections only, and a `search_path` set on the role wins over it. It is left alone when the
+#   path already includes the schema: PostGIS in `public`, or a host that ships it that way.
+# - This session's, for the migrations: `public` first, so tables are created there, and nothing
+#   beyond PostGIS, so the postgis image's tiger/topology tables stay invisible to reflection.
+_ENABLE_POSTGIS = """
+DO $$
+DECLARE
+    postgis_schema name;
+BEGIN
+    IF NOT EXISTS (SELECT FROM pg_extension WHERE extname = 'postgis') THEN
+        CREATE SCHEMA IF NOT EXISTS extensions;
+        CREATE EXTENSION postgis WITH SCHEMA extensions;
+    END IF;
+    SELECT nspname INTO postgis_schema
+        FROM pg_extension JOIN pg_namespace ON pg_namespace.oid = extnamespace
+        WHERE extname = 'postgis';
+    IF postgis_schema <> ALL (current_schemas(false)) THEN
+        EXECUTE format(
+            'ALTER DATABASE %I SET search_path TO public, %I', current_database(), postgis_schema
+        );
+    END IF;
+    PERFORM set_config(
+        'search_path',
+        CASE postgis_schema
+            WHEN 'public' THEN 'public' ELSE format('public, %I', postgis_schema)
+        END,
+        false
+    );
+END
+$$
+"""
+
+# The only extension-owned table on that path. Excluded by name so it doesn't surface as a
+# spurious drop.
 _POSTGIS_TABLES = {"spatial_ref_sys"}
 
 
@@ -59,6 +94,7 @@ def run_migrations_offline() -> None:
         process_revision_directives=alembic_helpers.writer,
     )
     with context.begin_transaction():
+        context.execute(_ENABLE_POSTGIS)
         context.run_migrations()
 
 
@@ -70,10 +106,7 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
-        connection.execute(text("CREATE EXTENSION IF NOT EXISTS postgis"))
-        # Pin search_path to public so reflection/autogenerate can't see the postgis
-        # image's tiger/topology tables (they live in those schemas, not public).
-        connection.execute(text("SET search_path TO public"))
+        connection.execute(text(_ENABLE_POSTGIS))
         # Commit the pre-work so no transaction is left open; otherwise Alembic
         # joins it instead of owning it and the migration never gets committed.
         connection.commit()

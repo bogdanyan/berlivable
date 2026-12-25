@@ -1,13 +1,13 @@
 @font-face {
   font-family: 'Fredoka';
-  src: url('./fonts/Fredoka.ttf') format('truetype');
+  src: url('./fonts/Fredoka.woff2') format('woff2');
   font-weight: 300 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('./fonts/Inter.ttf') format('truetype');
+  src: url('./fonts/Inter.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
@@ -18,11 +18,20 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Keeps a focused control clear of the sticky header and navigation. */
+  scroll-padding-block: 72px 80px;
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
   font: var(--type-body-md);
+  letter-spacing: var(--tracking-body);
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
@@ -32,16 +41,31 @@ p {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  letter-spacing: 0;
+}
+
 h1 {
   font: var(--type-display-md);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 a {
   color: inherit;
 }
 
-button {
+button,
+input,
+select {
   font: inherit;
+  letter-spacing: inherit;
 }
 
 :focus-visible {
@@ -49,11 +73,26 @@ button {
   outline-offset: 2px;
 }
 
+/* Targets of scripted focus, not controls. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

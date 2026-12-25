@@ -34,6 +34,7 @@ from typing import Annotated, Literal, NamedTuple
 
 from fastapi import Depends, Request
 
+from app.core.clientip import client_address
 from app.core.config import get_settings
 from app.core.deps import ROLE_RANK, get_current_user
 from app.core.errors import rate_limited
@@ -219,14 +220,8 @@ def hash_identity(identity: str) -> str:
 
 
 def client_ip(request: Request) -> str:
-    """The caller's IP.
-
-    Behind a load balancer this stays correct without an app change: uvicorn's
-    `--forwarded-allow-ips` rewrites the ASGI scope's client from `X-Forwarded-For` before the app
-    ever sees it. Without that flag every request would appear to come from the balancer and all
-    per-IP buckets would collapse into one — so a deployment behind a proxy must set it.
-    """
-    return request.client.host if request.client else "unknown"
+    """The caller's IP, as the per-IP rules key on it. See `app.core.clientip`."""
+    return client_address(request.scope) or "unknown"
 
 
 def is_exempt(user: User | None) -> bool:
