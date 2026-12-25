@@ -71,7 +71,7 @@ The command line applies additions and changes only. To decide removals and uncl
 
 ### Without a network
 
-`tests/fixtures/` holds an older saved copy of each dataset, used by the tests. To import one, add
+`tests/fixtures/` holds a saved copy of each dataset, used by the tests. To import one, add
 `FIXTURE=tests/fixtures/berlin_toilets_wfs.json` to `make ingest-plan`.
 
 ## Data sources as plugins
@@ -131,7 +131,7 @@ put it in single quotes. Locally, the command also creates `moderator@moderator.
 | `app/panel/` | Admin console: one module per screen, templates, static files |
 | `app/ingest/` | Import: `berlin_*.py` read a feed, `matching.py`, `merge.py` and `plan.py` decide, `run.py` (command line) and `runner.py` (console) execute |
 | `alembic/` | Database migrations |
-| `tests/` | Tests, and full copies of the three feeds in `fixtures/` |
+| `tests/` | Tests, and full copies of the three feeds in `fixtures/`, plus earlier opening-hours texts |
 
 ## Logs
 

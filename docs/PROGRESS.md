@@ -95,7 +95,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T12 Import: new opening-hours formats
 
-**Status:** not started
+**Status:** done
 
 - **Owns:** `backend/app/ingest/`, and the import tests and saved feeds in `backend/tests/`.
 - **Why:** the city changed how it writes some opening hours. With the live data of 25 Dec 2026, 25
@@ -105,8 +105,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
   - Reading the new texts, for example `Geöffnet: 01.06.-31.08. Mo-Do 09:00-17:00 Fr 09:00-15:00`:
     a season behind a leading word, and several day groups on one line.
   - A rule for `24h Winterschließzeit bei Temperaturen unter 4 bis 5 Grad Minus …`. Closing in frost
-    cannot be stored as hours. Proposal: keep the 24 hours and leave the frost note in the
-    description. The project owner decides.
+    cannot be stored as hours, so the place keeps its 24 hours and the frost note stays in the
+    description.
   - A review of the other hours that still end up as text: 109 of 537 toilets and 36 of 140 cool
     rooms.
   - Refreshed saved copies of the feeds, with the old formats still covered by tests.
@@ -180,7 +180,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
 - **Database:** PostGIS in the schema `extensions`. The API uses the transaction pooler (port 6543); migrations, imports and the local console use the session
   pooler (port 5432).
 - **Data:** cluster and tags from the reference seed, then the three live feeds, planned and reviewed
-  before applying. Never run `make seed`, `seed-users` or `seed-demo` against production.
+  before applying. The toilets' identity depends on the city's `symbol` wording, so renamed ones
+  arrive as new places; decide on this before the first import. Never run `make seed`, `seed-users` or `seed-demo` against production.
 - **API:** region Frankfurt if the free plan allows it, with `ENVIRONMENT=production`, `PUBLIC_READ_ONLY=true`,
   `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
   and hop count carry the visitor's IP, and that `SHOW search_path` on port 6543 includes `extensions`.

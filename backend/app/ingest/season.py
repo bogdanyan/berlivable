@@ -1,10 +1,10 @@
 """Reading an operating period out of a feed's German text, or refusing to.
 
-A point has two month columns, and the feeds say so in prose: the drinking fountains publish
-`"Betriebszeit: Mai bis Oktober"` in an information field of their own, the cool rooms lead their
-opening hours with `"01.06. - 31.08.:"`. Two shapes, one concept, so it lives here rather than in
-whichever adapter needed it first — an adapter must never import another adapter, and a second
-month table is a second thing to get wrong.
+A place has one season, held as two months. The feeds state it in two ways:
+
+- the fountains, in a field of their own: `"Betriebszeit: Mai bis Oktober"`
+- the cool rooms and toilets, as the first line of the opening hours: `"Geöffnet: 01.06.-31.08."`,
+  `"01.06. - 31.08.:"` or `"April-Oktober"`
 
 ⚠️ **All-or-nothing, exactly like `app.ingest.hours`.** Half-reading an operating period is how a
 fountain ends up advertised in February. A shape that does not parse is handed back whole, for the
@@ -54,12 +54,28 @@ MONTHS = {
 #: anchored on the label so a sentence that merely mentions a month cannot be read as a period.
 _NAMED = re.compile(r"Betriebszeit:\s*(?P<from>[^\W\d_]+)\s+bis\s+(?P<to>[^\W\d_]+)", re.IGNORECASE)
 
-#: `"01.06. - 31.08.:"` — a whole line and nothing else, which is the anchor here. The day numbers
-#: are read only to be discarded: a season is deliberately month-granular, because "May to October"
-#: is what the sources actually know and a date would be false precision.
-_DATED_LINE = re.compile(
-    r"^\s*(?P<from_day>\d{1,2})\.(?P<from_month>\d{1,2})\.\s*[-–]\s*"
-    r"(?P<to_day>\d{1,2})\.(?P<to_month>\d{1,2})\.\s*:?\s*$"
+_MONTH_NAME = "|".join(sorted(MONTHS, key=len, reverse=True))
+_MONTH_RANGE = (
+    rf"(?P<from_name>{_MONTH_NAME})\.?\s*(?:[-–]|bis\b)\s*(?P<to_name>{_MONTH_NAME})\b\.?"
+)
+_DATE_RANGE = (
+    r"\d{1,2}\.(?P<from_month>\d{1,2})\.\s*(?:[-–]|bis\b)\s*\d{1,2}\.(?P<to_month>\d{1,2})\."
+)
+#: The period at the start of a value: alone on its line, or a date range directly before a day
+#: name. The day numbers are discarded: a season is deliberately month-granular.
+#: ⚠️ A month range never shares its line. `"April-Sept. 07:00-22:00"` is one of several schedules.
+_LEADING_PERIOD = re.compile(
+    rf"\s*(?:geöffnet\s*:?\s*)?(?:"
+    rf"{_DATE_RANGE}[^\S\n]*:?[^\S\n]*(?:\n|$|(?=(?:Mo|Di|Mi|Do|Fr|Sa|So)(?![^\W\d_])))"
+    rf"|{_MONTH_RANGE}[^\S\n]*:?[^\S\n]*(?:\n|$))",
+    re.IGNORECASE,
+)
+#: Signs that the text after the period speaks about another part of the year, so that the period
+#: alone is not the season.
+_OTHER_PERIOD = re.compile(
+    rf"\d{{1,2}}\.\d{{1,2}}\.(?!\d)|\b(?:{_MONTH_NAME})\b|\bsonst\b|übrige|ganzjährig|außerhalb"
+    r"|sommer|winter|frühling|frühjahr|herbst",
+    re.IGNORECASE,
 )
 
 
@@ -93,29 +109,26 @@ def parse_named_season(raw: str | None) -> SeasonParse:
     return SeasonParse(months=[start, end])
 
 
-def split_dated_season(raw: str | None) -> tuple[list[int] | None, str]:
-    """Take a leading `"01.06. - 31.08.:"` line off a value, returning its months and the rest.
+def split_season(raw: str | None) -> tuple[list[int] | None, str]:
+    """Take a leading operating period off an opening-hours value: its months, and the rest.
 
-    A *split* rather than a parse, because in the cool-rooms feed the period and the weekly schedule
-    share one field: the season qualifies the hours printed under it, so it has to come off before
-    `app.ingest.hours` can read what is left. Nothing else is a season — the line must stand alone,
-    so `"Mo - Fr: 13:00 - 18:00 Uhr (bis 28.08. geöffnet)"` and `"ab 01.05: Di: 14:00 - 16:00 Uhr"`
-    are hours text with a date in them, not a period, and are handed on untouched.
+    The period qualifies the hours printed under it, so it has to come off before `app.ingest.hours`
+    can read what is left. The season stands even where those hours cannot be read.
 
-    Returns `(None, text)` unchanged when there is no such line, so a caller can always parse the
-    second element and only has to ask about the first.
+    Returns `(None, text)` unchanged when there is no such period, when it names a month nobody has,
+    or when the rest speaks about another part of the year. `"ab 01.05: Di: 14:00 - 16:00 Uhr"` and
+    `"Mo - Fr: 13:00 - 18:00 Uhr (bis 28.08. geöffnet)"` are hours text with a date in them.
     """
     text = raw or ""
-    kept: list[str] = []
-    months: list[int] | None = None
-    for line in text.splitlines():
-        match = _DATED_LINE.match(line) if months is None and not kept else None
-        if match is None:
-            kept.append(line)
-            continue
+    match = _LEADING_PERIOD.match(text)
+    if match is None:
+        return None, text
+    rest = text[match.end() :]
+    if match.group("from_name"):
+        start = MONTHS[match.group("from_name").casefold()]
+        end = MONTHS[match.group("to_name").casefold()]
+    else:
         start, end = int(match.group("from_month")), int(match.group("to_month"))
-        if not (1 <= start <= 12 and 1 <= end <= 12):
-            kept.append(line)  # a month nobody has is a typo, and the line is then just text
-            continue
-        months = [start, end]
-    return months, "\n".join(kept)
+    if not (1 <= start <= 12 and 1 <= end <= 12) or _OTHER_PERIOD.search(rest):
+        return None, text
+    return [start, end], rest

@@ -259,6 +259,7 @@ def apply_document(
             "not MODERATOR — its writes would only be queued"
         )
     session.commit()  # the account exists in its own right; a failing record must not undo it
+    _release_reassigned_ids(session, source, document)
 
     outcome = Counter({"applied": 0, "stale": 0, "failed": 0})
     state = _plan_state(document)
@@ -572,6 +573,24 @@ def _mark_plain_skips_seen(
             row.last_seen_at = func.now()
             row.external_id = item.external_id
             row.natural_key = item.natural_key
+
+
+def _release_reassigned_ids(session: Session, source: Source, document: PlanDocument) -> None:
+    """Clear each `external_id` the feed now gives to another place, before anything is written.
+
+    A renumbered feed hands place A the number place B still holds, and the unique index
+    refuses that write until B is re-keyed. Cleared up front, the order of the records stops
+    mattering. Only for ids nobody matches on; the apply writes the new ones. Commits, because one
+    failing record rolls the session back.
+    """
+    if source.external_id_is_stable:
+        return
+    current = {item.external_id: item for item in document.items if item.external_id is not None}
+    for row in _ledger_by_id(session, source).values():
+        item = current.get(row.external_id or "")
+        if item and item.ledger_id != row.id and item.natural_key != row.natural_key:
+            row.external_id = None
+    session.commit()
 
 
 def _ledger_by_id(session: Session, source: Source) -> dict[int, UtilityPointSource]:

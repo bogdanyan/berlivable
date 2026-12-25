@@ -84,4 +84,11 @@ Each task edits only its own section.
 
 ### T12 Import: new opening-hours formats
 
-Not started. Do not apply a live update to real data before this is done.
+- `season.split_season` runs before `hours.parse_opening_hours`. It refuses a period when the rest of
+  the text speaks about another part of the year.
+- Two groups may overlap on one day only if the later one contains the earlier; otherwise the later
+  one is an exception, and the value stays text.
+- `_FROST_CLOSURE` in `berlin_toilets.py` keeps "24h" for toilets that close in frost. It is a product
+  decision; the note stays in the description.
+- Feeds reuse their own numbers. `_release_reassigned_ids` clears moved ids before an apply writes.
+- After refreshing the saved feeds, add the texts that changed to `berlin_hours_previous.json`.

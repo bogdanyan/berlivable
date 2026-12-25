@@ -254,9 +254,9 @@ class TestRerun:
         assert kinds(document) == {"update": 1, "skip": SLICE - 1}
         update = items(document, ActionKind.UPDATE)[0]
         assert set(update.changes) == {"fees_desc"}
-        assert update.changes["fees_desc"].after == "1.50 € (Bar)"
+        assert update.changes["fees_desc"].after == "1.50 € (Bargeld)"
         assert outcome["applied"] == 1
-        assert seeded_db.get(UtilityPoint, update.point_id).fees_desc == "1.50 € (Bar)"
+        assert seeded_db.get(UtilityPoint, update.point_id).fees_desc == "1.50 € (Bargeld)"
 
     def test_a_contributors_edit_survives_the_refresh(self, run, feed, seeded_db: Session) -> None:
         """⚠️ Rule 3, and the whole reason for the snapshot. The feed never mentioned this
@@ -283,7 +283,7 @@ class TestRerun:
         assert set(items(document, ActionKind.UPDATE)[0].changes) == {"fees_desc"}
         seeded_db.refresh(point)
         assert point.description == "Ask the attendant for the key."
-        assert point.fees_desc == "2.00 € (Bar)"
+        assert point.fees_desc == "2.00 € (Bargeld)"
 
     def test_a_withdrawn_tag_is_removed(self, run, feed, seeded_db: Session) -> None:
         """A supplied collection replaces, which is what makes a lost `wickeltisch` actually go."""
@@ -321,6 +321,36 @@ class TestIdentity:
         after = {row.external_id for row in seeded_db.scalars(select(UtilityPointSource))}
         assert after != before
         assert after == {str(90_000 + offset) for offset in range(SLICE)}
+
+    def test_ids_that_move_between_places_do_not_collide(
+        self, run, feed, seeded_db: Session
+    ) -> None:
+        """A renumbered feed reuses its own numbers, so a place's new id is still on another row
+        when it is written — in an update as well as in a skip."""
+        run(feed(), apply=True)
+        ids = [feature["properties"]["fid"] for feature in feed()["features"]]
+        expected: dict[str, str] = {}
+
+        def rotate(features: list[dict]) -> list[dict]:
+            for offset, feature in enumerate(features):
+                feature["properties"]["fid"] = ids[(offset + 1) % len(ids)]
+                expected[feature["properties"]["standort"]] = str(feature["properties"]["fid"])
+            for feature in features[:3]:
+                feature["properties"]["nutzungsentgelt"] = 1.5
+            return features
+
+        document, outcome = run(feed(edit=rotate), apply=True)
+
+        assert kinds(document) == {"update": 3, "skip": SLICE - 3}
+        assert outcome == {"applied": 3, "stale": 0, "failed": 0}
+        rows = seeded_db.scalars(select(UtilityPointSource)).all()
+        by_address = {
+            seeded_db.get(UtilityPoint, row.utility_point_id).address: row.external_id
+            for row in rows
+        }
+        for standort, external_id in expected.items():
+            [found] = [v for k, v in by_address.items() if k.startswith(" ".join(standort.split()))]
+            assert found == external_id
 
     def test_a_nudged_coordinate_still_matches(self, run, feed, seeded_db: Session) -> None:
         """A correction that crosses a geohash boundary. The key is a grid, so the lookup asks the
@@ -641,7 +671,7 @@ class TestOwnerVerified:
         apply_document(seeded_db, aggregator, document, cluster)
 
         seeded_db.refresh(point)
-        assert point.fees_desc == "2.00 € (Bar)"  # the refresh really did happen
+        assert point.fees_desc == "2.00 € (Bargeld)"  # the refresh really did happen
         assert point.is_owner_verified
 
     def test_adoption_flips_it_too(self, run, feed, seeded_db: Session, source) -> None:

@@ -7,7 +7,8 @@ Field mapping:
 | `standort` | `"Public toilet: " + short_location(...)` → `name`; the **full** text → `address` |
 | `bezirk` | appended to `address` |
 | geometry | `coordinates`, reprojected from EPSG:25833 |
-| `oeffnungszeiten` | `operating_hours` where it parses, else the text itself into `description` |
+| `oeffnungszeiten` | a leading `"April-Oktober"` → `season`; the rest → `operating_hours` |
+| — | where the rest does not parse, the text itself → `description` (and see `_FROST_CLOSURE`) |
 | `modelltyp`, `betreiber` | `description` — English label, German value verbatim |
 | `nutzungsentgelt`, `zahlungsart` | `fees_desc` |
 | `barrierefrei` | `is_accessible` |
@@ -15,14 +16,14 @@ Field mapping:
 | `symbol` | part of the **`natural_key`** (see below); no column wants it |
 | `vertrag`, `barrierearm` | read but not mapped — nothing in the schema wants them |
 
-⚠️ `external_id_is_stable = False`. The feed's `fid` runs from 2 to 7055 across 510 records, which
+⚠️ `external_id_is_stable = False`. The feed's `fid` runs from 2 to 7055 across 537 records, which
 is the signature of an export ordinal: matching on it would duplicate every place the day the
 districts re-export. It is still recorded, and the merge **rewrites** it when the natural key
 re-matches.
 
 ⚠️ **`natural_key` is built from the raw `standort` and `symbol`, never from `name`.** The name is
 *our* formatting — the prefix and the trim are product decisions that will be tuned. Keying identity
-on it would silently re-identify all 510 ledger rows the day someone adjusts the wording, and every
+on it would silently re-identify every ledger row the day someone adjusts the wording, and every
 place would import a second time.
 
 ⚠️ **`symbol` is in the key because a `standort` is an address, not a place.** Berlin publishes two
@@ -30,12 +31,12 @@ facilities at one address twice over — a *Berliner Toilette* and a free `Pisso
 Trakehner Allee (fids 162 / 274) and at S-Bhf. Olympiastadion (273 / 276). On `standort` alone the
 four collapse into two keys, and the second of each pair spends every run as a conflict a human must
 answer: created, it makes two ledger rows share one key and *both* records then resolve ambiguously
-for ever; dismissed, the place never lands. `symbol` is the feed's own coarse type — `WC` (485),
-`Pissoir` (14), `WC (bei Veranstaltungen)` (11) — so it separates exactly those pairs and nothing
+for ever; dismissed, the place never lands. `symbol` is the feed's own coarse type — `Hauptlogo`,
+`Hauptlogo (nicht UP)`, `Nebenlogo`, `Pissoir` — so it separates exactly those pairs and nothing
 else, and being the **source's** text it is bound by the same rule as `standort` above.
 
 `barrierearm` ("low-barrier") is deliberately ignored: `is_accessible` is a promise about step-free
-access, and 372 of 510 records claim `barrierearm` against 362 claiming `barrierefrei`. Only the
+access, and the feed keeps it apart from `barrierefrei`. Only the
 stricter field earns the flag.
 """
 
@@ -45,6 +46,7 @@ from app.ingest import sources
 from app.ingest.hours import parse_opening_hours
 from app.ingest.keys import content_hash, natural_key
 from app.ingest.models import NormalizedRecord
+from app.ingest.season import split_season
 from app.ingest.text import short_location
 from app.ingest.wfs import BerlinWfsSource
 from app.schemas.suggestions import (
@@ -53,6 +55,7 @@ from app.schemas.suggestions import (
     MAX_FEES_DESC_LENGTH,
     MAX_NAME_LENGTH,
     SuggestedData,
+    SuggestedHours,
     SuggestedTag,
 )
 
@@ -72,6 +75,16 @@ NAME_PREFIX = "Public toilet: "
 #: What is left for the trimmed location once the prefix has had its share of the field bound.
 _TITLE_LENGTH = MAX_NAME_LENGTH - len(NAME_PREFIX)
 
+#: `"24h\\n Winterschließzeit bei Temperaturen unter 4 bis 5 Grad Minus oder …"`.
+#: ⚠️ A product decision, not a parse: closing in frost cannot be stored as hours, so the place
+#: keeps its 24 hours and the whole text stays in `description`. It reads "open now" in a frost
+#: spell. To reverse the decision, delete this pattern and `_hours_despite_frost`.
+_FROST_CLOSURE = re.compile(
+    r"24h\s+Winterschließzeit bei Temperaturen unter \d+(?: bis \d+)? Grad Minus"
+    r"(?: oder langanhaltende[mnr] Frost)?\.?",
+    re.IGNORECASE,
+)
+
 
 class BerlinToiletsSource(BerlinWfsSource):
     key = "berlin_toilets"
@@ -88,7 +101,8 @@ class BerlinToiletsSource(BerlinWfsSource):
 
         lon = round(lon, _COORDINATE_PRECISION)
         lat = round(lat, _COORDINATE_PRECISION)
-        hours = parse_opening_hours(properties.get("oeffnungszeiten"))
+        months, schedule = split_season(properties.get("oeffnungszeiten"))
+        hours = parse_opening_hours(schedule)
 
         payload = SuggestedData(
             name=f"{NAME_PREFIX}{short_location(standort, max_length=_TITLE_LENGTH)}",
@@ -98,7 +112,8 @@ class BerlinToiletsSource(BerlinWfsSource):
             fees_desc=_fees(properties),
             is_accessible=(properties.get("barrierefrei") or "").strip().casefold() == _YES,
             tags=_tags(properties),
-            operating_hours=list(hours.rules) or None,
+            season=months,
+            operating_hours=list(hours.rules or _hours_despite_frost(hours.unparsed)) or None,
         )
         external_id = properties.get("fid")
         return NormalizedRecord(
@@ -109,6 +124,13 @@ class BerlinToiletsSource(BerlinWfsSource):
             content_hash=content_hash(payload.model_dump(mode="json", exclude_none=True)),
             payload=payload,
         )
+
+
+def _hours_despite_frost(unparsed: str | None) -> tuple[SuggestedHours, ...]:
+    """The 24-hour week of a value that qualifies it only by frost — see `_FROST_CLOSURE`."""
+    if unparsed is None or not _FROST_CLOSURE.fullmatch(unparsed):
+        return ()
+    return parse_opening_hours("24h").rules
 
 
 def _symbol(properties: dict) -> str:
@@ -141,7 +163,7 @@ def _tags(properties: dict) -> list[SuggestedTag]:
 def _fee_amount(value: object) -> float | None:
     """`nutzungsentgelt` as a number, or `None` when it is not one.
 
-    ⚠️ The feed publishes it as JSON `int`/`float` today (328 and 178 of the 510), but it is
+    ⚠️ The feed publishes it as JSON `int`/`float` today (or `null`), but it is
     district-maintained free text upstream, and German decimals are written with a comma. Formatting
     a `"0,50"` with `:.2f` is a `ValueError` that takes the whole run down — so the type is
     established here rather than assumed at the format string.
@@ -175,14 +197,14 @@ def _fees(properties: dict) -> str | None:
         text = " ".join(str(fee).split())
         return (text + suffix)[:MAX_FEES_DESC_LENGTH] if text else "Free"
     if not amount:
-        return "Free"  # 308 of 510 — and "0.00 €" reads like a price, not like free
+        return "Free"  # "0.00 €" reads like a price, not like free
     return f"{amount:.2f} €{suffix}"[:MAX_FEES_DESC_LENGTH]
 
 
 def _description(properties: dict, *, unparsed_hours: str | None) -> str | None:
     """The feed's prose, in the order a reader wants it: what it is, who runs it, when it opens.
 
-    The hours line is the one that matters — it is how the 86 records whose opening times no parser
+    The hours line is the one that matters — it is how the records whose opening times no parser
     should guess at still tell a user something. Its whitespace is collapsed because the source
     embeds newlines and trailing blank lines inside the value.
 
