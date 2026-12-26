@@ -235,7 +235,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 - **Releases:** only `make release` changes the public site. It publishes `main` as a GitHub release.
 - **Prepared:** `vercel.json`, the `prod-*` commands, the read-only database user and the
   [deployment guide](DEPLOYMENT.md). The production database holds the places.
-  **Open:** the first release, the Vercel project and the checks in the guide.
+  The site is at <https://berlivable.vercel.app>. **Open:** the remaining checks in the guide.
 - **Imprint and privacy:** `/legal` has its texts in both languages. After the deployment, compare the
   hosting paragraph with the real setup.
 - **Licences:** the site serves `licenses.md` (made by the web build) and both font licences.

@@ -75,3 +75,10 @@
 .note {
   color: var(--color-text-muted);
 }
+
+/* From this width on, the version stands below the navigation. */
+@media (min-width: 1024px) {
+  .version {
+    display: none;
+  }
+}

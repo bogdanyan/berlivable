@@ -111,3 +111,8 @@ test('the legal page names the provider and has no placeholder', async ({ page }
   await expect(page.getByRole('heading', { level: 3 })).toHaveCount(7);
   await expect(page.getByText(/PLATZHALTER/)).toHaveCount(0);
 });
+
+test('the version shows once, on a phone and on a desktop', async ({ page }) => {
+  await page.goto('/settings');
+  await expect(page.getByText('Version dev').filter({ visible: true })).toHaveCount(1);
+});

@@ -14,6 +14,7 @@ import { BrandHeader, BrandWordmark } from '../ui/Brand';
 import { Icon, type IconName } from '../ui/Icon';
 import { isPlainClick } from '../ui/link';
 import { ToastProvider } from '../ui/Toast';
+import { Version } from '../ui/Version';
 import styles from './AppShell.module.css';
 
 /** `detail`: opened from a main destination, so the bottom navigation gives way. */
@@ -108,6 +109,9 @@ export function AppShell() {
               ))}
             </ul>
           </nav>
+          <div className={styles.version}>
+            <Version />
+          </div>
         </div>
         <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
           <Outlet />

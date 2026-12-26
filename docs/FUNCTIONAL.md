@@ -56,7 +56,7 @@ offers a reset. If a season hides places, the list says so and offers the picker
 | Map | `/map` | The same results on a map, with quick filters and a preview of the selected place |
 | Place | `/places/:id` | See below |
 | Suggest | `/suggest` | Shown, not supported yet |
-| Settings | `/settings` | Language, theme, text size, location, account (not supported yet), data sources, accessibility, imprint and privacy |
+| Settings | `/settings` | Language, theme, text size, location, account (not supported yet), data sources, accessibility, imprint and privacy. On a phone also the version, which a desktop shows below the navigation |
 | Accessibility | `/accessibility` | What the app offers, what is tested, known limits, how to report a barrier |
 
 - **Navigation:** Home, Map, Suggest and Settings, at the bottom on phones and at the side from

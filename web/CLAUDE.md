@@ -212,4 +212,6 @@ Each task edits only its own section. Facts and rules, no history.
 - The content security policy forbids inline styles and scripts, and images from other hosts. The
   development server does not send it; check with `make dev-readonly`.
 - The build adds the font licences, and on Vercel the link preview's full addresses.
+- The version is under the navigation on a desktop and on the Settings page on a phone. The build takes
+  it from the release tag of its commit; locally it is `dev`.
 - Page addresses contain no dot and do not begin with `panel`. `vercel.json` answers those with 404.

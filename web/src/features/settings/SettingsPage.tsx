@@ -8,6 +8,7 @@ import { Page } from '../../ui/Page';
 import { LanguageSwitch, TextSizeSwitch, ThemeSwitch } from '../../ui/PreferenceSwitches';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { ActionSettingRow, ToggleSettingRow } from '../../ui/SettingRow';
+import { Version } from '../../ui/Version';
 import styles from './Info.module.css';
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -83,6 +84,9 @@ export function SettingsPage() {
             description={t('legal.link')}
             to={{ pathname: '/legal', search }}
           />
+          <p className={styles.version}>
+            <Version />
+          </p>
         </Section>
       </div>
     </Page>

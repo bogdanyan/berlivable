@@ -1,0 +1,8 @@
+.version {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-tap);
+  color: var(--color-text-muted);
+  font: var(--type-label-md);
+  text-underline-offset: 3px;
+}

@@ -69,7 +69,8 @@ Never run other commands of `backend/Makefile` against this database. `seed`, `s
 
 2. In Vercel, import the GitHub repository. Leave the root directory at the top of the repository:
    [vercel.json](../vercel.json) describes both services and the region.
-3. Add these environment variables for *Production* only, before the first deployment:
+3. Add these environment variables before the first deployment. Choose *Production* only while adding
+   them; it cannot be changed later for secret ones, only by deleting and adding them again:
 
    | Variable | Value |
    |---|---|
@@ -81,13 +82,15 @@ Never run other commands of `backend/Makefile` against this database. `seed`, `s
    | `JWT_SECRET` | The output of `openssl rand -hex 32` |
 
 4. Deploy. The first deployment uses `main`, which equals the release.
-5. In the project's settings, open *Environments*, *Production*, *Branch Tracking*. Change `main` to
+5. Vercel only accepts a branch that it has deployed. Under *Deployments*, *Create Deployment*, deploy
+   the branch `production` once.
+6. In the project's settings, open *Environments*, *Production*, *Branch Tracking*. Change `main` to
    `production` and save.
 
 - From then on, only a release updates the site. Changed variables need a new deployment.
 - Without `PUBLIC_READ_ONLY` or `JWT_SECRET` the API does not start. Previews of other branches
   therefore show the web app without places.
-- Keep *Git Fork Protection* on, and never authorize a deployment of a pull request that you have not
+- *Git Fork Protection* is on by default. Keep it on, and never authorize a deployment of a pull request that you have not
   read: its code could read the variables.
 
 ## 4. Protect the site
@@ -96,9 +99,11 @@ In the project, open *Firewall*:
 
 | Setting | Value |
 |---|---|
-| Custom rule | Path starts with `/api`: rate limit, fixed window, 600 requests in 300 seconds per IP, then deny |
+| Custom rule | Path starts with `/api`: rate limit, fixed window, 600 requests in 300 seconds per IP, then *Too Many Requests (429)* |
 | AI Bots | Deny |
 | Bot Protection | Log. Switch to *Challenge* only if the traffic shows a need |
+
+Changes take effect only after *Review Changes* and *Publish*.
 
 **In an emergency,** such as a flood of requests: *Firewall*, menu `⋯`, *Enable Attack Mode*. Each
 visitor then passes a short check. It switches itself off after the time you choose.
@@ -145,6 +150,9 @@ are not applied.
 | `0.9.0`, `0.9.1`, … | Before the competition entry |
 | `1.0-competition` | The entry itself |
 | `1.0.1`, `1.1.0`, … | Corrections and new features after it |
+
+The app shows its version below the navigation, on a phone at the end of the Settings page. In Vercel, a
+deployment shows only its commit; the release on GitHub names the same one.
 
 A release made on GitHub's website alone changes nothing online, because it does not move
 `production`.
