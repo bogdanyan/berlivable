@@ -107,6 +107,7 @@ More commands, ports and debugging: [Development guide](docs/DEVELOPMENT.md).
 ## Project documents
 
 - [Development guide](docs/DEVELOPMENT.md)
+- [Deployment guide](docs/DEPLOYMENT.md)
 - [Screens and features](docs/FUNCTIONAL.md)
 - [Architecture and hosting](docs/ARCHITECTURE.md)
 - [API](docs/API.md) and [database schema](docs/db_schema.dbml)

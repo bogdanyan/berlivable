@@ -121,3 +121,22 @@ def test_the_default_mode_serves_everything() -> None:
     assert client.get("/docs").status_code == 200
     # A wrong method keeps its own answer outside the read-only mode.
     assert client.put("/api/v1/tags").status_code == 405
+
+
+@pytest.mark.parametrize(
+    "settings",
+    [
+        {"vercel": True, "jwt_secret": "x" * 32},
+        {"vercel": True, "public_read_only": True},
+        {"environment": "production", "public_read_only": True},
+    ],
+)
+def test_a_forgotten_variable_stops_the_start(settings: dict[str, object]) -> None:
+    with pytest.raises(RuntimeError, match="must be"):
+        create_app(Settings(**settings))
+
+
+def test_the_public_settings_start() -> None:
+    create_app(
+        Settings(vercel=True, environment="production", public_read_only=True, jwt_secret="x" * 32)
+    )

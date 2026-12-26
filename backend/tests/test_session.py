@@ -6,6 +6,7 @@ rolled-back one), so this test only issues a trivial SELECT and writes no rows.
 
 import pytest
 from sqlalchemy import Engine, NullPool, func, select, text
+from sqlalchemy.exc import ProgrammingError
 
 from app.core.config import get_settings
 from app.db.models import UtilityPoint
@@ -42,3 +43,14 @@ def test_transaction_pooler_engine_holds_and_prepares_nothing(
         assert connection.connection.driver_connection.prepare_threshold is None
         # PostGIS is found without any session-level setup.
         assert connection.scalar(select(func.count(func.ST_AsText(UtilityPoint.geom)))) == 0
+
+
+@pytest.mark.parametrize("pooler", [False, True])
+def test_a_failed_query_does_not_reveal_its_values(
+    test_database_url: str, monkeypatch: pytest.MonkeyPatch, pooler: bool
+) -> None:
+    """A search holds the visitor's location, and the text of the error goes to the log."""
+    monkeypatch.setattr(get_settings(), "database_transaction_pooler", pooler)
+    with get_engine().connect() as connection, pytest.raises(ProgrammingError) as failure:
+        connection.execute(text("SELECT CAST(:lon AS float) FROM missing"), {"lon": 13.398765})
+    assert "13.398765" not in str(failure.value)

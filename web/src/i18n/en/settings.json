@@ -77,43 +77,38 @@
   "legal": {
     "title": "Imprint and privacy",
     "link": "About the provider and personal data",
-    "missing": "This page is not finished. The legal texts are missing and must be added before publication.",
     "imprint": {
       "title": "Imprint",
       "provider": {
         "title": "Provider",
-        "text": "[PLACEHOLDER: name and address of the provider]"
-      },
-      "contact": {
-        "title": "Contact",
-        "text": "[PLACEHOLDER: contact details]"
+        "link": "bogdanyan on GitHub"
       }
     },
     "privacy": {
       "title": "Privacy",
       "controller": {
         "title": "Controller",
-        "text": "[PLACEHOLDER: controller and contact]"
+        "text": "The provider named in the imprint is responsible for data processing on this website."
       },
       "hosting": {
         "title": "Hosting and logs",
-        "text": "[PLACEHOLDER: text on hosting and server logs]"
+        "text": "The website is hosted by Vercel, and its database by Neon in Frankfurt, Germany. When you open the site, Vercel processes technical data such as your IP address, the time and the address requested. This can also happen in the USA. Our own logs contain your IP address only as a shortened hash. We need this data to run the site and protect it from misuse (Art. 6(1)(f) GDPR)."
       },
       "location": {
         "title": "Location",
-        "text": "[PLACEHOLDER: text on the use of the location]"
+        "text": "Your location is used only if you agree (Art. 6(1)(a) GDPR). It is sent to our server to find places near you and is not stored there. You can switch it off in the settings at any time."
       },
       "storage": {
         "title": "Browser storage",
-        "text": "[PLACEHOLDER: text on the settings stored in the browser]"
+        "text": "Your browser stores only your language, theme, text size and location setting, and whether you have finished the introduction. There are no analytics and no advertising."
       },
       "services": {
         "title": "Map services and links",
-        "text": "[PLACEHOLDER: text on map services and external links]"
+        "text": "The map loads data directly from basemap.de and the German Federal Agency for Cartography and Geodesy (BKG), or from OpenFreeMap as a fallback. These services receive your IP address and the map section shown, which can be the area around you. Both are needed to show the map (Art. 6(1)(f) GDPR). Google Maps receives data only if you open the link for directions."
       },
       "rights": {
-        "title": "Rights",
-        "text": "[PLACEHOLDER: text on the rights of data subjects]"
+        "title": "Your rights",
+        "text": "You have the right to access, correct, delete, restrict and receive your data, and to object to its processing. You can withdraw your consent at any time. You can also complain to the Berlin Commissioner for Data Protection and Freedom of Information, Alt-Moabit 59–61, 10555 Berlin."
       }
     }
   }

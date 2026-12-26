@@ -77,43 +77,38 @@
   "legal": {
     "title": "Impressum und Datenschutz",
     "link": "Angaben zum Anbieter und zu persönlichen Daten",
-    "missing": "Diese Seite ist noch nicht fertig. Die rechtlichen Texte fehlen und müssen vor der Veröffentlichung ergänzt werden.",
     "imprint": {
       "title": "Impressum",
       "provider": {
         "title": "Anbieter",
-        "text": "[PLATZHALTER: Name und Anschrift des Anbieters]"
-      },
-      "contact": {
-        "title": "Kontakt",
-        "text": "[PLATZHALTER: Kontaktdaten]"
+        "link": "bogdanyan auf GitHub"
       }
     },
     "privacy": {
       "title": "Datenschutz",
       "controller": {
         "title": "Verantwortliche Stelle",
-        "text": "[PLATZHALTER: verantwortliche Stelle und Kontakt]"
+        "text": "Für die Datenverarbeitung auf dieser Website ist der im Impressum genannte Anbieter verantwortlich."
       },
       "hosting": {
         "title": "Hosting und Protokolle",
-        "text": "[PLATZHALTER: Text zu Hosting und Server-Protokollen]"
+        "text": "Die Website läuft bei Vercel, ihre Datenbank bei Neon in Frankfurt am Main. Wenn du die Website öffnest, verarbeitet Vercel technische Daten wie deine IP-Adresse, den Zeitpunkt und die aufgerufene Adresse. Das kann auch in den USA geschehen. Unsere eigenen Protokolle enthalten deine IP-Adresse nur als verkürzten Hashwert. Wir brauchen diese Daten, um die Website zu betreiben und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO)."
       },
       "location": {
         "title": "Standort",
-        "text": "[PLATZHALTER: Text zur Verwendung des Standorts]"
+        "text": "Dein Standort wird nur verwendet, wenn du zustimmst (Art. 6 Abs. 1 lit. a DSGVO). Er wird an unseren Server gesendet, um Orte in deiner Nähe zu finden, und dort nicht gespeichert. Du kannst ihn jederzeit in den Einstellungen ausschalten."
       },
       "storage": {
         "title": "Speicher im Browser",
-        "text": "[PLATZHALTER: Text zu den im Browser gespeicherten Einstellungen]"
+        "text": "Dein Browser speichert nur Sprache, Design, Textgröße und Standort-Einstellung sowie, ob du die Einführung beendet hast. Es gibt keine Analyse und keine Werbung."
       },
       "services": {
         "title": "Kartendienste und Links",
-        "text": "[PLATZHALTER: Text zu Kartendiensten und externen Links]"
+        "text": "Die Karte lädt Daten direkt von basemap.de und dem Bundesamt für Kartographie und Geodäsie (BKG) oder ersatzweise von OpenFreeMap. Diese Dienste erhalten deine IP-Adresse und den gezeigten Kartenausschnitt, der deine Umgebung sein kann. Beides ist für die Anzeige der Karte nötig (Art. 6 Abs. 1 lit. f DSGVO). Google Maps erhält nur dann Daten, wenn du den Link zur Route öffnest."
       },
       "rights": {
-        "title": "Rechte",
-        "text": "[PLATZHALTER: Text zu den Rechten der betroffenen Personen]"
+        "title": "Deine Rechte",
+        "text": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung deiner Daten sowie auf Widerspruch gegen ihre Verarbeitung. Eine Einwilligung kannst du jederzeit widerrufen. Du kannst dich auch bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit beschweren, Alt-Moabit 59–61, 10555 Berlin."
       }
     }
   }

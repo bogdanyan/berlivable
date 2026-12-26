@@ -11,7 +11,7 @@ export API_PORT PORT
 FEEDS = berlin_toilets berlin_fountains berlin_cool_rooms
 
 .PHONY: help setup data data-live dev dev-readonly check check-backend check-web \
-	tools local-database ports
+	prod-migrate prod-seed prod-reader prod-plan prod-apply tools local-database ports
 
 help: ## List available commands
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | \
@@ -152,6 +152,26 @@ const answers = (port, host) => new Promise((done) => {
 })();
 endef
 export PORTS_SCRIPT
+
+# --- Production ------------------------------------------------------------------------------------
+
+# Only these read backend/.env.production. See docs/DEPLOYMENT.md.
+PROD = cd backend && uv run --locked python -m app.db.prod
+
+prod-migrate: ## PRODUCTION: create or update the tables. Asks first
+	$(PROD) migrate
+
+prod-seed: ## PRODUCTION: add the cluster and the tags. Asks first
+	$(PROD) seed
+
+prod-reader: ## PRODUCTION: set up the API's read-only user. Asks first
+	$(PROD) reader
+
+prod-plan: ## PRODUCTION: compare with the city's current data. Writes nothing there
+	$(PROD) plan
+
+prod-apply: ## PRODUCTION: apply the plans that you have read. Asks first
+	$(PROD) apply
 
 # --- Check ----------------------------------------------------------------------------------------
 

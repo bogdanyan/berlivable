@@ -63,6 +63,7 @@ PUBLIC_ROUTES = frozenset(
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Build the application. `settings` decides what is mounted; requests read `get_settings()`."""
     settings = settings or get_settings()
+    settings.check_hosting()
     configure_logging(
         settings.log_level,
         log_sql=settings.log_sql,

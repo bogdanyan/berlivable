@@ -38,6 +38,8 @@ For a database without sample places, run `uv run python -m app.db.seed --refere
 | `DATABASE_TRANSACTION_POOLER=true` | `DATABASE_URL` points at a transaction pooler |
 | `CLIENT_IP_HEADER`, `CLIENT_IP_TRUSTED_HOPS` | Read the visitor's IP from the proxy's header, for rate limits and logs |
 
+The steps are in the [deployment guide](../docs/DEPLOYMENT.md).
+
 Migrations put PostGIS in the schema `extensions` and add it to the database's `search_path`; where
 PostGIS is already installed, it stays. They need a direct or session-pooler connection, and a user
 that owns the database unless its `search_path` already includes the schema.

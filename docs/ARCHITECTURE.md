@@ -78,6 +78,8 @@ These rules hold for any host. `make dev-readonly` runs the same setup locally.
   setup is needed.
 - **The public site is read-only.** Only the public read routes are available. Console, sign-in and
   write routes are not.
+- **The public API's database user can only read** the tables that the public routes need.
+- **Security headers** for the web app are in `vercel.json`. `make dev-readonly` sends them too.
 - **The console and the imports run locally**, if needed against the production database. Imports run in
   a background thread, which serverless functions do not support.
 

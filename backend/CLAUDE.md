@@ -25,6 +25,8 @@ one of these rules usually fails quietly; the reasons are in the module docstrin
 - Delete objects only after the commit, through `discard_released_objects`.
 
 **Security**
+- A table that a public route reads belongs in `TABLES` of `db/reader.py`, or the public site cannot read
+  it.
 - Sign-in failures must be indistinguishable. Keep the login bounds in the handler, not the schema.
 - API tokens carry no `scope`, console tokens carry `panel`; each side refuses the other. Rolling a
   console session keeps its `iat`.

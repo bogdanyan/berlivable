@@ -90,8 +90,8 @@ Each task edits only its own section. Facts and rules, no history.
   `--color-on-accent` on it. `--color-border-control` where the border alone shows the control.
 - `tokens.css` holds each theme twice. `tokens.test.ts` compares the copies and checks the contrast.
 - `useTheme()` returns the theme on screen, for code that cannot use tokens, such as the map.
-- The script in `index.html` applies the stored theme and text size. A content security
-  policy must allow it.
+- The script in `index.html` applies the stored theme and text size. The content security policy in
+  `vercel.json` allows it by its hash; `hosting.test.ts` fails when they differ.
 - `Icon` holds the interface icons, drawn for this project. Add new ones on the same 24 px grid.
 
 ### T5 Home, filters, date picker
@@ -162,8 +162,7 @@ Each task edits only its own section. Facts and rules, no history.
   used when the main style loads but its tiles do not.
 - Attribution stays visible, with the wording and links from `THIRD_PARTY.md`. The credit built into
   the basemap.de styles lacks the licence, so `Attribution.tsx` sets our own.
-- A content security policy must allow `connect-src` for `sgx.geodatenzentrum.de`, `basemap.de` and
-  `tiles.openfreemap.org`, and `worker-src 'self'`.
+- A new map host must be added to `connect-src` in `vercel.json`.
 
 ### T7 Place, suggest, settings, onboarding
 
@@ -179,8 +178,8 @@ Each task edits only its own section. Facts and rules, no history.
 
 **Data sources and legal text**
 - `settings/sources.ts` repeats names, licences and credits from `THIRD_PARTY.md`. Change both together.
-- The legal texts are the `legal` keys in `i18n/{de,en}/settings.json`. When they are filled in, remove
-  the notice and the `placeholder` style in `LegalPage.tsx`.
+- The legal texts are the `legal` keys in `i18n/{de,en}/settings.json`. Update them when the hosting, the
+  logs, the browser storage or the map services change.
 
 **Onboarding**
 - `OnboardingGate` looks only at the address the app was opened with, and stores `onboarded` = `yes`
@@ -207,3 +206,10 @@ Each task edits only its own section. Facts and rules, no history.
 - **Phone held sideways:** the brand header is hidden, and the map buttons stand in a row.
 - The statement at `/accessibility` and the *Accessibility* section of the README say the same. Change
   both together, and claim only what is tested.
+
+### T9 Production deployment
+
+- The content security policy forbids inline styles and scripts, and images from other hosts. The
+  development server does not send it; check with `make dev-readonly`.
+- The build adds the font licences, and on Vercel the link preview's full addresses.
+- Page addresses contain no dot and do not begin with `panel`. `vercel.json` answers those with 404.

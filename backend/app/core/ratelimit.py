@@ -25,6 +25,7 @@ exempt), so those call `enforce` inline.
 """
 
 import hashlib
+import hmac
 import logging
 import threading
 import time
@@ -215,8 +216,12 @@ def hash_identity(identity: str) -> str:
     Public: it is the house rule for *every* pre-authentication identity that reaches a
     log line (an email on a failed login, a client IP on the access line), not just this module's
     bucket keys. Sharing one function is what lets those lines join on a single tag.
+
+    Keyed with the server's secret: there are few enough IPv4 addresses to hash them all, so a plain
+    hash could be looked up.
     """
-    return hashlib.sha256(identity.encode("utf-8")).hexdigest()[:12]
+    secret = get_settings().jwt_secret.encode("utf-8")
+    return hmac.new(secret, identity.encode("utf-8"), hashlib.sha256).hexdigest()[:12]
 
 
 def client_ip(request: Request) -> str:
