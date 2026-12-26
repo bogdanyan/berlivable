@@ -207,7 +207,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T9 Production deployment
 
-**Status:** in progress
+**Status:** done
 
 - **Owns:** Vercel configuration, `prod-*` make targets, a deployment guide in `docs/`. The project
   owner creates the accounts and follows the guide.
@@ -233,9 +233,8 @@ One task is one branch and one pull request. Technical decisions and their reaso
   and hop count carry the visitor's IP, so that visitors do not share one rate limit. Check
   that `SHOW search_path` through the pooler includes `extensions`.
 - **Releases:** only `make release` changes the public site. It publishes `main` as a GitHub release.
-- **Prepared:** `vercel.json`, the `prod-*` commands, the read-only database user and the
-  [deployment guide](DEPLOYMENT.md). The production database holds the places.
-  The site is at <https://berlivable.vercel.app>. **Open:** the remaining checks in the guide.
+- **Online:** <https://berlivable.vercel.app>, with 918 places. Setup, checks and updates are in the
+  [deployment guide](DEPLOYMENT.md).
 - **Imprint and privacy:** `/legal` has its texts in both languages. After the deployment, compare the
   hosting paragraph with the real setup.
 - **Licences:** the site serves `licenses.md` (made by the web build) and both font licences.

@@ -3,6 +3,8 @@
 [![Backend](https://github.com/bogdanyan/berlivable/actions/workflows/backend.yml/badge.svg?branch=main)](https://github.com/bogdanyan/berlivable/actions/workflows/backend.yml)
 [![Web](https://github.com/bogdanyan/berlivable/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/bogdanyan/berlivable/actions/workflows/web.yml)
 
+**Open the app: [berlivable.vercel.app](https://berlivable.vercel.app)**
+
 Berlivable is a map of everyday services in the city: toilets, drinking water, cool rooms, Wi-Fi,
 baby-changing tables, device charging and water for dogs.
 
@@ -14,7 +16,7 @@ notice a mistake have no simple way to correct it.
 shows what is available nearby and open at a given time, and names the source of every place. It is
 built for Berlin and can take in further datasets and kinds of services.
 
-**Status:** in development. The backend and the web app work locally. The public site is not online yet.
+**Status:** online as a preview for the Open Data competition in Berlin, and still in development.
 
 ## Key features
 
