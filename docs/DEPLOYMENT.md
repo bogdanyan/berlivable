@@ -28,18 +28,27 @@ Run these in the root folder. Each command that writes shows the database and as
 `production`.
 
 ```bash
-make prod-migrate   # creates the tables
-make prod-seed      # adds the cluster and the tags, no places
-make prod-plan      # downloads the city's data and writes three plans
-make prod-apply     # adds the places, after you have read the plans
-make prod-reader    # sets up the API's read-only user and prints its address
+make prod-migrate
+make prod-seed
+make prod-plan
+make prod-apply
+make prod-reader
 ```
+
+| Command | What it does |
+|---|---|
+| `prod-migrate` | Creates the tables |
+| `prod-seed` | Adds the cluster and the tags, no places |
+| `prod-plan` | Downloads the city's data and writes three plans |
+| `prod-apply` | Adds the places, after you have read the plans |
+| `prod-reader` | Sets up the read-only user of the API and prints its address |
 
 - Before `prod-apply`, check in the output of `prod-plan` that `refused` and `outside cluster` are 0
   and that there are about 540 toilets, 240 fountains and 140 cool rooms. The details are in
   `backend/build/ingest/production/`.
 - `stale=1` for the cool rooms is expected: Rathaus Pankow is also a toilet, and
   [two datasets in one place](PROGRESS.md#to-do-merge-places-from-several-datasets) need a decision.
+- If `prod-apply` is interrupted, wait a minute, then run `prod-plan` and `prod-apply` again.
 - Copy the address that `prod-reader` prints for step 3. It is shown only once. Running the command
   again makes a new password, and the site stops working until Vercel has it.
 
@@ -50,7 +59,7 @@ Never run other commands of `backend/Makefile` against this database. `seed`, `s
 
 1. In Vercel, import the GitHub repository. Leave the root directory at the top of the repository:
    [vercel.json](../vercel.json) describes both services and the region.
-2. Add these environment variables for *Production* and *Preview* before the first deployment:
+2. Add these environment variables for *Production* only, before the first deployment:
 
    | Variable | Value |
    |---|---|
@@ -63,8 +72,10 @@ Never run other commands of `backend/Makefile` against this database. `seed`, `s
 
 3. Deploy. From then on, each push to `main` updates the site. Changed variables need a new deployment.
 
-Services are a beta feature of Vercel. If they do not work, use two projects: one with the root
-directory `backend`, and one with `web` that forwards `/api/*` to the first.
+- Without `PUBLIC_READ_ONLY` or `JWT_SECRET` the API does not start. Previews of other branches
+  therefore show the web app without places.
+- Keep *Git Fork Protection* on, and never authorize a deployment of a pull request that you have not
+  read: its code could read the variables.
 
 ## 4. Protect the site
 
@@ -83,13 +94,12 @@ visitor then passes a short check. It switches itself off after the time you cho
 
 ```bash
 SITE=https://….vercel.app
-for path in / /places/1 /licenses.md /fonts/Inter-OFL.txt /api/v1/tags /panel /api/v1/auth/login; do
-  curl -s -o /dev/null -w "%{http_code} $path\n" "$SITE$path"
+for page in / /places/1 /licenses.md /fonts/Inter-OFL.txt /api/v1/tags /panel /api/v1/auth/login; do
+  curl -s -o /dev/null -w "%{http_code} $page\n" "$SITE$page"
 done
 ```
 
-The last two must answer 404 and all others 200. If `/api/v1/auth/login` answers anything else,
-`PUBLIC_READ_ONLY` is not set: correct it at once.
+The last two must answer 404 and all others 200.
 
 - `curl -sI $SITE/` shows a `content-security-policy`.
 - The map loads in the light and the dark theme, and the search finds places on a phone and a desktop.
@@ -97,15 +107,14 @@ The last two must answer 404 and all others 200. If `/api/v1/auth/login` answers
   `db_transaction_pooler: true`.
 - In the logs, requests from two networks, for example Wi-Fi and mobile data, have different values of
   `client_ip_hash`, and a repeated request has the same one. Otherwise visitors share one rate limit.
+- A request with a false address, `curl -H 'X-Forwarded-For: 1.2.3.4' $SITE/api/v1/tags`, keeps the
+  `client_ip_hash` of your other requests.
 - The function runs in `fra1`.
 - The hosting text on `/legal` matches the setup.
 
 ## Update the data
 
-```bash
-make prod-plan      # then read the plans
-make prod-apply
-```
+Run `make prod-plan`, read the plans, then run `make prod-apply`.
 
 These commands apply additions and changes only. Removals and unclear matches stay in the plan and
 are not applied.

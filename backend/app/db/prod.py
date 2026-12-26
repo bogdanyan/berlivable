@@ -16,8 +16,12 @@ from pathlib import Path
 from dotenv import dotenv_values
 from sqlalchemy import URL, NullPool, create_engine, make_url
 from sqlalchemy.exc import ArgumentError
+from sqlalchemy.orm import Session
 
+from app.core.errors import APIError
+from app.db.models import ImportRunStatus
 from app.db.reader import ROLE, grant_reader, reader_exists, set_up_reader
+from app.ingest import runner
 from app.ingest.plan import PlanDocument
 
 ENV_FILE = Path(".env.production")
@@ -36,6 +40,9 @@ def read_url(env_file: Path = ENV_FILE) -> URL:
         sys.exit(f"DATABASE_URL in backend/{env_file} is not a database address.")
     if not url.host or not url.database:
         sys.exit(f"DATABASE_URL in backend/{env_file} names no host or no database.")
+    if {"host", "hostaddr", "service"} & url.query.keys():
+        # They would win over the host that `confirm` shows.
+        sys.exit(f"DATABASE_URL in backend/{env_file} must name its host only once.")
     if "-pooler" in url.host:
         sys.exit("Use the direct connection here: the host name without `-pooler`.")
     return url.set(drivername="postgresql+psycopg")
@@ -107,6 +114,18 @@ def plan(url: URL) -> None:
     print(f"\nRead the plans in backend/{PLAN_DIR}/, then run `make prod-apply`.")
 
 
+def release(url: URL, source: str) -> None:
+    """End an import that was interrupted, which would block its dataset for good."""
+    with Session(create_engine(url, poolclass=NullPool)) as session:
+        stuck = runner.in_flight_run(session, source)
+        if stuck is not None and stuck.status is ImportRunStatus.APPLYING:
+            try:
+                runner.fail_stale_run(session, stuck.id)
+            except APIError as error:
+                sys.exit(f"{source}: {error}")
+            session.commit()
+
+
 def apply(url: URL) -> None:
     paths = {source: PLAN_DIR / f"{source}.json" for source in SOURCES}
     if missing := [str(path) for path in paths.values() if not path.exists()]:
@@ -124,6 +143,7 @@ def apply(url: URL) -> None:
         + "\n".join(lines),
     )
     for source, path in paths.items():
+        release(url, source)
         run(url, "app.ingest.run", "--source", source, "--apply", "--plan", str(path))
 
 

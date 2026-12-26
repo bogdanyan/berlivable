@@ -30,6 +30,7 @@ def test_the_address_is_used_as_neon_shows_it(tmp_path: Path) -> None:
         ("", "is missing"),
         ("DATABASE_URL=nonsense", "not a database address"),
         ("DATABASE_URL=postgresql:///berlivable", "names no host"),
+        (f"DATABASE_URL={OWNER}&host=elsewhere", "only once"),
         ("DATABASE_URL=" + OWNER.replace("ep-blue-1", "ep-blue-1-pooler"), "direct connection"),
     ],
 )

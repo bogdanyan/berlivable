@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.db.models import UtilityPoint
-from app.db.reader import ROLE, reader_exists, set_up_reader
+from app.db.reader import ROLE, grant_reader, reader_exists, set_up_reader
 from app.db.session import get_db
 from app.main import create_app
 
@@ -55,3 +55,13 @@ def test_the_public_routes_work(as_reader: Session) -> None:
 def test_everything_else_is_refused(as_reader: Session, statement: str) -> None:
     with pytest.raises(ProgrammingError, match="permission denied"):
         as_reader.execute(text(statement))
+
+
+def test_rights_that_are_no_longer_listed_are_taken_away(seeded_db: Session) -> None:
+    set_up_reader(seeded_db.connection(), "secret")
+    seeded_db.execute(text(f"GRANT SELECT ON users TO {ROLE}"))
+
+    grant_reader(seeded_db.connection())
+
+    query = text("SELECT has_table_privilege(:role, 'users', 'SELECT')")
+    assert seeded_db.scalar(query, {"role": ROLE}) is False

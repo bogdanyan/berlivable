@@ -46,8 +46,9 @@ def set_up_reader(connection: Connection, password: str) -> None:
 
 
 def grant_reader(connection: Connection) -> None:
-    """Give the user its rights. Repeated after each migration, which may replace a table."""
+    """Give the user exactly its rights. Repeated after each migration, which may add a table."""
     role = sql.Identifier(ROLE)
+    _run(connection, "REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {role}", role=role)
     postgis = connection.scalar(
         text(
             "SELECT nspname FROM pg_extension JOIN pg_namespace ON pg_namespace.oid = extnamespace"

@@ -22,18 +22,22 @@ from app.core.config import get_settings
 
 @lru_cache
 def _build_engine(database_url: str, transaction_pooler: bool = False) -> Engine:
+    # `hide_parameters`: a failed search would otherwise write the visitor's location to the log.
     if transaction_pooler:
         # The pooler keeps the connections, and gives each transaction any of them. So hold none
         # here, and prepare no statements: the next transaction may land on a server connection
         # that never saw them. `search_path` is a database setting (`alembic/env.py`) for the same
         # reason; nothing may rely on a session-level SET.
         return create_engine(
-            database_url, poolclass=NullPool, connect_args={"prepare_threshold": None}
+            database_url,
+            poolclass=NullPool,
+            connect_args={"prepare_threshold": None},
+            hide_parameters=True,
         )
     # pool_pre_ping validates a pooled connection before use, so connections reaped by an
     # idle timeout (e.g. a managed database or a load balancer) reconnect transparently instead of
     # surfacing a stale-socket OperationalError on the first request after an idle period.
-    return create_engine(database_url, pool_pre_ping=True)
+    return create_engine(database_url, pool_pre_ping=True, hide_parameters=True)
 
 
 @lru_cache

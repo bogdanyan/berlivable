@@ -104,7 +104,7 @@
       },
       "services": {
         "title": "Map services and links",
-        "text": "The map loads data directly from basemap.de and the German Federal Agency for Cartography and Geodesy (BKG), or from OpenFreeMap as a fallback. These services receive your IP address, which is needed to show the map (Art. 6(1)(f) GDPR). Google Maps receives data only if you open the link for directions."
+        "text": "The map loads data directly from basemap.de and the German Federal Agency for Cartography and Geodesy (BKG), or from OpenFreeMap as a fallback. These services receive your IP address and the map section shown, which can be the area around you. Both are needed to show the map (Art. 6(1)(f) GDPR). Google Maps receives data only if you open the link for directions."
       },
       "rights": {
         "title": "Your rights",

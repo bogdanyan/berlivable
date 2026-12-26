@@ -9,6 +9,8 @@ from functools import lru_cache
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+DEV_JWT_SECRET = "dev-insecure-secret-change-me-in-production-0000"
+
 
 class Settings(BaseSettings):
     """Runtime configuration for the backend service."""
@@ -34,11 +36,13 @@ class Settings(BaseSettings):
 
     # Public hosting: serve only the routes in `app.main.PUBLIC_ROUTES`.
     public_read_only: bool = False
+    # Vercel sets `VERCEL=1` itself. See `check_hosting`.
+    vercel: bool = False
 
     # Auth / JWT. The default secret is for local dev only and MUST be overridden in
     # production (strong random value); tokens are HS256-signed and long-lived (revocation
     # is handled via the token_version claim, not short expiry).
-    jwt_secret: str = "dev-insecure-secret-change-me-in-production-0000"
+    jwt_secret: str = DEV_JWT_SECRET
     jwt_algorithm: str = "HS256"
     jwt_expiry_days: int = 90
 
@@ -163,6 +167,14 @@ class Settings(BaseSettings):
     # resumable. Small enough that one request stays well inside any proxy's read timeout; large
     # enough that 510 records is ~10 requests rather than 500.
     ingest_apply_chunk_items: int = 50
+
+    def check_hosting(self) -> None:
+        """Refuse to serve with a local default that is unsafe in public, so a forgotten variable
+        stops the start instead of opening the API."""
+        if self.vercel and not self.public_read_only:
+            raise RuntimeError("PUBLIC_READ_ONLY must be true on Vercel")
+        if (self.vercel or self.environment != "local") and self.jwt_secret == DEV_JWT_SECRET:
+            raise RuntimeError("JWT_SECRET must be set outside local development")
 
     @property
     def cookie_secure(self) -> bool:
