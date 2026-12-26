@@ -124,7 +124,8 @@ def community_edits_expression(session: Session) -> ColumnElement[bool]:
 
     return or_(
         creator_is_not_importer,
-        exists().where(
+        # A named column: the public API's user may not read all of them (`app.db.reader`).
+        exists(UtilityPointSuggestion.target_point_id).where(
             UtilityPointSuggestion.target_point_id == UtilityPoint.id,
             UtilityPointSuggestion.status == SuggestionStatus.APPROVED,
             author_is_not_importer,

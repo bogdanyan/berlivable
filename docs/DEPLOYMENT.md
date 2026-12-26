@@ -112,7 +112,8 @@ visitor then passes a short check. It switches itself off after the time you cho
 
 ```bash
 SITE=https://….vercel.app
-for page in / /places/1 /licenses.md /fonts/Inter-OFL.txt /api/v1/tags /panel /api/v1/auth/login; do
+for page in / /places/1 /licenses.md /fonts/Inter-OFL.txt /api/v1/tags /api/v1/utilities/1 \
+  /panel /api/v1/auth/login; do
   curl -s -o /dev/null -w "%{http_code} $page\n" "$SITE$page"
 done
 ```

@@ -1,12 +1,18 @@
 """The database user of the public API: it can read the public tables and nothing else.
 
 `PUBLIC_READ_ONLY` leaves out the routes that write; this user makes sure that a bug in the others
-cannot write either. Accounts, votes and suggestions stay unreadable. Migrations, imports and the
-console use the owner of the database.
+cannot write either. Migrations, imports and the console use the owner of the database.
+
+A place page says whether people changed imported data (`app.ingest.provenance`). For that the user
+sees the importer's row in `users`, but no other account, and who suggested a change to which place,
+but not its content. Votes stay unreadable.
 """
 
 from psycopg import sql
 from sqlalchemy import Connection, text
+
+from app.core.emails import normalize_email
+from app.ingest.accounts import IMPORTER_EMAIL
 
 ROLE = "berlivable_reader"
 
@@ -20,6 +26,11 @@ TABLES = (
     "utility_point_tags",
     "utility_points",
 )
+COLUMNS = {
+    "users": ("id", "email"),
+    "utility_point_suggestions": ("target_point_id", "status", "user_id"),
+}
+_POLICY = sql.Identifier("reader_sees_importer")
 
 
 def _run(connection: Connection, statement: str, **parts: sql.Composable) -> None:
@@ -66,4 +77,24 @@ def grant_reader(connection: Connection) -> None:
         "GRANT SELECT ON {tables} TO {role}",
         tables=sql.SQL(", ").join(sql.Identifier("public", table) for table in TABLES),
         role=role,
+    )
+    for table, columns in COLUMNS.items():
+        _run(
+            connection,
+            "GRANT SELECT ({columns}) ON {table} TO {role}",
+            columns=sql.SQL(", ").join(map(sql.Identifier, columns)),
+            table=sql.Identifier("public", table),
+            role=role,
+        )
+    # Row security does not apply to the owner of the table, so it limits only this user.
+    users = sql.Identifier("public", "users")
+    _run(connection, "ALTER TABLE {users} ENABLE ROW LEVEL SECURITY", users=users)
+    _run(connection, "DROP POLICY IF EXISTS {policy} ON {users}", policy=_POLICY, users=users)
+    _run(
+        connection,
+        "CREATE POLICY {policy} ON {users} FOR SELECT TO {role} USING (email = {email})",
+        policy=_POLICY,
+        users=users,
+        role=role,
+        email=normalize_email(IMPORTER_EMAIL),
     )
