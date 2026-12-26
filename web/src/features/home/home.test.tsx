@@ -162,7 +162,8 @@ test('distance needs a location, and refusing it leaves the list usable', async 
   vi.stubGlobal('navigator', {
     ...navigator,
     geolocation: {
-      getCurrentPosition: (_: unknown, fail: (error: unknown) => void) =>
+      clearWatch: () => {},
+      watchPosition: (_: unknown, fail: (error: unknown) => void) =>
         fail({ code: 1, PERMISSION_DENIED: 1 }),
     },
   });

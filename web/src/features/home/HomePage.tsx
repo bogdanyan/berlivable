@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { usePageTitle } from '../../app/usePageTitle';
 import { effectiveSort, serializeFilters, useFilters } from '../../state/filters';
-import { useLocationState } from '../../state/location';
+import { isApproximate, useLocationState } from '../../state/location';
 import { Page } from '../../ui/Page';
 import { RowButton, RowControls, RowSelect } from '../../ui/RowControls';
 import { Notice } from '../../ui/StateViews';
@@ -16,7 +16,8 @@ export function HomePage() {
   const { t } = useTranslation('home');
   usePageTitle(t('title'));
   const [filters, setFilters] = useFilters();
-  const { status, position } = useLocationState();
+  const location = useLocationState();
+  const { status, position } = location;
   const active = filters.flags.length;
 
   return (
@@ -55,6 +56,7 @@ export function HomePage() {
           {(status === 'denied' || status === 'unavailable') && (
             <Notice icon="pinOff">{t(`location.${status}`)}</Notice>
           )}
+          {isApproximate(location) && <Notice icon="locate">{t('location.approximate')}</Notice>}
         </div>
         <WhenNotice />
       </div>

@@ -314,10 +314,10 @@ test('asks for the location only after a click', async ({ page, context }) => {
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: 52.45, longitude: 13.3 });
   await page.addInitScript(() => {
-    const original = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
-    navigator.geolocation.getCurrentPosition = (...args) => {
+    const original = navigator.geolocation.watchPosition.bind(navigator.geolocation);
+    navigator.geolocation.watchPosition = (...args) => {
       document.documentElement.dataset.asked = 'yes';
-      original(...args);
+      return original(...args);
     };
   });
   const api = await mock(page);
@@ -334,11 +334,59 @@ test('asks for the location only after a click', async ({ page, context }) => {
     .toBe(true);
 });
 
+test('says when the location is only approximate', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 52.46, longitude: 13.33, accuracy: 3000 });
+  await mock(page);
+  await page.goto('/map');
+  await page.getByRole('button', { name: 'Meinen Standort zeigen' }).click();
+  await expect(page.getByText(/Standort ist nur ungefähr bekannt/)).toBeVisible({
+    timeout: 10_000,
+  });
+});
+
+test('the locate button moves at once, but not after the map was dragged', async ({ page }) => {
+  const api = await mock(page);
+  await page.addInitScript(() => {
+    navigator.geolocation.watchPosition = (done) => {
+      done({
+        coords: { latitude: 52.45, longitude: 13.3, accuracy: 80 },
+      } as GeolocationPosition);
+      return 1;
+    };
+  });
+  const middle = () => {
+    const [west = 0, , east = 0] = api.places.at(-1)?.spatial_filter?.bbox ?? [];
+    return (west + east) / 2;
+  };
+  await page.goto('/map');
+  await expect(status(page)).toHaveText(/37/);
+  const button = page.getByRole('button', { name: 'Meinen Standort zeigen' });
+  await button.click();
+  await expect.poll(middle, { timeout: 4000 }).toBeCloseTo(13.3, 2);
+  await expect(button).toHaveAttribute('aria-busy', 'true');
+  const box = await canvas(page).boundingBox();
+  if (!box) throw new Error('The map has no size');
+  const y = box.y + box.height / 2;
+  for (let i = 0; i < 2; i++) {
+    await page.mouse.move(box.x + box.width * 0.7, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.1, y, { steps: 5 });
+    await page.mouse.up();
+  }
+  await expect.poll(middle).toBeGreaterThan(13.31);
+  await expect(button).not.toHaveAttribute('aria-busy', 'true', { timeout: 8000 });
+  await page.waitForTimeout(1000);
+  expect(middle()).toBeGreaterThan(13.31);
+});
+
 test('says when the location is blocked', async ({ page }) => {
   await mock(page);
   await page.addInitScript(() => {
-    navigator.geolocation.getCurrentPosition = (_, refuse) =>
+    navigator.geolocation.watchPosition = (_, refuse) => {
       refuse?.({ code: 1, PERMISSION_DENIED: 1 } as GeolocationPositionError);
+      return 0;
+    };
   });
   await page.goto('/map');
   await page.getByRole('button', { name: 'Meinen Standort zeigen' }).click();
@@ -352,8 +400,10 @@ for (const width of [320, 390]) {
       await mock(page, base === 'main' ? [] : [LIGHT]);
       await page.setViewportSize({ width, height: 844 });
       await page.addInitScript(() => {
-        navigator.geolocation.getCurrentPosition = (_done, failed) =>
+        navigator.geolocation.watchPosition = (_done, failed) => {
           failed?.({ code: 1, PERMISSION_DENIED: 1 } as GeolocationPositionError);
+          return 0;
+        };
       });
       await page.goto('/map');
       const credit = page.locator('p').filter({

@@ -12,6 +12,7 @@
   "filters_one": "Filters: {{count}} active",
   "filters_other": "Filters: {{count}} active",
   "location": {
+    "approximate": "Your location is only approximate, so distances may be wrong. On a phone, you can allow the precise location for your browser in the system settings.",
     "use": "Use my location",
     "locating": "Finding location …",
     "on": "Location: on",

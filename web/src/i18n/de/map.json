@@ -18,6 +18,7 @@
   "zoomOut": "Verkleinern",
   "recenter": "Meinen Standort zeigen",
   "location": {
+    "approximate": "Dein Standort ist nur ungefähr bekannt, Entfernungen können daher falsch sein. Auf dem Handy lässt sich der genaue Standort für den Browser in den Systemeinstellungen erlauben.",
     "denied": "Der Browser blockiert den Standort. Er lässt sich in den Browser-Einstellungen freigeben.",
     "unavailable": "Der Standort konnte nicht ermittelt werden."
   },

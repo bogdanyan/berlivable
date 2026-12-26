@@ -18,6 +18,7 @@
   "zoomOut": "Zoom out",
   "recenter": "Show my location",
   "location": {
+    "approximate": "Your location is only approximate, so distances may be wrong. On a phone, you can allow the precise location for your browser in the system settings.",
     "denied": "The browser blocks your location. You can allow it in the browser settings.",
     "unavailable": "Your location could not be found."
   },

@@ -2,8 +2,8 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useSearchParams } from 'react-router';
-import { serializeFilters, useFilters } from '../../state/filters';
-import { requestLocation, useLocationState } from '../../state/location';
+import { serializeFilters, useFilters, type Position } from '../../state/filters';
+import { isApproximate, isRough, requestLocation, useLocationState } from '../../state/location';
 import { tagLabel } from '../../state/tags';
 import { useTheme } from '../../theme/theme';
 import { SecondaryButton } from '../../ui/Button';
@@ -54,6 +54,13 @@ const MapButton = ({ label, icon, busy, onClick }: MapButtonProps) => (
   </button>
 );
 
+/** Zooms out only for a rough position, so that it does not look exact. */
+function centre(map: MapController, position: Position, accuracy: number | null) {
+  const camera = atPosition(position, accuracy);
+  const zoom = isRough(accuracy) ? camera.zoom : Math.max(map.camera.zoom, LOCATION_ZOOM);
+  map.moveTo({ ...camera, zoom });
+}
+
 export default function MapSurface() {
   const { t, i18n } = useTranslation(['map', 'common']);
   const theme = useTheme();
@@ -61,7 +68,7 @@ export default function MapSurface() {
   const { key } = useLocation();
   const [params, setParams] = useSearchParams();
   const [filters, update] = useFilters();
-  const { status, position } = useLocationState();
+  const { status, position, accuracy } = useLocationState();
   const placeId = parsePlaceId(params.get('place'));
 
   const surface = useRef<HTMLDivElement>(null);
@@ -73,16 +80,21 @@ export default function MapSurface() {
 
   const [opening] = useState(() => {
     const back = last?.key === key;
-    const known = position && isNearCity(position) ? atPosition(position) : null;
+    const known = position && isNearCity(position) ? atPosition(position, accuracy) : null;
+    const camera = back || placeId === null ? (last?.camera ?? known) : null;
     return {
       centred: back ? placeId : null,
-      camera: back || placeId === null ? (last?.camera ?? known) : null,
+      camera,
+      /** A better position may still replace the one the map opens on. */
+      settled: camera !== null && !(camera === known && status === 'locating'),
     };
   });
   /** The place the camera has already dealt with. Only a new one from outside is centred. */
   const centred = useRef(opening.centred);
-  /** The map opens on the location once, also when it is found a moment later. */
-  const opened = useRef(opening.camera !== null || placeId !== null);
+  /** The map opens on the location once, also when it is found or improved a moment later. */
+  const opened = useRef(opening.settled || placeId !== null);
+  /** The locate button is searching: the camera follows each better position. */
+  const following = useRef(false);
   const focusCard = useRef(false);
 
   const search = useMapSearch(filters, view);
@@ -153,12 +165,14 @@ export default function MapSurface() {
   }, [placeId, coordinates]);
 
   useEffect(() => {
-    controller.current?.setPosition(position);
+    controller.current?.setPosition(position, accuracy);
+    const map = controller.current;
+    if (map && position && following.current && !map.touched) centre(map, position, accuracy);
     if (!position || opened.current) return;
-    opened.current = true;
+    opened.current = status !== 'locating';
     if (controller.current?.touched || !isNearCity(position)) return;
-    controller.current?.moveTo(atPosition(position), false);
-  }, [position]);
+    controller.current?.moveTo(atPosition(position, accuracy), false);
+  }, [position, accuracy, status]);
 
   useEffect(() => {
     if (!place || !focusCard.current) return;
@@ -167,14 +181,19 @@ export default function MapSurface() {
   }, [place]);
 
   const recenter = async () => {
-    opened.current = true;
-    const found = await requestLocation();
     const map = controller.current;
     if (!map) return;
-    if (found.position) {
-      const camera = atPosition(found.position);
-      map.moveTo({ ...camera, zoom: Math.max(map.camera.zoom, LOCATION_ZOOM) });
-    } else if (found.status === 'denied' || found.status === 'unavailable') {
+    opened.current = true;
+    following.current = true;
+    map.touched = false;
+    if (position) centre(map, position, accuracy);
+    const found = await requestLocation();
+    // Another tap replaced this request, or the page was left.
+    if (found.status === 'locating' || controller.current !== map) return;
+    following.current = false;
+    if (found.position && !map.touched) centre(map, found.position, found.accuracy);
+    if (isApproximate(found)) showToast({ message: t('location.approximate') });
+    else if (found.status === 'denied' || found.status === 'unavailable') {
       showToast({ message: t(`location.${found.status}`) });
     }
   };

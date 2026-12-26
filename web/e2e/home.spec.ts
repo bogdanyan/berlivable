@@ -88,8 +88,10 @@ test('with a location the list sorts by distance or rating', async ({ page, cont
 
 test('refusing the location leaves the page usable', async ({ page }) => {
   await page.addInitScript(() => {
-    navigator.geolocation.getCurrentPosition = (_, fail) =>
+    navigator.geolocation.watchPosition = (_, fail) => {
       fail?.({ code: 1, PERMISSION_DENIED: 1 } as GeolocationPositionError);
+      return 0;
+    };
   });
   await mockSearch(page, () => 5);
   await page.goto('/');

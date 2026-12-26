@@ -11,7 +11,8 @@ const answerLocation = (page: Page, code: 1 | 2) =>
   page.addInitScript((value) => {
     Object.defineProperty(navigator, 'geolocation', {
       value: {
-        getCurrentPosition: (_: unknown, fail: (error: unknown) => void) =>
+        clearWatch: () => undefined,
+        watchPosition: (_: unknown, fail: (error: unknown) => void) =>
           fail({ code: value, PERMISSION_DENIED: 1 }),
       },
     });

@@ -9,7 +9,7 @@ const SELECTED_SCALE = 1.4;
 const BUBBLE_PREFIX = 'bubble:';
 
 /** The canvas cannot use CSS variables, so the tokens are read when the images are drawn. */
-const token = (name: string) =>
+export const token = (name: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 /** Shared by the server counts and the clusters. */

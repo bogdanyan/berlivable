@@ -11,15 +11,29 @@ export interface LocationState {
   status: LocationStatus;
   /** Set while `status` is `on`, and kept while locating again. In memory only, never stored. */
   position: Position | null;
+  /** The person is within this many metres of `position`. `null` without a position. */
+  accuracy: number | null;
 }
 
 /** Holds only the wish to use the location, not the location itself. */
 const STORAGE_KEY = 'location';
-const OFF: LocationState = { status: 'off', position: null };
+const OFF: LocationState = { status: 'off', position: null, accuracy: null };
+/** Metres. A position this good ends the search. */
+const GOOD_ACCURACY = 50;
+/** How long to wait for a better position after the first one, which is often rough on phones. */
+const REFINE_MS = 5_000;
+/** Metres. Also what a phone gives when its owner shares only the approximate location. */
+const APPROXIMATE = 300;
+/** A known position this recent is kept if the search finds no good one and it is more accurate. */
+const RECENT_MS = 60_000;
 
 let state = OFF;
-/** Each request or switch-off gets a number, so that a late answer cannot undo a newer choice. */
+/** When `state.position` was found. */
+let foundAt = 0;
+/** Counts requests and switch-offs, so that a page load cannot undo a newer choice. */
 let attempt = 0;
+/** Stops the search that is running, if any. */
+let cancel = () => {};
 const listeners = new Set<() => void>();
 
 function set(next: LocationState) {
@@ -36,37 +50,93 @@ function remember(wanted: boolean) {
   }
 }
 
+/** Too rough for distances to be reliable. */
+export const isRough = (accuracy: number | null): boolean =>
+  accuracy !== null && accuracy > APPROXIMATE;
+
+/** The search is over and found only a rough position. */
+export const isApproximate = ({ status, accuracy }: LocationState): boolean =>
+  status === 'on' && isRough(accuracy);
+
 /**
  * May open the browser's permission prompt: call it only after a user action. Never rejects, and
- * returns the outcome. A position that is already known survives a failed attempt, but not a refusal.
+ * returns the outcome; `locating` means that a newer request replaced this one. The first position
+ * shows at once, and better ones within a few seconds replace it. A position that is already known
+ * survives a failed attempt, but not a refusal.
  */
 export function requestLocation(): Promise<LocationState> {
-  const current = ++attempt;
+  attempt++;
+  cancel();
   return new Promise((resolve) => {
-    const finish = (next: LocationState) => {
-      if (current === attempt) {
-        if (next.status === 'on') remember(true);
-        if (next.status === 'denied') remember(false);
-        const keep = next.status === 'unavailable' && state.position;
-        set(keep ? { status: 'on', position: state.position } : next);
-        resolve(next);
-      } else resolve(state);
-    };
     if (!('geolocation' in navigator)) {
-      finish({ status: 'unavailable', position: null });
+      const next: LocationState = { ...OFF, status: 'unavailable' };
+      set(state.position ? { ...state, status: 'on' } : next);
+      resolve(next);
       return;
     }
-    set({ status: 'locating', position: state.position });
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) =>
-        finish({ status: 'on', position: { lat: coords.latitude, lon: coords.longitude } }),
-      (error) =>
-        finish({
-          status: error.code === error.PERMISSION_DENIED ? 'denied' : 'unavailable',
-          position: null,
-        }),
-      { maximumAge: 60_000, timeout: 10_000 },
+    let best: LocationState | null = null;
+    let done = false;
+    let watch: number | null = null;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => {
+      done = true;
+      clearTimeout(timer);
+      if (watch !== null) navigator.geolocation.clearWatch(watch);
+    };
+    const finish = (next: LocationState) => {
+      stop();
+      cancel = () => {};
+      if (next.status === 'denied') remember(false);
+      const keep = next.status === 'unavailable' && state.position;
+      set(keep ? { ...state, status: 'on' } : next);
+      resolve(next);
+    };
+    const finishWith = (found: LocationState) => {
+      const keep =
+        (found.accuracy ?? Infinity) > GOOD_ACCURACY &&
+        state.accuracy !== null &&
+        state.accuracy < (found.accuracy ?? Infinity) &&
+        Date.now() - foundAt < RECENT_MS;
+      if (!keep) foundAt = Date.now();
+      finish(keep ? { ...state, status: 'on' } : found);
+    };
+    cancel = () => {
+      stop();
+      resolve(state);
+    };
+
+    set({ ...state, status: 'locating' });
+    watch = navigator.geolocation.watchPosition(
+      ({ coords: { latitude: lat, longitude: lon, accuracy } }) => {
+        if (done) return;
+        if (!best?.accuracy || accuracy <= best.accuracy) {
+          best = { status: 'on', position: { lat, lon }, accuracy };
+        }
+        if (accuracy <= GOOD_ACCURACY) {
+          remember(true);
+          finishWith(best);
+          return;
+        }
+        // Each published position searches again, so only clear improvements count.
+        if (state.accuracy === null || accuracy <= state.accuracy / 2) {
+          foundAt = Date.now();
+          set({ ...best, status: 'locating' });
+        }
+        if (timer === undefined) {
+          remember(true);
+          timer = setTimeout(() => best && finishWith(best), REFINE_MS);
+        }
+      },
+      (error) => {
+        if (done) return;
+        if (error.code === error.PERMISSION_DENIED) finish({ ...OFF, status: 'denied' });
+        // Other errors can pass, and the timer ends the search once there is a position.
+        else if (!best) finish({ ...OFF, status: 'unavailable' });
+      },
+      { enableHighAccuracy: true, timeout: 15_000 },
     );
+    // The answer can come before the number of the watch is known.
+    if (done) navigator.geolocation.clearWatch(watch);
   });
 }
 
@@ -74,6 +144,8 @@ export function turnLocationOff() {
   attempt++;
   remember(false);
   set(OFF);
+  cancel();
+  cancel = () => {};
 }
 
 /** On page load: locates again only if the person chose so before and no prompt can appear. */

@@ -71,7 +71,9 @@ offers a reset. If a season hides places, the list says so and offers the picker
   helps. A link to a specific screen goes straight there.
 - **Text size:** normal or large, stored in the browser. On iOS the app also follows the text size of the
   system. The larger of the two counts.
-- **Location is optional.** Without it there are no distances, and nothing else is lost.
+- **Location is optional.** Without it there are no distances, and nothing else is lost. The map shows
+  its accuracy as a circle. If it is only approximate, Home, Settings and the locate button on the map
+  say so.
 
 ## Shown but not supported yet
 
