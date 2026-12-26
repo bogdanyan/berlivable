@@ -75,10 +75,3 @@
 .note {
   color: var(--color-text-muted);
 }
-
-.placeholder {
-  padding: var(--space-md);
-  border: 2px dashed var(--color-border-control);
-  border-radius: var(--radius-md);
-  overflow-wrap: anywhere;
-}

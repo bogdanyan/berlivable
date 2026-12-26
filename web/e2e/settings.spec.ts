@@ -102,8 +102,12 @@ test('the data sources link every dataset, licence and map service', async ({ pa
   await expect(page.getByRole('link', { name: 'DL-DE Zero 2.0' })).toHaveCount(3);
 });
 
-test('the legal page says that its texts are missing', async ({ page }) => {
+test('the legal page names the provider and has no placeholder', async ({ page }) => {
   await page.goto('/legal');
-  await expect(page.getByText(/noch nicht fertig/)).toBeVisible();
-  await expect(page.getByText(/^\[PLATZHALTER: /)).toHaveCount(8);
+  await expect(page.getByRole('link', { name: 'bogdanyan auf GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/bogdanyan',
+  );
+  await expect(page.getByRole('heading', { level: 3 })).toHaveCount(7);
+  await expect(page.getByText(/PLATZHALTER/)).toHaveCount(0);
 });
