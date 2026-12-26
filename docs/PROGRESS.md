@@ -232,9 +232,10 @@ One task is one branch and one pull request. Technical decisions and their reaso
   `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
   and hop count carry the visitor's IP, so that visitors do not share one rate limit. Check
   that `SHOW search_path` through the pooler includes `extensions`.
+- **Releases:** only `make release` changes the public site. It publishes `main` as a GitHub release.
 - **Prepared:** `vercel.json`, the `prod-*` commands, the read-only database user and the
-  [deployment guide](DEPLOYMENT.md). **Open:** the accounts, the first deployment and the checks in the
-  guide.
+  [deployment guide](DEPLOYMENT.md). The production database holds the places.
+  **Open:** the first release, the Vercel project and the checks in the guide.
 - **Imprint and privacy:** `/legal` has its texts in both languages. After the deployment, compare the
   hosting paragraph with the real setup.
 - **Licences:** the site serves `licenses.md` (made by the web build) and both font licences.

@@ -11,7 +11,7 @@ export API_PORT PORT
 FEEDS = berlin_toilets berlin_fountains berlin_cool_rooms
 
 .PHONY: help setup data data-live dev dev-readonly check check-backend check-web \
-	prod-migrate prod-seed prod-reader prod-plan prod-apply tools local-database ports
+	prod-migrate prod-seed prod-reader prod-plan prod-apply release tools local-database ports
 
 help: ## List available commands
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | \
@@ -172,6 +172,9 @@ prod-plan: ## PRODUCTION: compare with the city's current data. Writes nothing t
 
 prod-apply: ## PRODUCTION: apply the plans that you have read. Asks first
 	$(PROD) apply
+
+release: ## PRODUCTION: publish main as a GitHub release and deploy it. VERSION=1.2.3. Asks first
+	@scripts/release.sh "$(VERSION)"
 
 # --- Check ----------------------------------------------------------------------------------------
 
