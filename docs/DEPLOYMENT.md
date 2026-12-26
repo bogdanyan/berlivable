@@ -6,6 +6,10 @@ together is in [ARCHITECTURE.md](ARCHITECTURE.md#hosting).
 
 First set up the project locally, see the [development guide](DEVELOPMENT.md).
 
+**Releases decide what is online.** Work is merged into `main`, which changes nothing in public.
+`make release` publishes `main` as a GitHub release and moves the branch `production` to it. Vercel
+deploys that branch. Nothing else may write to `production`.
+
 **Secrets:** the database addresses hold passwords. Keep them only in `backend/.env.production`,
 which Git ignores, and in Vercel's settings.
 
@@ -57,9 +61,15 @@ Never run other commands of `backend/Makefile` against this database. `seed`, `s
 
 ## 3. Create the site
 
-1. In Vercel, import the GitHub repository. Leave the root directory at the top of the repository:
+1. Publish the first release. This also creates the branch `production`:
+
+   ```bash
+   make release VERSION=0.9.0
+   ```
+
+2. In Vercel, import the GitHub repository. Leave the root directory at the top of the repository:
    [vercel.json](../vercel.json) describes both services and the region.
-2. Add these environment variables for *Production* only, before the first deployment:
+3. Add these environment variables for *Production* only, before the first deployment:
 
    | Variable | Value |
    |---|---|
@@ -70,8 +80,11 @@ Never run other commands of `backend/Makefile` against this database. `seed`, `s
    | `CLIENT_IP_HEADER` | `X-Forwarded-For` |
    | `JWT_SECRET` | The output of `openssl rand -hex 32` |
 
-3. Deploy. From then on, each push to `main` updates the site. Changed variables need a new deployment.
+4. Deploy. The first deployment uses `main`, which equals the release.
+5. In the project's settings, open *Environments*, *Production*, *Branch Tracking*. Change `main` to
+   `production` and save.
 
+- From then on, only a release updates the site. Changed variables need a new deployment.
 - Without `PUBLIC_READ_ONLY` or `JWT_SECRET` the API does not start. Previews of other branches
   therefore show the web app without places.
 - Keep *Git Fork Protection* on, and never authorize a deployment of a pull request that you have not
@@ -121,9 +134,21 @@ are not applied.
 
 ## Update the application
 
-- **Code:** merge to `main`.
-- **Database changes:** if the change adds a migration, run `make prod-migrate` before merging. The
-  running version must still work with the new tables.
+1. Merge the changes into `main` and wait for the checks.
+2. If they add a migration, run `make prod-migrate`. The running version must still work with the new
+   tables.
+3. Run `make release VERSION=…`. It refuses if a check of `main` has failed or is still running, lists
+   the changes and asks first. The release notes come from the pull requests; edit them on GitHub.
+
+| Version | Use |
+|---|---|
+| `0.9.0`, `0.9.1`, … | Before the competition entry |
+| `1.0-competition` | The entry itself |
+| `1.0.1`, `1.1.0`, … | Corrections and new features after it |
+
+A release made on GitHub's website alone changes nothing online, because it does not move
+`production`.
+
 - **Undo:** *Instant Rollback* on the project's overview page returns to the previous deployment. It
   does not change the database. Neon can restore the database to a moment in the last 6 hours.
 
