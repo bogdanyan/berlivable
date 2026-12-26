@@ -90,6 +90,7 @@ Each task edits only its own section. Facts and rules, no history.
   `--color-on-accent` on it. `--color-border-control` where the border alone shows the control.
 - `tokens.css` holds each theme twice. `tokens.test.ts` compares the copies and checks the contrast.
 - `useTheme()` returns the theme on screen, for code that cannot use tokens, such as the map.
+- Dark is the default, set as `data-theme` in `index.html`; `system` is stored like any other choice.
 - The script in `index.html` applies the stored theme and text size. The content security policy in
   `vercel.json` allows it by its hash; `hosting.test.ts` fails when they differ.
 - `Icon` holds the interface icons, drawn for this project. Add new ones on the same 24 px grid.

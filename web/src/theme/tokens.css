@@ -112,7 +112,7 @@
   }
 }
 
-/* A theme chosen in the settings wins over the system's. */
+/* Dark is the default, set in index.html. A theme set there or in the settings wins over the system's. */
 :root[data-theme='light'] {
   color-scheme: light;
   --color-bg: #f6f8fb;

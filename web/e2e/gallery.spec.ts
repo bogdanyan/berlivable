@@ -59,10 +59,22 @@ test('theme and language survive a reload', async ({ page }) => {
 });
 
 test('the stored theme applies before the app starts', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+  await page.addInitScript(() => localStorage.setItem('theme', 'light'));
   await page.route('**/src/main.tsx', (route) => route.abort());
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('starts dark on a light system, until another theme is chosen', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.addInitScript(() => localStorage.removeItem('theme'));
+  await page.goto('/gallery');
+  await expect(page.getByRole('radio', { name: 'Dunkel' }).first()).toBeChecked();
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await background()).toBe('rgb(10, 14, 26)');
+  await page.getByRole('radio', { name: 'System' }).first().check({ force: true });
+  await expect.poll(background).toBe('rgb(246, 248, 251)');
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('system');
 });
 
 test('the switches work when storage is blocked', async ({ page }) => {

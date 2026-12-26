@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -28,11 +28,12 @@
       // Applies the stored theme and text size before the first paint. See src/theme/.
       try {
         const theme = localStorage.getItem('theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        if (theme === 'light') document.documentElement.dataset.theme = 'light';
+        if (theme === 'system') delete document.documentElement.dataset.theme;
         if (localStorage.getItem('textSize') === 'large')
           document.documentElement.dataset.textSize = 'large';
       } catch {
-        // Storage is blocked: the system theme applies.
+        // Storage is blocked: the dark theme applies.
       }
     </script>
   </head>

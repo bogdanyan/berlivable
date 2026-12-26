@@ -20,6 +20,10 @@ export const test = base.extend<{ firstVisit: boolean }>({
   firstVisit: [false, { option: true }],
   page: async ({ page, firstVisit }, use) => {
     if (!firstVisit) await page.addInitScript(() => localStorage.setItem('onboarded', 'yes'));
+    // The app starts dark. With the system's theme, `colorScheme` decides what a test sees.
+    await page.addInitScript(() => {
+      if (!localStorage.getItem('theme')) localStorage.setItem('theme', 'system');
+    });
     // The base maps. No test may depend on the internet.
     await page.route(/^https:/, (route) => route.abort());
     await page.route('**/api/v1/**', (route) => {

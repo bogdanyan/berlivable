@@ -11,9 +11,10 @@ const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((listener) => listener());
 const systemDark = () => window.matchMedia?.('(prefers-color-scheme: dark)');
 
-function apply(theme: string | null | undefined) {
-  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-  else delete document.documentElement.dataset.theme;
+/** Without a stored choice the theme is dark, as set in `index.html`. */
+function apply(theme: string | null) {
+  if (theme === 'system') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
 }
 
 function subscribe(listener: () => void) {
@@ -45,8 +46,7 @@ const getTheme = (): Theme => {
 
 export function setTheme(choice: ThemeChoice) {
   try {
-    if (choice === 'system') localStorage.removeItem(STORAGE_KEY);
-    else localStorage.setItem(STORAGE_KEY, choice);
+    localStorage.setItem(STORAGE_KEY, choice);
   } catch {
     // The choice then lasts until the page is reloaded.
   }
