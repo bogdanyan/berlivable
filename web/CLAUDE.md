@@ -27,6 +27,9 @@ What the screens do is in `docs/FUNCTIONAL.md`. This file holds only what the co
 - Location is optional, and every screen works without it: no distances, and sorting by distance
   falls back to rating.
 - Ask for it only after a user action, never on page load.
+- The first position shows while a better one is awaited (`locating`). Code that must act once waits for
+  `on` or for the result of `requestLocation()`.
+- Never show a rough position as exact: use `isApproximate()` for a hint, and the circle on the map.
 - A failed attempt keeps the position already known. Only a refusal clears it.
 
 **Tags**
@@ -155,7 +158,8 @@ Each task edits only its own section. Facts and rules, no history.
 - Counts and clusters share the same size and colour rules. All pins have one colour; selection
   changes size and brightness.
 - Markers are images drawn in `markers.ts` from the colour tokens, so they need no font server. Use
-  symbol layers: the buildings of the base map cover circle layers.
+  symbol layers: the buildings of the base map cover circle layers. Only the accuracy circle around the
+  person's position is a fill, because its size is in metres.
 - A style change removes sources, layers and images. `addContent` adds them again.
 
 **Base map**

@@ -2,7 +2,12 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePageTitle } from '../../app/usePageTitle';
 import { serializeFilters, useFilters } from '../../state/filters';
-import { requestLocation, turnLocationOff, useLocationState } from '../../state/location';
+import {
+  isApproximate,
+  requestLocation,
+  turnLocationOff,
+  useLocationState,
+} from '../../state/location';
 import { ComingSoon } from '../../ui/ComingSoon';
 import { Page } from '../../ui/Page';
 import { LanguageSwitch, TextSizeSwitch, ThemeSwitch } from '../../ui/PreferenceSwitches';
@@ -21,7 +26,8 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 export function SettingsPage() {
   const { t } = useTranslation(['settings', 'common']);
   const [filters] = useFilters();
-  const { status } = useLocationState();
+  const location = useLocationState();
+  const { status } = location;
   usePageTitle(t('title'));
   const search = serializeFilters(filters).toString();
 
@@ -50,7 +56,8 @@ export function SettingsPage() {
           />
           {/* Always mounted, so that screen readers announce the outcome. */}
           <p role="status" className={styles.note}>
-            {status !== 'off' && t(`location.${status}`)}
+            {status !== 'off' &&
+              t(isApproximate(location) ? 'location.approximate' : `location.${status}`)}
           </p>
         </Section>
         <Section title={t('sections.account')}>

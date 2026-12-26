@@ -113,8 +113,9 @@ test('shows a distance only with a location', async () => {
   expect(screen.queryByText(/ (k?m)$/)).toBeNull();
   vi.stubGlobal('navigator', {
     geolocation: {
-      getCurrentPosition: (success: (value: unknown) => void) =>
-        success({ coords: { latitude: 52.52, longitude: 13.405 } }),
+      clearWatch: () => {},
+      watchPosition: (success: (value: unknown) => void) =>
+        success({ coords: { latitude: 52.52, longitude: 13.405, accuracy: 10 } }),
     },
   });
   await requestLocation();

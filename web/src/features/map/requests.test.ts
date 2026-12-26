@@ -3,12 +3,16 @@ import type { SearchResponse } from '../../api/client';
 import type { Bbox } from '../../state/filters';
 import counts from '../../test/fixtures/search-clusters.json';
 import places from '../../test/fixtures/search.json';
+import { distanceMeters } from '../place/distance';
 import {
   ask,
+  atPosition,
   bubbleZoom,
+  circleAround,
   countInView,
   isNearCity,
   isPartial,
+  LOCATION_ZOOM,
   modeFor,
   needsRequest,
   padBox,
@@ -121,4 +125,20 @@ it('accepts only a positive number as a place', () => {
 it('knows a position far from the city', () => {
   expect(isNearCity({ lat: 52.4, lon: 13.06 })).toBe(true);
   expect(isNearCity({ lat: 53.55, lon: 10 })).toBe(false);
+});
+
+it('a rough position opens further out, but still on single places', () => {
+  const here = { lat: 52.48, lon: 13.34 };
+  expect(atPosition(here, 20).zoom).toBe(LOCATION_ZOOM);
+  expect(atPosition(here, 3000).zoom).toBeCloseTo(11.3, 1);
+  expect(modeFor(atPosition(here, 100_000).zoom)).toBe('places');
+});
+
+it('the accuracy circle is closed and has its radius in metres', () => {
+  const here = { lat: 52.48, lon: 13.34 };
+  const ring = circleAround(here, 1000);
+  expect(ring.at(-1)).toEqual(ring[0]);
+  for (const coordinates of ring) {
+    expect(Math.abs(distanceMeters(here, coordinates) - 1000)).toBeLessThan(5);
+  }
 });

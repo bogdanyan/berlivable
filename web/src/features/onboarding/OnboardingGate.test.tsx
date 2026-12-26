@@ -39,15 +39,15 @@ test.each(['/map', '/places/1', '/?tags=toilet'])('does not interrupt %s', (path
 });
 
 test('asks for the location only on request, and does not wait for the answer', async () => {
-  const getCurrentPosition = vi.fn();
-  vi.stubGlobal('navigator', { geolocation: { getCurrentPosition } });
+  const watchPosition = vi.fn();
+  vi.stubGlobal('navigator', { geolocation: { watchPosition, clearWatch: () => {} } });
   vi.spyOn(window, 'scrollTo').mockReturnValue();
   show();
   await click('Next');
   expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
-  expect(getCurrentPosition).not.toHaveBeenCalled();
+  expect(watchPosition).not.toHaveBeenCalled();
   await click('Use my location');
-  expect(getCurrentPosition).toHaveBeenCalledOnce();
+  expect(watchPosition).toHaveBeenCalledOnce();
   expect(screen.getByText('The app')).toBeVisible();
 });
 

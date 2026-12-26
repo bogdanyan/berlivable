@@ -131,11 +131,31 @@ export const LOCATION_ZOOM = 14;
 /** Far from Berlin the map would open on an area without places. */
 export const isNearCity = ({ lat, lon }: Position): boolean => inBox(padBox(CITY, 0.5), [lon, lat]);
 
-export const atPosition = ({ lat, lon }: Position): Camera => ({
-  center: [lon, lat],
-  zoom: LOCATION_ZOOM,
-});
+/** Metres per pixel at zoom 0 on the equator, for MapLibre's tiles of 512 px. */
+const METERS_PER_PIXEL = 78_271.5;
+/** Room for the accuracy circle on a phone, in pixels from its middle. */
+const CIRCLE_PIXELS = 160;
 
+/** Zooms out for a rough position, so that its accuracy circle fits. */
+export const atPosition = ({ lat, lon }: Position, accuracy: number | null = null): Camera => {
+  const scale = METERS_PER_PIXEL * Math.cos((lat * Math.PI) / 180);
+  const fitting = accuracy ? Math.log2((CIRCLE_PIXELS * scale) / accuracy) : LOCATION_ZOOM;
+  return {
+    center: [lon, lat],
+    zoom: Math.min(Math.max(fitting, COUNTS_MAX_ZOOM + 1), LOCATION_ZOOM),
+  };
+};
+
+/** A closed ring around the position, `radius` metres away. */
+export function circleAround({ lat, lon }: Position, radius: number): [number, number][] {
+  const steps = 64;
+  const y = radius / 111_195;
+  const x = y / Math.cos((lat * Math.PI) / 180);
+  return Array.from({ length: steps + 1 }, (_, step) => {
+    const angle = ((step % steps) / steps) * 2 * Math.PI;
+    return [lon + x * Math.cos(angle), lat + y * Math.sin(angle)];
+  });
+}
 export const findPlace = (data: SearchResponse | undefined, id: number | null): Place | undefined =>
   data?.features.find((place) => place.id === id);
 

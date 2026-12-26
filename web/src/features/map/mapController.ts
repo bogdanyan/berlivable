@@ -11,9 +11,10 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { Bbox, Position } from '../../state/filters';
 import type { Theme } from '../../theme/theme';
 import { loadBaseMap, plainStyle, type BaseMap } from './baseMap';
-import { bubbleImage, PIN, pinImage, PIXEL_RATIO, positionImage } from './markers';
+import { bubbleImage, PIN, pinImage, PIXEL_RATIO, positionImage, token } from './markers';
 import {
   bubbleZoom,
+  circleAround,
   CITY,
   isCounts,
   pickPlace,
@@ -35,7 +36,7 @@ const KEY_MARGIN = 60;
 /** Height that the preview card can cover. */
 const CARD_HEIGHT = 170;
 const LAYERS = ['counts', 'clusters', 'places', 'selected'] as const;
-const SOURCES = ['me', 'counts', 'places', 'selected'] as const;
+const SOURCES = ['accuracy', 'me', 'counts', 'places', 'selected'] as const;
 type SourceId = (typeof SOURCES)[number];
 type Point = Feature<PointGeometry>;
 
@@ -63,7 +64,8 @@ interface Options {
  */
 export class MapController {
   private readonly map: MapLibreMap;
-  private readonly content: Record<SourceId, Point[]> = {
+  private readonly content: Record<SourceId, Feature[]> = {
+    accuracy: [],
     me: [],
     counts: [],
     places: [],
@@ -181,7 +183,15 @@ export class MapController {
     this.put('selected', id !== null && coordinates ? [point(coordinates, { id })] : []);
   }
 
-  setPosition(position: Position | null) {
+  /** `accuracy` in metres is drawn as a circle around the dot. */
+  setPosition(position: Position | null, accuracy: number | null) {
+    const ring = position && accuracy ? [circleAround(position, accuracy)] : null;
+    this.put(
+      'accuracy',
+      ring
+        ? [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: ring }, properties: {} }]
+        : [],
+    );
     this.put('me', position ? [point([position.lon, position.lat])] : []);
   }
 
@@ -222,7 +232,7 @@ export class MapController {
     this.options.onBaseMap(base);
   }
 
-  private put(id: SourceId, features: Point[]) {
+  private put(id: SourceId, features: Feature[]) {
     this.content[id] = features;
     void this.map
       .getSource<GeoJSONSource>(id)
@@ -254,6 +264,19 @@ export class MapController {
       });
     }
     if (map.getLayer('counts')) return;
+    const blue = token('--color-blue');
+    map.addLayer({
+      id: 'accuracy',
+      type: 'fill',
+      source: 'accuracy',
+      paint: { 'fill-color': blue, 'fill-opacity': 0.15 },
+    });
+    map.addLayer({
+      id: 'accuracy-edge',
+      type: 'line',
+      source: 'accuracy',
+      paint: { 'line-color': blue, 'line-width': 2 },
+    });
     const symbols = (
       id: (typeof LAYERS)[number] | 'me',
       source: SourceId,
