@@ -29,7 +29,8 @@
   padding: 9px var(--space-lg) 0;
 }
 
-.sideHeader {
+.sideHeader,
+.version {
   display: none;
 }
 
@@ -141,6 +142,8 @@
   }
 
   .navFrame {
+    display: flex;
+    flex-direction: column;
     position: sticky;
     top: 0;
     bottom: auto;
@@ -156,6 +159,12 @@
 
   .sideHeader {
     display: block;
+  }
+
+  .version {
+    display: block;
+    margin-top: auto;
+    padding-inline: var(--space-md);
   }
 
   .brand {

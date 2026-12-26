@@ -88,5 +88,7 @@
   },
   "language": {
     "label": "Language"
-  }
+  },
+  "version": "Version {{version}}",
+  "newTab": "(new tab)"
 }

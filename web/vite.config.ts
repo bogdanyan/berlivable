@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
@@ -6,6 +7,28 @@ import { defineConfig } from 'vitest/config';
 /** `PORT` and `API_PORT` let several checkouts run side by side. */
 const port = Number(process.env.PORT ?? 5173);
 const api = `http://127.0.0.1:${process.env.API_PORT ?? 8000}`;
+
+/**
+ * The release being built, for example `0.9.1`. Vercel knows only the commit and fetches no tags, so
+ * GitHub is asked. Without a release, or without an answer, it is the short commit.
+ */
+function appVersion(): string {
+  const commit = process.env.VERCEL_GIT_COMMIT_SHA;
+  if (!commit) return 'dev';
+  try {
+    const repository = 'https://github.com/bogdanyan/berlivable';
+    const tags = execFileSync('git', ['ls-remote', '--tags', repository], {
+      encoding: 'utf8',
+      timeout: 15_000,
+    });
+    const line = tags.split('\n').find((entry) => entry.startsWith(commit));
+    const version = line?.split('refs/tags/v')[1];
+    if (version) return version;
+  } catch (error) {
+    console.warn('The release could not be looked up', error);
+  }
+  return commit.slice(0, 7);
+}
 
 /** The security headers of the public site, so that `make dev-readonly` shows what they block. */
 function securityHeaders(): Record<string, string> {
@@ -45,6 +68,7 @@ const previewImage = (): Plugin => ({
 
 export default defineConfig(({ isPreview }) => ({
   plugins: [react(), fontLicences(), previewImage()],
+  define: { 'import.meta.env.VITE_VERSION': JSON.stringify(appVersion()) },
   // Vite allows one development server per cache folder. The browser tests bring their own.
   cacheDir: process.env.VITE_CACHE_DIR,
   // Writes the licence notices of all bundled packages to dist/licenses.md.
