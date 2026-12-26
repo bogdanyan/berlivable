@@ -207,7 +207,7 @@ One task is one branch and one pull request. Technical decisions and their reaso
 
 ## T9 Production deployment
 
-**Status:** not started
+**Status:** in progress
 
 - **Owns:** Vercel configuration, `prod-*` make targets, a deployment guide in `docs/`. The project
   owner creates the accounts and follows the guide.
@@ -232,9 +232,11 @@ One task is one branch and one pull request. Technical decisions and their reaso
   `DATABASE_TRANSACTION_POOLER=true`, `CLIENT_IP_HEADER` and a random `JWT_SECRET`. Check which header
   and hop count carry the visitor's IP, so that visitors do not share one rate limit. Check
   that `SHOW search_path` through the pooler includes `extensions`.
-- **Imprint and privacy, before publishing:** replace the placeholders on `/legal` with a short text
-  in both languages, cut to what a competition demo needs. The project owner supplies it. Leave no
-  placeholder on the public site.
+- **Prepared:** `vercel.json`, the `prod-*` commands, the read-only database user and the
+  [deployment guide](DEPLOYMENT.md). **Open:** the accounts, the first deployment and the checks in the
+  guide.
+- **Imprint and privacy:** `/legal` has its texts in both languages. After the deployment, compare the
+  hosting paragraph with the real setup.
 - **Licences:** the site serves `licenses.md` (made by the web build) and both font licences.
 - **Free limits per month:** Neon gives 100 compute hours, about 400 hours awake at the smallest size,
   and 5 GB of traffic. Vercel gives 4 hours of processor time and 100 GB of traffic. A service that

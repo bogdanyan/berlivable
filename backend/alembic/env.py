@@ -24,8 +24,9 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Supply the URL from application settings.
-config.set_main_option("sqlalchemy.url", get_settings().database_url)
+# Supply the URL from application settings. The config treats `%` as special, and an encoded
+# password can hold one.
+config.set_main_option("sqlalchemy.url", get_settings().database_url.replace("%", "%%"))
 
 target_metadata = Base.metadata
 

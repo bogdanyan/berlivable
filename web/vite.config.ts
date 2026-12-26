@@ -1,12 +1,50 @@
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 /** `PORT` and `API_PORT` let several checkouts run side by side. */
 const port = Number(process.env.PORT ?? 5173);
 const api = `http://127.0.0.1:${process.env.API_PORT ?? 8000}`;
 
-export default defineConfig({
-  plugins: [react()],
+/** The security headers of the public site, so that `make dev-readonly` shows what they block. */
+function securityHeaders(): Record<string, string> {
+  const { services } = JSON.parse(readFileSync('../vercel.json', 'utf8')) as {
+    services: { web: { headers: { headers: { key: string; value: string }[] }[] } };
+  };
+  return Object.fromEntries(services.web.headers[0].headers.map(({ key, value }) => [key, value]));
+}
+
+/** The licence of a font must accompany it. */
+const fontLicences = (): Plugin => ({
+  name: 'font-licences',
+  generateBundle() {
+    for (const font of ['Fredoka', 'Inter']) {
+      this.emitFile({
+        type: 'asset',
+        fileName: `fonts/${font}-OFL.txt`,
+        source: readFileSync(`src/theme/fonts/${font}-OFL.txt`),
+      });
+    }
+  },
+});
+
+/** Link previews need full addresses, and only Vercel knows the public one. */
+const previewImage = (): Plugin => ({
+  name: 'preview-image',
+  transformIndexHtml() {
+    const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    if (!host) return [];
+    const meta = (property: string, path: string) => ({
+      tag: 'meta',
+      attrs: { property, content: `https://${host}${path}` },
+    });
+    return [meta('og:url', '/'), meta('og:image', '/apple-touch-icon.png')];
+  },
+});
+
+export default defineConfig(({ isPreview }) => ({
+  plugins: [react(), fontLicences(), previewImage()],
   // Vite allows one development server per cache folder. The browser tests bring their own.
   cacheDir: process.env.VITE_CACHE_DIR,
   // Writes the licence notices of all bundled packages to dist/licenses.md.
@@ -17,7 +55,7 @@ export default defineConfig({
     proxy: { '/api': api },
   },
   // Takes `strictPort` and `proxy` from `server`.
-  preview: { port },
+  preview: { port, headers: isPreview ? securityHeaders() : undefined },
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
@@ -25,4 +63,4 @@ export default defineConfig({
     restoreMocks: true,
     unstubGlobals: true,
   },
-});
+}));

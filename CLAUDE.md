@@ -19,6 +19,7 @@ Each fact has one home. Link to it instead of repeating it.
 | `README.md` files | What it is and how to run it, for people |
 | `CLAUDE.md` files | Rules for changing the code. Each includes its README |
 | `docs/DEVELOPMENT.md` | How to run, debug and check both apps together |
+| `docs/DEPLOYMENT.md` | How to put the site online, update and protect it |
 | `docs/API.md` | How the API behaves |
 | `docs/FUNCTIONAL.md` | How the screens behave |
 | `docs/ARCHITECTURE.md` | How the parts fit together, hosting, decisions |

@@ -46,6 +46,8 @@ Run these in the root folder. `make help` lists them.
   `make data-live` again to update them.
 - `setup`, `data`, `data-live` and `check` refuse to run when `DATABASE_URL` points at another
   computer.
+- Only the `prod-*` commands work on the production database. See the
+  [deployment guide](DEPLOYMENT.md).
 - For invented sample places, run `make -C backend seed`.
 
 ## Admin console
