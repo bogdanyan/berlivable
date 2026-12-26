@@ -413,6 +413,22 @@ for (const width of [390, 1440]) {
   });
 }
 
+for (const width of [360, 390, 440]) {
+  test(`all tags fit above the map, and the time takes only the room it needs (${width} px)`, async ({
+    page,
+  }) => {
+    await mock(page);
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/map');
+    const tags = page.getByRole('main').getByRole('group').first();
+    await expect(tags.getByRole('button')).toHaveCount(7);
+    const last = await tags.getByRole('button').last().boundingBox();
+    expect((last?.x ?? width) + (last?.width ?? 0)).toBeLessThanOrEqual(width);
+    const time = await page.getByRole('button', { name: 'Zeitpunkt: jetzt' }).boundingBox();
+    expect(time?.width).toBeLessThan(180);
+  });
+}
+
 test('Escape in the date picker or the list leaves the selected place alone', async ({ page }) => {
   await mock(page);
   await page.setViewportSize({ width: 1440, height: 900 });

@@ -14,7 +14,7 @@
           "headers": [
             {
               "key": "Content-Security-Policy",
-              "value": "default-src 'self'; script-src 'self' 'sha256-ejSL1QX+oXagRg/NkOtQQR8bBGS9vAxyExObmJQSHqI='; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://sgx.geodatenzentrum.de https://basemap.de https://tiles.openfreemap.org; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+              "value": "default-src 'self'; script-src 'self' 'sha256-J/XqvLsKq0NdigmgYDMxrGq5DT/fX0Qsa/9IlCfoz6o='; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://sgx.geodatenzentrum.de https://basemap.de https://tiles.openfreemap.org; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
             },
             {
               "key": "Permissions-Policy",

@@ -41,7 +41,11 @@ export function MapPage() {
     <Page title={t('title')} titleStyle="hidden" width="full">
       <div className={styles.layout}>
         <div className={styles.controls}>
-          <div className={styles.row} role="group" aria-label={t('filters.tags')}>
+          <div
+            className={`${styles.row} ${styles.tags}`}
+            role="group"
+            aria-label={t('filters.tags')}
+          >
             {names.map((name) => (
               <TagToggle
                 key={name}
@@ -52,7 +56,7 @@ export function MapPage() {
             ))}
           </div>
           <div className={styles.row}>
-            <div className={styles.when}>
+            <div className={`${styles.when} ${at ? styles.moment : ''}`}>
               <WhenControl />
             </div>
             <div className={styles.flags} role="group" aria-label={t('filters.more')}>

@@ -22,14 +22,25 @@
   scrollbar-width: none;
 }
 
+/* Spreads the tags over the width of a phone. Where they do not fit, the row scrolls. */
+.tags {
+  justify-content: space-between;
+  gap: var(--space-xs);
+  max-width: 480px;
+}
+
 .flags {
   display: flex;
   flex: none;
   gap: var(--space-sm);
 }
 
+/* As wide as "now" needs; a chosen moment is longer and gets a fixed width. */
 .when {
   flex: none;
+}
+
+.moment {
   width: 12.5rem;
 }
 
@@ -84,6 +95,15 @@
     margin-inline: 0;
     padding-inline: 0;
     overflow: visible;
+  }
+
+  .tags {
+    gap: var(--space-sm);
+    justify-content: flex-start;
+  }
+
+  .when {
+    width: 12.5rem;
   }
 
   .flags {

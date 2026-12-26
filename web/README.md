@@ -31,7 +31,7 @@ The target is WCAG 2.2 AA. The app states the same in German and English at `/ac
 - The _Wheelchair accessible_ filter is on the Filters page and above the map.
 - Everything can be used with a keyboard.
 - Larger text in the settings. On iOS the app also follows the text size of the system.
-- Light and dark theme. More contrast, high-contrast colours and less motion are respected when the
+- Light and dark theme; dark is the default. More contrast, high-contrast colours and less motion are respected when the
   system asks for them.
 
 **What is tested:** axe runs on the main pages in Chromium and WebKit, and fails the build on serious
