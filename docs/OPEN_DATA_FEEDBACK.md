@@ -10,9 +10,6 @@ weiter, damit die Daten für alle leichter nutzbar werden.
 | [Kühle Räume (Hitzeschutz)](https://daten.berlin.de/datensaetze/kuhle-raume-hitzeschutz-wfs-89e7079b) | `kuehle_raeume` | 140 |
 | [Trinkwasserbrunnen](https://daten.berlin.de/datensaetze/trinkwasserbrunnen-wfs-47dba2c3) | `trinkwasserbrunnen` | 242 |
 
-**Stand:** Abruf vom 25.12.2026, verglichen mit einem Abruf vom September 2026. Die Nummern in
-diesem Dokument sind `fid` (Toiletten), `id` (Kühle Räume) und `nummer` (Trinkwasserbrunnen).
-
 ## Das Wichtigste
 
 1. **Öffnungszeiten einheitlich und maschinenlesbar angeben.** Bei 75 Toiletten und 29 kühlen Räumen
@@ -28,7 +25,7 @@ diesem Dokument sind `fid` (Toiletten), `id` (Kühle Räume) und `nummer` (Trink
 Bei diesen 14 Toiletten lautet die Angabe nur „April-Oktober“:
 6971, 7026, 7031, 7034, 7035, 7037, 7038, 7041, 7042, 7045, 7049, 7051, 7053, 7054.
 
-Bei 13 davon (alle außer 6971) stand im September noch „24h“. Es bleibt offen, ob sie in der Saison
+Bei 13 davon (alle außer 6971) stand im Oktober noch „24h“. Es bleibt offen, ob sie in der Saison
 rund um die Uhr geöffnet sind. Wir zeigen in der Saison deshalb „Öffnungszeiten unbekannt“ an.
 
 **Vorschlag:** Saison und Uhrzeit zusammen angeben, zum Beispiel „April-Oktober, 24h“.
