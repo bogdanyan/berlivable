@@ -1,4 +1,8 @@
 .flags {
+  /* Keeps the message about a filter without support above *Apply* and *Reset*, which
+     stack on narrow screens and with enlarged text. */
+  --toast-clearance: calc(2 * var(--size-button) + var(--space-md) + var(--space-lg));
+
   display: grid;
   gap: var(--space-md);
 }

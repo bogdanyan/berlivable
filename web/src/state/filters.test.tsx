@@ -23,7 +23,7 @@ describe('URL', () => {
   test('a full selection survives a round trip', () => {
     const filters: Filters = {
       tags: ['toilet', 'wifi'],
-      flags: ['openNow', 'trusted'],
+      flags: ['openNow', 'accessible'],
       sort: 'rating',
       at: '2027-07-15T14:00',
     };
@@ -36,11 +36,11 @@ describe('URL', () => {
     expect(parseFilters(params).flags).toEqual([]);
   });
 
-  test('unknown flags, repeated tags and a bad sort are dropped', () => {
+  test('unknown and unsupported flags, repeated tags and a bad sort are dropped', () => {
     expect(parse('flags=trusted,nope,openNow&tags=wifi,,wifi&sort=age')).toEqual({
       ...DEFAULT_FILTERS,
       tags: ['wifi'],
-      flags: ['openNow', 'trusted'],
+      flags: ['openNow'],
     });
   });
 

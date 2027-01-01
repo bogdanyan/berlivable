@@ -5,12 +5,14 @@ import { usePageTitle } from '../../app/usePageTitle';
 import {
   DEFAULT_FILTERS,
   FLAGS,
+  isSupported,
   parseFilters,
   serializeFilters,
   useFilters,
   type Flag,
 } from '../../state/filters';
 import { PrimaryButton, SecondaryButton } from '../../ui/Button';
+import { ComingSoon } from '../../ui/ComingSoon';
 import type { IconName } from '../../ui/Icon';
 import { cameFromInside, DetailScaffold } from '../../ui/Page';
 import { ToggleSettingRow } from '../../ui/SettingRow';
@@ -79,18 +81,31 @@ export function FiltersPage() {
       }
     >
       <div className={styles.flags}>
-        {FLAGS.map((flag) => (
-          <ToggleSettingRow
-            key={flag}
-            icon={ICONS[flag]}
-            title={t(`${flagKey(flag, filters.at)}.label`)}
-            description={t(`${flagKey(flag, filters.at)}.description`)}
-            checked={draft.includes(flag)}
-            onChange={(on) =>
-              setDraft((flags) => (on ? [...flags, flag] : flags.filter((other) => other !== flag)))
-            }
-          />
-        ))}
+        {FLAGS.map((flag) => {
+          const texts = {
+            icon: ICONS[flag],
+            title: t(`${flagKey(flag, filters.at)}.label`),
+            description: t(`${flagKey(flag, filters.at)}.description`),
+          };
+          return isSupported(flag) ? (
+            <ToggleSettingRow
+              key={flag}
+              {...texts}
+              checked={draft.includes(flag)}
+              onChange={(on) =>
+                setDraft((flags) =>
+                  on ? [...flags, flag] : flags.filter((other) => other !== flag),
+                )
+              }
+            />
+          ) : (
+            <ComingSoon key={flag}>
+              {({ onClick }) => (
+                <ToggleSettingRow {...texts} checked={false} onChange={() => onClick()} />
+              )}
+            </ComingSoon>
+          );
+        })}
       </div>
     </DetailScaffold>
   );

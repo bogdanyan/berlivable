@@ -5,6 +5,9 @@ import type { ClusterRequest, SearchRequest } from '../api/client';
 /** Display order. */
 export const FLAGS = ['openNow', 'accessible', 'petFriendly', 'ownerSubmitted', 'trusted'] as const;
 export type Flag = (typeof FLAGS)[number];
+/** Shown, but never active: nobody can rate places yet, so this filter would hide them all. */
+const UNSUPPORTED_FLAGS: readonly Flag[] = ['trusted'];
+export const isSupported = (flag: Flag) => !UNSUPPORTED_FLAGS.includes(flag);
 export type SortOption = 'distance' | 'rating';
 
 export interface Filters {
@@ -41,7 +44,8 @@ const API_FLAG = {
 const MAX_TAGS = 20;
 
 const list = (value: string | null) => (value ?? '').split(',').filter(Boolean);
-const orderFlags = (flags: readonly string[]) => FLAGS.filter((flag) => flags.includes(flag));
+const orderFlags = (flags: readonly string[]) =>
+  FLAGS.filter((flag) => isSupported(flag) && flags.includes(flag));
 
 /** The range the date picker offers. */
 export const MIN_DATE = '2020-01-01';

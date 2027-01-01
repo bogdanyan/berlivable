@@ -5,7 +5,8 @@ import styles from './Toast.module.css';
 
 export interface ComingSoonTriggerProps {
   type: 'button';
-  onClick: (event: MouseEvent) => void;
+  /** A control without an event to pass on, such as a switch that stays off, calls it with none. */
+  onClick: (event?: MouseEvent) => void;
 }
 
 interface Props {
@@ -42,7 +43,7 @@ export function ComingSoon({ children }: Props) {
       {children({
         type: 'button',
         onClick: (event) => {
-          event.preventDefault();
+          event?.preventDefault();
           setOpen(true);
         },
       })}

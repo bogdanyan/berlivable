@@ -40,7 +40,7 @@ Home, Filters and Map share one filter state, stored in the address, so a link r
 | Wheelchair accessible | off | Step-free access |
 | Pet-friendly | off | Pets are welcome |
 | Submitted by owner | off | Published by whoever runs the place, including the city |
-| Trusted places | off | See *Terms* |
+| Trusted places | off | See *Terms*. Not supported yet |
 | Sort | distance | Distance, or rating. Without a location the list is sorted by rating |
 | Date and time | now | Judges season and hours at that moment |
 
@@ -83,6 +83,7 @@ A tap shows "Will be supported in future versions" / "Wird in künftigen Version
 - adding a place, and the list of own suggestions
 - suggesting an edit or a removal
 - rating a place (the counts are shown)
+- the filter *Trusted places*, because it needs ratings. An address that contains it is read without it
 
 The backend already supports all of these; the public site does not offer them.
 
