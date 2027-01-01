@@ -25,16 +25,27 @@ test('the switches edit a draft, and Apply writes it with the other filters', as
   expect(screen.getAllByRole('switch')).toHaveLength(5);
   expect(screen.getByRole('switch', { name: 'Open now' })).toBeChecked();
   await userEvent.click(screen.getByRole('switch', { name: 'Open now' }));
-  await userEvent.click(screen.getByRole('switch', { name: 'Trusted places' }));
+  await userEvent.click(screen.getByRole('switch', { name: 'Pet-friendly' }));
   expect(address()).toBe('/filters?tags=wifi');
   await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
-  expect(address()).toBe('/?tags=wifi&flags=trusted');
+  expect(address()).toBe('/?tags=wifi&flags=petFriendly');
 });
 
 test('Reset brings back the defaults in the draft only', async () => {
-  show('/filters?flags=accessible,trusted');
+  show('/filters?flags=accessible,petFriendly');
   await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
   expect(screen.getByRole('switch', { name: 'Open now' })).toBeChecked();
-  expect(screen.getByRole('switch', { name: 'Trusted places' })).not.toBeChecked();
-  expect(address()).toBe('/filters?flags=accessible,trusted');
+  expect(screen.getByRole('switch', { name: 'Pet-friendly' })).not.toBeChecked();
+  expect(address()).toBe('/filters?flags=accessible,petFriendly');
+});
+
+test('Trusted places is not supported yet: it only says so, even if the address asks for it', async () => {
+  show('/filters?flags=accessible,trusted');
+  const trusted = screen.getByRole('switch', { name: 'Trusted places' });
+  expect(trusted).not.toBeChecked();
+  await userEvent.click(screen.getByText('Trusted places'));
+  expect(screen.getByText('Will be supported in future versions')).toBeVisible();
+  expect(trusted).not.toBeChecked();
+  await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+  expect(address()).toBe('/?flags=accessible');
 });

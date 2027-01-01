@@ -124,6 +124,8 @@ Each task edits only its own section. Facts and rules, no history.
 **Filters**
 - *Apply* goes back first and then replaces that entry, so the previous page gets the new filters and
   the history no extra entry.
+- A flag in `UNSUPPORTED_FLAGS` (`state/filters.ts`) stays visible behind `ComingSoon` and is dropped from
+  the address, so it never reaches the API.
 
 ### T6 Map
 

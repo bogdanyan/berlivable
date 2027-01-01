@@ -1,8 +1,9 @@
 import { lazy, Suspense, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePageTitle } from '../../app/usePageTitle';
-import { FLAGS, useFilters } from '../../state/filters';
+import { FLAGS, isSupported, useFilters } from '../../state/filters';
 import { TAGS } from '../../state/tags';
+import { ComingSoon } from '../../ui/ComingSoon';
 import { FilterPill } from '../../ui/FilterPill';
 import { Page } from '../../ui/Page';
 import { LoadingState } from '../../ui/StateViews';
@@ -60,15 +61,25 @@ export function MapPage() {
               <WhenControl />
             </div>
             <div className={styles.flags} role="group" aria-label={t('filters.more')}>
-              {FLAGS.map((flag) => (
-                <FilterPill
-                  key={flag}
-                  selected={flags.includes(flag)}
-                  onToggle={() => update({ flags: toggle(flags, flag) })}
-                >
-                  {t(flagKey(flag, at))}
-                </FilterPill>
-              ))}
+              {FLAGS.map((flag) =>
+                isSupported(flag) ? (
+                  <FilterPill
+                    key={flag}
+                    selected={flags.includes(flag)}
+                    onToggle={() => update({ flags: toggle(flags, flag) })}
+                  >
+                    {t(flagKey(flag, at))}
+                  </FilterPill>
+                ) : (
+                  <ComingSoon key={flag}>
+                    {({ onClick }) => (
+                      <FilterPill selected={false} onToggle={() => onClick()}>
+                        {t(flagKey(flag, at))}
+                      </FilterPill>
+                    )}
+                  </ComingSoon>
+                ),
+              )}
             </div>
           </div>
           <div className={styles.notice}>
